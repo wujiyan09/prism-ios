@@ -889,6 +889,8 @@ struct ScratchPane: View {
     @Environment(\.tr) private var T
     @AppStorage("math.paper") private var paper: PaperStyle = .grid
     @AppStorage("math.tools") private var tools = true
+    @AppStorage("scratch.light") private var lightPaper = false
+    @Environment(\.colorScheme) private var scheme
     @State private var placed: [ScratchDraft.PlacedFig] = []
     @State private var pinned = true
     @State private var port = CanvasViewport()
@@ -898,7 +900,7 @@ struct ScratchPane: View {
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
-            CanvasRep(itemID: sheetID, paper: paper, tools: tools, placed: $placed, port: port, ctl: vctl)
+            CanvasRep(itemID: sheetID, paper: paper, tools: tools, placed: $placed, port: port, ctl: vctl, light: lightPaper)
                 .id(sheetID)
                 .overlay(alignment: .topTrailing) { ViewHUD(ctl: vctl) }
             let right = figs.filter { FigPlacement.shared.mode(FigPlacement.key($0)) == 2 }
@@ -924,6 +926,7 @@ struct ScratchPane: View {
             }
         }
         .background(Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? .black : .white }))
+        .environment(\.colorScheme, lightPaper ? .light : scheme)
         .onAppear { autoPlace() }
         .onChange(of: figKey) { autoPlace() }
         .onReceive(NotificationCenter.default.publisher(for: .figToScratch)) { n in
@@ -936,6 +939,7 @@ struct ScratchPane: View {
                     Picker(T("Paper", "纸张"), selection: $paper) {
                         ForEach(PaperStyle.allCases) { Text($0.name(T)).tag($0) }
                     }
+                    Toggle(T("Light paper", "浅色草稿纸"), isOn: $lightPaper)
                 } label: { Label(T("Paper", "纸张"), systemImage: "squareshape.split.3x3") }
                 Button { tools.toggle() } label: {
                     Label(T(tools ? "Hide tools" : "Tools", tools ? "隐藏笔盘" : "笔盘"),
@@ -970,6 +974,8 @@ struct CanvasRep: UIViewRepresentable {
     @Binding var placed: [ScratchDraft.PlacedFig]
     let port: CanvasViewport
     var ctl: ViewCtl? = nil
+    /// Scratch paper forced light, independent of the app's appearance.
+    var light: Bool = false
 
     static let width: CGFloat = 2400
     /// A4 pages (595×842) at the sheet width.
@@ -1089,6 +1095,8 @@ struct CanvasRep: UIViewRepresentable {
     func updateUIView(_ v: InkCanvas, context: Context) {
         context.coordinator.parent = self
         port.canvas = v
+        let style: UIUserInterfaceStyle = light ? .light : .unspecified
+        if v.overrideUserInterfaceStyle != style { v.overrideUserInterfaceStyle = style }
         // On an external screen the scratch starts fitted to the screen width (was 1:1 points = same physical size as the iPad).
         let co = context.coordinator
         if !co.didFit, DisplayInfo.external != nil, v.window?.screen != UIScreen.main, v.bounds.width > 10 {

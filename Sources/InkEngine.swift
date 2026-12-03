@@ -884,7 +884,19 @@ class InkCanvas: UIScrollView, InkToolPickerObserver, UIEditMenuInteractionDeleg
     /// Another window's in-progress stroke, drawn exactly like ours.
     var remoteActive: InkStroke? { didSet { renderRemote() } }
 
-    var drawing = InkDrawing() { didSet { if !applyingDrawing { adoptBitmap(); sync() } } }
+    var drawing = InkDrawing() { didSet { if !applyingDrawing { drawingChanged(from: oldValue) } } }
+    /// Only strokes added on top (a pen stroke, paste, mirror): keep the flattened bitmap, give just the new strokes
+    /// vector layers, and re-flatten in the background now and then. Anything else (load, erase, undo) reloads as before.
+    private func drawingChanged(from old: InkDrawing) {
+        let o = old.strokes, n = drawing.strokes
+        if !flat.isEmpty, n.count > o.count,
+           zip(o, n).allSatisfy({ $0.id == $1.id && $0.transform == $1.transform }) {
+            sync()
+            if n.count - flat.count >= 30 { refreshBitmap() }
+            return
+        }
+        adoptBitmap(); sync()
+    }
 
     override var delegate: UIScrollViewDelegate? {
         get { proxy.outer }
@@ -980,8 +992,10 @@ class InkCanvas: UIScrollView, InkToolPickerObserver, UIEditMenuInteractionDeleg
     override func didMoveToWindow() { super.didMoveToWindow(); applyScale() }
 
     // MARK: Flattened bitmap
-    private func unflatten() {
+    private func unflatten(keepImage: Bool = false) {
         flat = [:]; flatScale = 0; bitmapGen += 1
+        // keepImage: leave the old bitmap on screen until the vector layers are attached (no blank frame).
+        if keepImage { return }
         CATransaction.begin(); CATransaction.setDisableActions(true); bitmapLayer.contents = nil; CATransaction.commit()
     }
     private func show(_ b: InkBitmap, for d: InkDrawing) {
@@ -1030,8 +1044,8 @@ class InkCanvas: UIScrollView, InkToolPickerObserver, UIEditMenuInteractionDeleg
         if !flat.isEmpty {
             // A flattened stroke was erased or moved: back to vector layers for everything.
             var still = 0
-            for s in drawing.strokes { if let t = flat[s.id] { if t != s.transform { unflatten(); break }; still += 1 } }
-            if !flat.isEmpty && still != flat.count { unflatten() }
+            for s in drawing.strokes { if let t = flat[s.id] { if t != s.transform { unflatten(keepImage: true); break }; still += 1 } }
+            if !flat.isEmpty && still != flat.count { unflatten(keepImage: true) }
         }
         // A page coming on screen with lots of ink: build the stroke outlines off the main thread (CGPath is
         // immutable once built), then attach the layers in one go. Keeps page turns from stalling on outline maths.
@@ -1074,6 +1088,8 @@ class InkCanvas: UIScrollView, InkToolPickerObserver, UIEditMenuInteractionDeleg
         if strokeHost.sublayers?.count != order.count || zip(strokeHost.sublayers ?? [], order).contains(where: { $0 !== $1 }) {
             strokeHost.sublayers = order
         }
+        // Vector layers are in place now: drop a bitmap kept on screen by unflatten(keepImage:).
+        if flat.isEmpty, bitmapLayer.contents != nil { bitmapLayer.contents = nil }
         CATransaction.commit()
     }
     private func style(_ l: CAShapeLayer, _ s: InkStroke) {
@@ -1567,6 +1583,7 @@ struct InkRadialView: View {
                         Image(systemName: it.icon).font(.system(size: 17, weight: .semibold)).foregroundStyle(it.color == nil ? Color.primary : .white).shadow(radius: it.color == nil ? 0 : 1)
                     }
                     .frame(width: 54, height: 54)
+                    .contentShape(Circle())
                     .glassBackground(Circle())
                     .overlay(Circle().stroke(it.on ? Color.accentColor : .clear, lineWidth: 3))
                 }
