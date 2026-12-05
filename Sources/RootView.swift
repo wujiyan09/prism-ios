@@ -517,6 +517,8 @@ struct SettingsView: View {
     @AppStorage("autoNext") private var autoNext = true
     @AppStorage("appearance") private var appearance = "system"
     @AppStorage("theme") private var theme = AppTheme.fallback.rawValue
+    @AppStorage("scratch.daily.keepForever") private var keepDailyScratch = true
+    @AppStorage("scratch.appearance") private var scratchAppearance = ScratchAppearance.defaultValue
     var body: some View {
         let T = Tr(en: lang == "en")
         Form {
@@ -633,6 +635,21 @@ struct SettingsView: View {
                 Text(T("After you pick an MC answer, go to the next question. Not on the last one.", "选好选择题答案后自动跳到下一题，最后一题不会跳。"))
             }
             .listRowBackground(Color.cardBackground)
+            if !RootView.notesOnly {
+                Section {
+                    Toggle(T("Keep daily practice scratch papers until deleted", "每日练习草稿纸一直保存"), isOn: $keepDailyScratch)
+                    Picker(T("Appearance", "模式"), selection: $scratchAppearance) {
+                        ForEach(ScratchAppearance.allCases) { Text($0.title(T)).tag($0.rawValue) }
+                    }
+                    .pickerStyle(.segmented)
+                } header: {
+                    Text(T("Scratch paper", "草稿纸"))
+                } footer: {
+                    Text(T("When enabled, daily practice scratch papers stay on this device until you delete them in Settings → Storage → Daily Practice. Scratch papers themselves do not sync.",
+                           "开启后，每日练习草稿纸会保存在本机，直到你前往「设置 → 存储 → 每日练习」手动删除。草稿纸本身不会同步。"))
+                }
+                .listRowBackground(Color.cardBackground)
+            }
             ReminderSettingsSection()
             Section(T("Content", "内容")) {
                 LabeledContent(T("Version", "版本"), value: lib.version == 0 ? "—" : String(lib.version))

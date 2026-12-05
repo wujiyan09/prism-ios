@@ -255,6 +255,7 @@ struct StorageView: View {
     @State private var c = MathContent.shared
     @Environment(\.tr) private var T
     @State private var confirm: String?
+    @State private var confirmDeleteDailyScratch = false
     private let lib = MathLibrary.shared
 
     var body: some View {
@@ -314,11 +315,21 @@ struct StorageView: View {
                 LabeledContent(T("Cached papers", "已缓存试卷"), value: fmt(dailySize))
                 Button(T("Clear cache", "清除缓存"), role: .destructive) {
                     try? FileManager.default.removeItem(at: dailyDir)
-                    ScratchStore.shared.removeAll(prefix: "daily-")
                     try? FileManager.default.createDirectory(at: dailyDir.appendingPathComponent("figs"), withIntermediateDirectories: true)
                     dailySize = 0
                 }
                 .disabled(dailySize == 0)
+                Button(T("Delete all scratch papers", "删除全部每日练习草稿纸"), role: .destructive) {
+                    confirmDeleteDailyScratch = true
+                }
+                .confirmationDialog(T("Delete all daily practice scratch papers?", "删除全部每日练习草稿纸？"), isPresented: $confirmDeleteDailyScratch, titleVisibility: .visible) {
+                    Button(T("Delete all scratch papers", "删除全部草稿纸"), role: .destructive) {
+                        ScratchStore.shared.removeAll(prefix: "daily-")
+                    }
+                    Button(T("Cancel", "取消"), role: .cancel) {}
+                } message: {
+                    Text(T("This deletes saved daily practice scratch papers from this device.", "这会删除本机保存的所有每日练习草稿纸。"))
+                }
             }
             ForEach(lib.books) { b in
                 Section {

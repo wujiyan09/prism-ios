@@ -774,7 +774,7 @@ struct SplitPractice: View {
     }
 }
 
-// MARK: - Scratch drafts: autosaved, last 3 visited questions kept
+// MARK: - Scratch drafts: autosaved; daily practice sheets can be kept until manually deleted
 
 struct ScratchDraft: Codable {
     var drawing: Data
@@ -785,12 +785,18 @@ struct ScratchDraft: Codable {
 
 final class ScratchStore {
     static let shared = ScratchStore()
-    /// One sheet per question set. Kept until 交卷+完成 (sets in review survive launches); others are wiped.
+    static var keepsDailyPracticeForever: Bool {
+        (UserDefaults.standard.object(forKey: "scratch.daily.keepForever") as? Bool) ?? true
+    }
+    /// Question-set sheets are temporary; review sheets and configured daily sheets survive relaunches.
     private let dir: URL = {
         let d = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("scratch", isDirectory: true)
         try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
         let kept = Set(ReviewStore.shared.pending.keys).union(UserDefaults.standard.stringArray(forKey: "scratch.keep") ?? [])
-        let keep = Set(kept.map { $0.replacingOccurrences(of: "/", with: "_") + ".json" })
+        var keep = Set(kept.map { $0.replacingOccurrences(of: "/", with: "_") + ".json" })
+        if ScratchStore.keepsDailyPracticeForever {
+            keep.formUnion(((try? FileManager.default.contentsOfDirectory(atPath: d.path)) ?? []).filter { $0.hasPrefix("daily-") })
+        }
         for f in (try? FileManager.default.contentsOfDirectory(atPath: d.path)) ?? [] where !keep.contains(f) {
             try? FileManager.default.removeItem(at: d.appendingPathComponent(f))
         }
@@ -819,6 +825,7 @@ final class ScratchStore {
     /// Called when leaving a set or on 交卷 for auto-marked sets. Sheets in review are kept unless forced.
     func clear(_ key: String? = nil, force: Bool = false) {
         guard let k = key ?? current else { return }
+        if !force && Self.keepsDailyPracticeForever && k.hasPrefix("daily-") { return }
         if !force && (ReviewStore.shared.inReview(k) || kept.contains(k)) { return }
         let u = url(k)
         PDFInk.saveQ.async { try? FileManager.default.removeItem(at: u) }   // after any pending background save of this sheet
@@ -872,6 +879,22 @@ enum PaperStyle: String, CaseIterable, Identifiable {
     }
 }
 
+enum ScratchAppearance: String, CaseIterable, Identifiable {
+    case system, light, dark
+    var id: String { rawValue }
+    static var defaultValue: String {
+        if let saved = UserDefaults.standard.string(forKey: "scratch.appearance"), Self(rawValue: saved) != nil { return saved }
+        return UserDefaults.standard.bool(forKey: "scratch.light") ? Self.light.rawValue : Self.system.rawValue
+    }
+    func title(_ T: Tr) -> String {
+        switch self {
+        case .system: return T("Follow app", "跟随应用")
+        case .light: return T("Light", "浅色")
+        case .dark: return T("Dark", "深色")
+        }
+    }
+}
+
 /// Lets the pane ask the canvas where the visible area is.
 final class CanvasViewport {
     weak var canvas: InkCanvas?
@@ -889,7 +912,7 @@ struct ScratchPane: View {
     @Environment(\.tr) private var T
     @AppStorage("math.paper") private var paper: PaperStyle = .grid
     @AppStorage("math.tools") private var tools = true
-    @AppStorage("scratch.light") private var lightPaper = false
+    @AppStorage("scratch.appearance") private var scratchAppearance = ScratchAppearance.defaultValue
     @Environment(\.colorScheme) private var scheme
     @State private var placed: [ScratchDraft.PlacedFig] = []
     @State private var pinned = true
@@ -897,10 +920,17 @@ struct ScratchPane: View {
     @State private var vctl = ViewCtl()
 
     private var figKey: String { figs.map { "\($0.hash)" }.joined(separator: ",") }
+    private var paperColorScheme: ColorScheme {
+        switch ScratchAppearance(rawValue: scratchAppearance) ?? .system {
+        case .system: return scheme
+        case .light: return .light
+        case .dark: return .dark
+        }
+    }
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
-            CanvasRep(itemID: sheetID, paper: paper, tools: tools, placed: $placed, port: port, ctl: vctl, light: lightPaper)
+            CanvasRep(itemID: sheetID, paper: paper, tools: tools, placed: $placed, port: port, ctl: vctl, colorScheme: paperColorScheme)
                 .id(sheetID)
                 .overlay(alignment: .topTrailing) { ViewHUD(ctl: vctl) }
             let right = figs.filter { FigPlacement.shared.mode(FigPlacement.key($0)) == 2 }
@@ -925,8 +955,8 @@ struct ScratchPane: View {
                 .padding(.top, 50)
             }
         }
-        .background(Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? .black : .white }))
-        .environment(\.colorScheme, lightPaper ? .light : scheme)
+        .background(paperColorScheme == .dark ? Color.black : Color.white)
+        .environment(\.colorScheme, paperColorScheme)
         .onAppear { autoPlace() }
         .onChange(of: figKey) { autoPlace() }
         .onReceive(NotificationCenter.default.publisher(for: .figToScratch)) { n in
@@ -939,7 +969,9 @@ struct ScratchPane: View {
                     Picker(T("Paper", "纸张"), selection: $paper) {
                         ForEach(PaperStyle.allCases) { Text($0.name(T)).tag($0) }
                     }
-                    Toggle(T("Light paper", "浅色草稿纸"), isOn: $lightPaper)
+                    Picker(T("Scratch appearance", "草稿纸模式"), selection: $scratchAppearance) {
+                        ForEach(ScratchAppearance.allCases) { Text($0.title(T)).tag($0.rawValue) }
+                    }
                 } label: { Label(T("Paper", "纸张"), systemImage: "squareshape.split.3x3") }
                 Button { tools.toggle() } label: {
                     Label(T(tools ? "Hide tools" : "Tools", tools ? "隐藏笔盘" : "笔盘"),
@@ -974,8 +1006,7 @@ struct CanvasRep: UIViewRepresentable {
     @Binding var placed: [ScratchDraft.PlacedFig]
     let port: CanvasViewport
     var ctl: ViewCtl? = nil
-    /// Scratch paper forced light, independent of the app's appearance.
-    var light: Bool = false
+    let colorScheme: ColorScheme
 
     static let width: CGFloat = 2400
     /// A4 pages (595×842) at the sheet width.
@@ -1034,8 +1065,9 @@ struct CanvasRep: UIViewRepresentable {
         v.addGestureRecognizer(tap)
         // One shared picker for every canvas, so the tool chosen is the tool used.
         let picker = CanvasRep.sharedPicker
-        picker.colorUserInterfaceStyle = .unspecified   // scratch follows the theme (black paper in dark)
-        picker.overrideUserInterfaceStyle = .unspecified
+        let style: UIUserInterfaceStyle = colorScheme == .dark ? .dark : .light
+        picker.colorUserInterfaceStyle = style
+        picker.overrideUserInterfaceStyle = style
         picker.addObserver(v)
         picker.addObserver(context.coordinator)
         v.tool = picker.selectedTool
@@ -1095,8 +1127,12 @@ struct CanvasRep: UIViewRepresentable {
     func updateUIView(_ v: InkCanvas, context: Context) {
         context.coordinator.parent = self
         port.canvas = v
-        let style: UIUserInterfaceStyle = light ? .light : .unspecified
+        let style: UIUserInterfaceStyle = colorScheme == .dark ? .dark : .light
         if v.overrideUserInterfaceStyle != style { v.overrideUserInterfaceStyle = style }
+        if let picker = context.coordinator.picker {
+            picker.colorUserInterfaceStyle = style
+            picker.overrideUserInterfaceStyle = style
+        }
         // On an external screen the scratch starts fitted to the screen width (was 1:1 points = same physical size as the iPad).
         let co = context.coordinator
         if !co.didFit, DisplayInfo.external != nil, v.window?.screen != UIScreen.main, v.bounds.width > 10 {
