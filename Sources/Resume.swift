@@ -1,5 +1,5 @@
 import SwiftUI
-import Observation
+import Perception
 
 // MARK: - Autosave of in-progress practice + 「最近使用」
 
@@ -16,12 +16,12 @@ struct Activity: Codable, Identifiable, Hashable {
     var time = Date().timeIntervalSince1970
 }
 
-@Observable
+@Perceptible
 final class ResumeStore {
     static let shared = ResumeStore()
     private(set) var activities: [String: Activity] = [:]
-    @ObservationIgnored private var snaps: [String: Data] = [:]
-    @ObservationIgnored private var pending: DispatchWorkItem?
+    @PerceptionIgnored private var snaps: [String: Data] = [:]
+    @PerceptionIgnored private var pending: DispatchWorkItem?
 
     private static var dir: URL {
         let d = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("resume", isDirectory: true)
@@ -92,7 +92,7 @@ extension Notification.Name {
 struct ResumedBanner: View {
     let restart: () -> Void
     @Binding var shown: Bool
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if shown {
             HStack(spacing: 10) {
                 Image(systemName: "clock.arrow.circlepath")
@@ -106,9 +106,10 @@ struct ResumedBanner: View {
             .glassBackground(Capsule())
             .padding(.horizontal, 16).padding(.top, 6)
             .transition(.move(edge: .top).combined(with: .opacity))
-            .task { try? await Task.sleep(for: .seconds(8)); withAnimation { shown = false } }
+            .task { try? await Task.sleep(nanoseconds: UInt64(8 * 1_000_000_000)); withAnimation { shown = false } }
         }
-    }
+    
+}}
 }
 
 // MARK: 最近使用
@@ -132,7 +133,7 @@ struct RecentActivityView: View {
         return [("今天", today), ("昨天", yesterday), ("更早", older)].filter { !$0.1.isEmpty }
     }
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Group { if viewMode == "grid" { grid } else { list } }
         .tint(AppSection.recent.tint)
         .navigationTitle("最近使用")
@@ -141,8 +142,10 @@ struct RecentActivityView: View {
                 FileViewOptions(mode: $viewMode, sort: .constant("date"), grouped: $grouped)
             }
         }
-        .sheet(item: $result) { r in NavigationStack { RunDetailView(run: r).toolbar { ToolbarItem(placement: .confirmationAction) { Button("完成") { result = nil } } } } }
-    }
+        .sheet(item: $result) { r in WithPerceptionTracking { CWNavigationStack { RunDetailView(run: r).toolbar { ToolbarItem(placement: .confirmationAction) { Button("完成") { result = nil } } } } 
+}}
+    
+}}
 
     private var grid: some View {
         ScrollView {
@@ -150,19 +153,21 @@ struct RecentActivityView: View {
                 ContentUnavailableView("还没有最近使用", systemImage: "clock", description: Text("打开过的笔记和文件会出现在这里。")).padding(.top, 60)
             }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 150, maximum: 200), spacing: 22, alignment: .top)], alignment: .leading, spacing: 26) {
-                ForEach(groups, id: \.0) { g in
+                ForEach(groups, id: \.0) { g in WithPerceptionTracking {
                     Section {
-                        ForEach(g.1) { a in
+                        ForEach(g.1) { a in WithPerceptionTracking {
                             Button { open(a) } label: {
                                 FileGridCell(title: a.title, subtitle: Date(timeIntervalSince1970: a.time).formatted(.relative(presentation: .named))) { gridThumb(a) }
                             }
                             .buttonStyle(.plain)
                             .contextMenu { Button("移除", role: .destructive) { store.remove(a.id) } }
-                        }
+                        
+}}
                     } header: {
                         if !g.0.isEmpty { Text(g.0).font(.title3.bold()).frame(maxWidth: .infinity, alignment: .leading).padding(.top, 8) }
                     }
-                }
+                
+}}
             }
             .padding(20)
         }
@@ -174,7 +179,7 @@ struct RecentActivityView: View {
         } else {
             Image(systemName: icon(a.subject)).font(.system(size: 44, weight: .semibold)).foregroundStyle(.white)
                 .frame(width: 110, height: 140)
-                .background(tint(a.subject).gradient, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .background(tint(a.subject).cwGradient, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
         }
     }
 
@@ -216,7 +221,7 @@ struct RecentActivityView: View {
             Image(systemName: icon(a.subject))
                 .font(.system(size: 16, weight: .semibold)).foregroundStyle(.white)
                 .frame(width: 34, height: 34)
-                .background(tint(a.subject).gradient, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                .background(tint(a.subject).cwGradient, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
             VStack(alignment: .leading, spacing: 2) {
                 Text(a.title).font(.headline).lineLimit(2)
                 HStack(spacing: 6) {
@@ -286,7 +291,7 @@ struct RecentActivityView: View {
         case .session: r = nil
         }
         if let r {
-            var p = NavigationPath()
+            var p = [Route]()
             p.append(r)
             scene.paths[.recent] = p
         }

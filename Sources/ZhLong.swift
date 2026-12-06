@@ -1,4 +1,5 @@
 import SwiftUI
+import Perception
 
 // MARK: - 中文 範文 long-answer questions (zhlong/<unit>.json, produced by the content pipeline)
 
@@ -74,7 +75,7 @@ struct ZhLongSetView: View {
     private var review: Bool { ReviewStore.shared.inReview(sheet) }
     private var chapter: MChapter? { MathLibrary.shared.chapter(chapterID) }
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Group {
             if let f = file, !f.qs.isEmpty {
                 let q = f.qs[min(index, f.qs.count - 1)]
@@ -86,7 +87,8 @@ struct ZhLongSetView: View {
                     if !fs.isEmpty {
                         Menu {
                             Button("全部") { pick(nil) }
-                            ForEach(fs, id: \.self) { x in Button(ChemKind.chip(x)) { pick(x) } }
+                            ForEach(fs, id: \.self) { x in WithPerceptionTracking { Button(ChemKind.chip(x)) { pick(x) } 
+}}
                         } label: { Label(chip.map(ChemKind.chip) ?? "全部", systemImage: "line.3.horizontal.decrease.circle") }
                     }
                     PageCluster(index: index, count: f.qs.count,
@@ -127,7 +129,8 @@ struct ZhLongSetView: View {
             all = src == nil ? f.qs : f.qs.filter { ChemKind.key($0.src) == src }
             file = ZLFile(v: f.v, ch: f.ch, qs: all)
         }
-    }
+    
+}}
 
     private var settleText: String {
         let qs = file?.qs ?? []
@@ -168,7 +171,7 @@ struct ZhLongQuestion: View {
         _text = AppStorage(wrappedValue: "", "zl.t." + q.id)
     }
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
@@ -192,7 +195,7 @@ struct ZhLongQuestion: View {
                     TextEditor(text: $text)
                         .font(Reading.font(17, serif: chapter?.isZh ?? true))
                         .frame(minHeight: 180)
-                        .scrollContentBackground(.hidden)
+                        .cwScrollContentBackgroundHidden()
                         .padding(8)
                         .background(Color.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
                         .disabled(review)
@@ -202,14 +205,15 @@ struct ZhLongQuestion: View {
                 if review {
                     VStack(alignment: .leading, spacing: 10) {
                         Text(q.lbl ?? "評分準則").font(.headline)
-                        ForEach(Array((q.pts ?? []).enumerated()), id: \.offset) { _, p in
+                        ForEach(Array((q.pts ?? []).enumerated()), id: \.offset) { _, p in WithPerceptionTracking {
                             HStack(alignment: .firstTextBaseline) {
                                 Text(p.lv == true ? "▸" : "•")
                                 MathText(text: p.t, size: 16)
                                 Spacer(minLength: 0)
                                 if let m = p.mk { Text("\(m)").font(.caption.monospacedDigit().bold()).foregroundStyle(.secondary) }
                             }
-                        }
+                        
+}}
                         if let a = q.ans, !a.isEmpty { Divider(); Text("參考答案").font(.subheadline.bold()).foregroundStyle(.secondary); MathText(text: a, size: 16) }
                         if let n = q.note, !n.isEmpty { Text(n).font(.footnote).foregroundStyle(.secondary) }
                         if let a = q.also, !a.isEmpty { Text(a).font(.footnote).foregroundStyle(.secondary) }
@@ -217,11 +221,12 @@ struct ZhLongQuestion: View {
                     .card()
                     if q.na == true {
                         HStack(spacing: 8) {
-                            ForEach([("不会", 0.0), ("部分对", 0.5), ("全对", 1.0)], id: \.0) { o in
+                            ForEach([("不会", 0.0), ("部分对", 0.5), ("全对", 1.0)], id: \.0) { o in WithPerceptionTracking {
                                 let m = q.mk ?? 2
                                 Button(o.0) { ProgressStore.shared.setScore("zl:" + q.id, Int((Double(m) * o.1).rounded()), max: m) }
                                     .glassButton()
-                            }
+                            
+}}
                         }
                     }
                     LongMarkCard(key: "zl:" + q.id, question: q.q, scheme: q.schemeText, sheetID: mode == "hand" ? sheetID : nil,
@@ -235,7 +240,8 @@ struct ZhLongQuestion: View {
             .readingMargin()
         }
         .softEdges()
-    }
+    
+}}
 }
 
 /// Chemistry source groups: 校内 / 公开试真题 / Award Scheme (unknown kinds → 其他).
@@ -268,19 +274,21 @@ enum ChemKind {
 struct ChemLongRows: View {
     let chapterID: String
     @State private var srcs: [String] = []
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Group {
             if srcs.isEmpty {
-                NavigationLink(value: Route.longSet(chapterID, nil)) { Label("长题（结构 / 论述）", systemImage: "text.alignleft") }
+                CWLink(value: Route.longSet(chapterID, nil)) { Label("长题（结构 / 论述）", systemImage: "text.alignleft") }
             }
-            ForEach(srcs, id: \.self) { k in
-                NavigationLink(value: Route.longSet(chapterID, k)) { Label("长题 · " + ChemKind.name(k), systemImage: "text.alignleft") }
-            }
+            ForEach(srcs, id: \.self) { k in WithPerceptionTracking {
+                CWLink(value: Route.longSet(chapterID, k)) { Label("长题 · " + ChemKind.name(k), systemImage: "text.alignleft") }
+            
+}}
         }
         // Recompute after the chapter download finishes (first open used to show only one mixed row).
         .task(id: MathContent.shared.loading.count) {
             let qs = ZhLong.load(chapterID)?.qs ?? []
             srcs = ChemKind.order.filter { k in qs.contains { ChemKind.key($0.src) == k } }
         }
-    }
+    
+}}
 }

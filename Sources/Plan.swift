@@ -1,5 +1,5 @@
 import SwiftUI
-import Observation
+import Perception
 
 // MARK: - Model
 
@@ -66,7 +66,7 @@ struct PlanTask: Identifiable, Hashable {
     var day: Date = .distantPast
 }
 
-@Observable
+@Perceptible
 final class ExamStore {
     static let shared = ExamStore()
     var exams: [Exam] = [] { didSet { save() } }
@@ -251,7 +251,7 @@ struct PlanListView: View {
     @Environment(\.tr) private var T
     @State private var editing: Exam?
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         List {
             RecentSection(section: .plan)
             if store.exams.isEmpty {
@@ -264,12 +264,13 @@ struct PlanListView: View {
                 }
                 .listRowBackground(Color.clear)
             }
-            ForEach(store.exams) { e in
-                NavigationLink(value: Route.exam(e.id)) {
+            ForEach(store.exams) { e in WithPerceptionTracking {
+                CWLink(value: Route.exam(e.id)) {
                     ExamRow(exam: e)
                 }
                 .listRowBackground(Color.cardBackground)
-            }
+            
+}}
             .onDelete { store.exams.remove(atOffsets: $0) }
         }
         .listStyle(.insetGrouped)
@@ -282,17 +283,19 @@ struct PlanListView: View {
                     .keyboardShortcut("n", modifiers: .command)
             }
         }
-        .sheet(item: $editing) { e in
+        .sheet(item: $editing) { e in WithPerceptionTracking {
             ExamEditor(exam: e).environment(\.tr, T)
-        }
-    }
+        
+}}
+    
+}}
 }
 
 struct ExamRow: View {
     let exam: Exam
     @Environment(Library.self) private var lib
     @Environment(\.tr) private var T
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let n = Planner.days(until: exam.date)
         let pool = Planner.pool(exam, lib)
         let all = pool.main.count + pool.final.count
@@ -312,7 +315,8 @@ struct ExamRow: View {
             ProgressView(value: Double(done), total: Double(max(all, 1)))
         }
         .padding(.vertical, 4)
-    }
+    
+}}
 }
 
 struct ExamDetailView: View {
@@ -325,7 +329,7 @@ struct ExamDetailView: View {
     @State private var editing: Exam?
     @State private var showDone = true
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if let e = store.exams.first(where: { $0.id == id }) {
             let plan = Planner.plan(e, lib)
             let n = Planner.days(until: e.date)
@@ -361,9 +365,10 @@ struct ExamDetailView: View {
                 }
                 ForEach(plan, id: \.day) { day, tasks in
                     Section {
-                        ForEach(tasks) { t in
+                        ForEach(tasks) { t in WithPerceptionTracking {
                             TaskRow(exam: e, task: t)
-                        }
+                        
+}}
                     } header: {
                         HStack {
                             Text(dayTitle(day))
@@ -384,11 +389,13 @@ struct ExamDetailView: View {
                     Button(T("Edit", "编辑")) { editing = e }
                 }
             }
-            .sheet(item: $editing) { x in ExamEditor(exam: x).environment(\.tr, T) }
+            .sheet(item: $editing) { x in WithPerceptionTracking { ExamEditor(exam: x).environment(\.tr, T) 
+}}
         } else {
             ContentUnavailableView(T("Not found", "找不到"), systemImage: "questionmark")
         }
-    }
+    
+}}
 
     private func dayTitle(_ d: Date) -> String {
         let cal = Calendar.current
@@ -407,7 +414,7 @@ struct TaskRow: View {
     @Environment(SceneModel.self) private var scene
     @Environment(\.tr) private var T
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let done = exam.done[task.id] != nil
         HStack(spacing: 12) {
             Button {
@@ -434,7 +441,8 @@ struct TaskRow: View {
                 .buttonStyle(.borderless)
                 .accessibilityLabel(T("Start", "开始"))
         }
-    }
+    
+}}
 
     private func start() {
         if DSPlan.start(task, exam, scene, store, lib) { return }
@@ -483,9 +491,9 @@ struct ExamEditor: View {
     @Environment(\.tr) private var T
     @Environment(\.dismiss) private var dismiss
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let chs = Planner.scopeChapters(exam, lib)
-        NavigationStack {
+        CWNavigationStack {
             Form {
                 Section {
                     Picker(T("Subject", "科目"), selection: $exam.subject) {
@@ -515,9 +523,10 @@ struct ExamEditor: View {
                 } else {
                 Section {
                     ForEach(lib.books) { bk in
-                        NavigationLink {
+                        NavigationLink { WithPerceptionTracking {
                             ExamChapterPicker(exam: $exam, bookID: bk.id, onChange: prefill)
-                        } label: {
+                        
+}} label: {
                             let n = bk.chapters.filter { exam.chapters.contains($0.id) }.count
                             HStack(spacing: 12) {
                                 Text(bk.id).font(.subheadline.monospaced().bold()).foregroundStyle(.white)
@@ -593,7 +602,8 @@ struct ExamEditor: View {
                 }
             }
         }
-    }
+    
+}}
 
     /// Older plans picked whole DSE topics; turn those into explicit chapters so the textbook picker shows them.
     private func migrateTopics() {
@@ -628,7 +638,7 @@ struct ExamChapterPicker: View {
     @Environment(\.tr) private var T
     @State private var status: LearnedFilter = .all
     @State private var part: PartFilter = .all
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if let b = lib.books.first(where: { $0.id == bookID }) {
             let chs = b.chapters.filter { status.keep(prog.learned.contains($0.id)) }
             List {
@@ -668,5 +678,6 @@ struct ExamChapterPicker: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .primaryAction) { FilterMenu(part: $part, status: $status, showPart: false) } }
         }
-    }
+    
+}}
 }

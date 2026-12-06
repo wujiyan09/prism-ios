@@ -1,5 +1,5 @@
 import SwiftUI
-import Observation
+import Perception
 
 // MARK: - Online MC work sets (bundled: Resources/math/mc.json, mcfig/*.png)
 
@@ -32,7 +32,7 @@ struct MCSet: Codable, Hashable, Identifiable {
 }
 private struct MCFile: Codable { let v: Int; let sets: [MCSet] }
 
-@Observable
+@Perceptible
 final class MathMC {
     static let shared = MathMC()
     var byChapter: [String: [MCSet]] = [:]
@@ -86,7 +86,7 @@ struct MathQuizHome: View {
 
     private var pickedSet: Set<String> { Set(picked.split(separator: ",").map(String.init)) }
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         List {
             MathContentBanner()
             RecentSection(section: .quiz, subject: subj)
@@ -94,7 +94,7 @@ struct MathQuizHome: View {
             ForEach(lib.books(subj)) { b in
                 Section(T(b.name, b.nameZh)) {
                     ForEach(b.chs.filter { !$0.sets.isEmpty }) { c in
-                        NavigationLink(value: Route.mathSets(c.id)) {
+                        CWLink(value: Route.mathSets(c.id)) {
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(c.label)
                                 let qs = c.sets.flatMap { $0.qids }.map { MathMC.key($0) }
@@ -112,7 +112,7 @@ struct MathQuizHome: View {
                 ZhCustomSection()
             } else {
             Section {
-                ForEach(lib.chapters(subj).filter { !$0.sets.isEmpty }) { c in
+                ForEach(lib.chapters(subj).filter { !$0.sets.isEmpty }) { c in WithPerceptionTracking {
                     Button { toggle(c.id) } label: {
                         HStack {
                             Image(systemName: pickedSet.contains(c.id) ? "checkmark.circle.fill" : "circle")
@@ -121,11 +121,12 @@ struct MathQuizHome: View {
                         }
                     }
                     .listRowBackground(Color.cardBackground)
-                }
+                
+}}
                 Stepper(T("\(n) questions", "\(n) 题"), value: $n, in: 5...60, step: 5).listRowBackground(Color.cardBackground)
                 Toggle(T("Include challenge sets", "包括挑战题"), isOn: $challenge).listRowBackground(Color.cardBackground)
                 Toggle(T("Only marked wrong", "只看标错的"), isOn: $wrongOnly).listRowBackground(Color.cardBackground)
-                NavigationLink(value: Route.mathQuiz(.custom(pickedHere, n, challenge))) {
+                CWLink(value: Route.mathQuiz(.custom(pickedHere, n, challenge))) {
                     Label(T("Start", "开始"), systemImage: "play.fill").bold()
                 }
                 .disabled(pickedHere.isEmpty)
@@ -140,7 +141,8 @@ struct MathQuizHome: View {
         .listStyle(.insetGrouped)
         .appList()
         .navigationTitle(MathLibrary.title(subj, T))
-    }
+    
+}}
 
     private var pickedHere: [String] { let ids = Set(lib.chapters(subj).map(\.id)); return pickedSet.filter { ids.contains($0) }.sorted() }
 
@@ -155,13 +157,13 @@ struct MathSetsView: View {
     let chapterID: String
     @Environment(ProgressStore.self) private var prog
     @Environment(\.tr) private var T
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let c = MathLibrary.shared.chapter(chapterID)
         List {
             ForEach(ChemKind.groups(c?.sets ?? [], chem: c?.isChem ?? false, kind: \.kind), id: \.0) { g in
             Section {
             ForEach(g.1) { s in
-                NavigationLink(value: Route.mathQuiz(.set(s.id))) {
+                CWLink(value: Route.mathQuiz(.set(s.id))) {
                     HStack(spacing: 12) {
                         Image(systemName: s.kind == "challenge" ? "flame" : "list.number")
                             .foregroundStyle(s.kind == "challenge" ? Color.orange : Color.accentColor).frame(width: 24)
@@ -181,10 +183,11 @@ struct MathSetsView: View {
                     if !fs.isEmpty {
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 8) {
-                                ForEach(fs, id: \.self) { f in
-                                    NavigationLink(value: Route.mathQuiz(.set(s.id + "|" + f))) { Text(ChemKind.chip(f)).font(.caption.bold()) }
+                                ForEach(fs, id: \.self) { f in WithPerceptionTracking {
+                                    CWLink(value: Route.mathQuiz(.set(s.id + "|" + f))) { Text(ChemKind.chip(f)).font(.caption.bold()) }
                                         .glassButton().buttonBorderShape(.capsule)
-                                }
+                                
+}}
                             }
                         }
                         .listRowBackground(Color.cardBackground)
@@ -199,7 +202,8 @@ struct MathSetsView: View {
         .navigationTitle(c.map { "Ch\($0.n) \($0.t)" } ?? "")
         .task { await MathContent.shared.ensure(chapterID) }
         .navigationBarTitleDisplayMode(.inline)
-    }
+    
+}}
 }
 
 // MARK: - Runner (split screen with scratch)
@@ -277,7 +281,7 @@ struct MathQuizRunner: View {
         }
     }
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Group {
             if items.isEmpty {
                 ProgressView()
@@ -323,15 +327,16 @@ struct MathQuizRunner: View {
                                                   answered: picked.count, total: items.count, status: 0))
             }
         }
-        .onChange(of: index) { _, _ in persist() }
-        .onChange(of: picked) { _, _ in persist() }
+        .cwOnChange(of: index) { _, _ in persist() }
+        .cwOnChange(of: picked) { _, _ in persist() }
         .safeAreaInset(edge: .top, spacing: 0) {
             ResumedBanner(restart: { picked = [:]; index = 0; build(); persist() }, shown: $resumed)
         }
         .workingSession("quiz-\(spec)")
         .noteRecent(.mathQuiz(spec), title, MathLibrary.title(quizSubject, T) + T(" quiz", "测验"))
         .padSubmit(!items.isEmpty && index < items.count) { index = items.count }
-    }
+    
+}}
 
     private var dsContext: DSContext? {
         guard index < items.count else { return nil }
@@ -392,7 +397,7 @@ struct MathQuizRunner: View {
         // Instant feedback: move on after 1 s, only when right (wrong stays so the explanation can be read).
         if isAns, UserDefaults.standard.bool(forKey: "autoNext"), index < items.count - 1 {
             let here = index
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { if index == here { withAnimation(.snappy) { index += 1 } } }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { if index == here { withAnimation(.cwSnappy) { index += 1 } } }
         }
     }
 
@@ -408,7 +413,7 @@ struct MathQuizRunner: View {
                 }
                 MathText(text: it.v.st, size: 18)
                 if let img = figImages(it).first { FigureInline(img: img, maxWidth: 520) }
-                ForEach(Array(it.order.enumerated()), id: \.offset) { pos, ci in
+                ForEach(Array(it.order.enumerated()), id: \.offset) { pos, ci in WithPerceptionTracking {
                     let c = it.v.c[ci]
                     let isAns = ci == it.v.a
                     Button {
@@ -432,7 +437,8 @@ struct MathQuizRunner: View {
                         .mcGlass(chosen == nil ? .idle : (isAns ? .correct : (chosen == ci ? .wrong : .idle)))
                     }
                     .buttonStyle(.plain)
-                }
+                
+}}
                 if chosen != nil {
                     VStack(alignment: .leading, spacing: 8) {
                         Label(T("Solution", "解答"), systemImage: "text.book.closed").font(.headline)
@@ -489,12 +495,12 @@ struct AwardSchemeSection: View {
             c.sets.contains { $0.kind == "award" } || (ZhLong.load(c.id)?.qs.contains { ChemKind.key($0.src) == "award" } ?? false)
         }
     }
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let cs = chapters
         if !cs.isEmpty {
             Section {
                 ForEach(cs) { c in
-                    NavigationLink(value: Route.awardChapter(c.id)) {
+                    CWLink(value: Route.awardChapter(c.id)) {
                         VStack(alignment: .leading, spacing: 3) {
                             Text(c.label)
                             let qs = c.sets.filter { $0.kind == "award" }.flatMap(\.qids).map { MathMC.key($0) }
@@ -506,14 +512,15 @@ struct AwardSchemeSection: View {
                 }
             } header: { Text("Award Scheme") } footer: { Text("所有 Award Scheme 卷子的选择题和长题，按章节放在一起；章节页里也还有。") }
         }
-    }
+    
+}}
 }
 
 struct AwardChapterView: View {
     let chapterID: String
     @Environment(ProgressStore.self) private var prog
     @State private var hasLong = false
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let c = MathLibrary.shared.chapter(chapterID)
         let sets = (c?.sets ?? []).filter { $0.kind == "award" }
         List {
@@ -521,7 +528,7 @@ struct AwardChapterView: View {
             if !sets.isEmpty {
                 Section("选择题") {
                     ForEach(sets) { s in
-                        NavigationLink(value: Route.mathQuiz(.set(s.id))) {
+                        CWLink(value: Route.mathQuiz(.set(s.id))) {
                             HStack {
                                 VStack(alignment: .leading, spacing: 2) { Text(s.l).font(.headline); Text(s.t).font(.subheadline).foregroundStyle(.secondary) }
                                 Spacer()
@@ -534,10 +541,11 @@ struct AwardChapterView: View {
                             if !f.isEmpty {
                                 ScrollView(.horizontal, showsIndicators: false) {
                                     HStack(spacing: 8) {
-                                        ForEach(f, id: \.self) { x in
-                                            NavigationLink(value: Route.mathQuiz(.set(s.id + "|" + x))) { Text(ChemKind.chip(x)).font(.caption.bold()) }
+                                        ForEach(f, id: \.self) { x in WithPerceptionTracking {
+                                            CWLink(value: Route.mathQuiz(.set(s.id + "|" + x))) { Text(ChemKind.chip(x)).font(.caption.bold()) }
                                                 .glassButton().buttonBorderShape(.capsule)
-                                        }
+                                        
+}}
                                     }
                                 }
                             }
@@ -548,7 +556,7 @@ struct AwardChapterView: View {
             }
             if hasLong {
                 Section("长题") {
-                    NavigationLink(value: Route.longSet(chapterID, "award")) { Label("长题 · Award Scheme", systemImage: "text.alignleft") }
+                    CWLink(value: Route.longSet(chapterID, "award")) { Label("长题 · Award Scheme", systemImage: "text.alignleft") }
                 }
                 .listRowBackground(Color.cardBackground)
             }
@@ -561,5 +569,6 @@ struct AwardChapterView: View {
         .task(id: MathContent.shared.loading.count) {
             hasLong = ZhLong.load(chapterID)?.qs.contains { ChemKind.key($0.src) == "award" } ?? false
         }
-    }
+    
+}}
 }

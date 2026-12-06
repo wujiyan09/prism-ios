@@ -1,4 +1,5 @@
 import SwiftUI
+import Perception
 import UIKit
 import PDFKit
 
@@ -21,7 +22,7 @@ enum ZoomLock {
     }
 }
 
-@Observable
+@Perceptible
 final class ViewCtl {
     /// Zoom relative to fit (1 = 100 %).
     var zoom: CGFloat = 1
@@ -29,13 +30,13 @@ final class ViewCtl {
     var count = 1
     var locked = false
     var key = ""
-    @ObservationIgnored var setZoom: ((CGFloat) -> Void)?
-    @ObservationIgnored var goPage: ((Int) -> Void)?
-    @ObservationIgnored var applyLock: ((Bool) -> Void)?
-    @ObservationIgnored var thumb: ((Int) -> UIImage?)?
-    @ObservationIgnored private var obs: [NSObjectProtocol] = []
+    @PerceptionIgnored var setZoom: ((CGFloat) -> Void)?
+    @PerceptionIgnored var goPage: ((Int) -> Void)?
+    @PerceptionIgnored var applyLock: ((Bool) -> Void)?
+    @PerceptionIgnored var thumb: ((Int) -> UIImage?)?
+    @PerceptionIgnored private var obs: [NSObjectProtocol] = []
     /// Window of the view this controller drives (⌘± only applies in the key window).
-    @ObservationIgnored weak var view: UIView?
+    @PerceptionIgnored weak var view: UIView?
 
     init() {
         let nc = NotificationCenter.default
@@ -69,17 +70,18 @@ final class ViewCtl {
 
 /// Top-right floating glass: 「n / N」(tap = jump) · zoom % (tap = 100 %) · zoom lock.
 struct ViewHUD: View {
-    @Bindable var ctl: ViewCtl
+    @Perception.Bindable var ctl: ViewCtl
     var showPages = true
     @State private var jump = false
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let row = HStack(spacing: 2) {
             if showPages && ctl.count > 1 {
                 Button { jump = true } label: {
                     Text("\(ctl.page + 1) / \(ctl.count)").font(.subheadline.monospacedDigit()).lineLimit(1).fixedSize(horizontal: true, vertical: false).padding(.horizontal, 6)
                 }
-                .popover(isPresented: $jump) { PageJump(ctl: ctl, done: { jump = false }) }
+                .popover(isPresented: $jump) { WithPerceptionTracking { PageJump(ctl: ctl, done: { jump = false }) 
+}}
                 .accessibilityLabel("第 \(ctl.page + 1) 页，共 \(ctl.count) 页，跳页")
             }
             if abs(ctl.zoom - 1) > 0.01 || ctl.locked {
@@ -101,7 +103,8 @@ struct ViewHUD: View {
             else { row.glassBackground(Capsule()) }
         }
         .padding(10)
-    }
+    
+}}
 }
 
 struct PageJump: View {
@@ -110,7 +113,7 @@ struct PageJump: View {
     @State private var n = 1
     @State private var field = ""
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         VStack(spacing: 12) {
             HStack {
                 TextField("页码", text: $field).keyboardType(.numberPad).textFieldStyle(.roundedBorder).frame(width: 56)
@@ -118,16 +121,17 @@ struct PageJump: View {
                 Stepper(value: $n, in: 1...max(1, ctl.count)) {
                     Text("第 \(n) / \(ctl.count) 页").font(.body.monospacedDigit()).lineLimit(1).fixedSize(horizontal: true, vertical: false)
                 }
-                    .onChange(of: n) { _, v in field = "\(v)" }
+                    .cwOnChange(of: n) { _, v in field = "\(v)" }
                 Button("前往", action: go).glassButton(prominent: true)
             }
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack(spacing: 10) {
-                        ForEach(0..<ctl.count, id: \.self) { i in
+                        ForEach(0..<ctl.count, id: \.self) { i in WithPerceptionTracking {
                             Button { n = i + 1; go() } label: { PageThumb(ctl: ctl, i: i, current: i == ctl.page) }
                                 .buttonStyle(.plain).id(i)
-                        }
+                        
+}}
                     }
                     .padding(.vertical, 4)
                 }
@@ -137,7 +141,8 @@ struct PageJump: View {
         .padding()
         .frame(width: 340, height: 460)
         .onAppear { n = ctl.page + 1; field = "\(n)" }
-    }
+    
+}}
 
     private func go() {
         let v = Int(field) ?? n
@@ -151,7 +156,7 @@ private struct PageThumb: View {
     let i: Int
     let current: Bool
     @State private var img: UIImage?
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         HStack(spacing: 12) {
             Group {
                 if let img { Image(uiImage: img).resizable().aspectRatio(contentMode: .fit) }
@@ -165,7 +170,8 @@ private struct PageThumb: View {
         }
         .contentShape(Rectangle())
         .task { if img == nil { img = ctl.thumb?(i) } }
-    }
+    
+}}
 }
 
 // MARK: ⌘ + scroll wheel / trackpad scroll → zoom around the pointer.

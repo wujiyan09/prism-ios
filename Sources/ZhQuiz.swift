@@ -1,4 +1,5 @@
 import SwiftUI
+import Perception
 
 // Chinese 範文 quiz screens. Sets are named "<UNIT>-<SEC>-<n>" (SEC = YW/ZC/FX/ZH).
 // Custom ranges are passed to MathQuizRunner as "z-xxx:SEC" entries in MathQuizSpec.custom.
@@ -31,7 +32,7 @@ struct ZhSetsView: View {
     let chapterID: String
     @Environment(ProgressStore.self) private var prog
     @State private var counts: [String: Double] = [:]
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let c = MathLibrary.shared.chapter(chapterID)
         let sets = c?.sets ?? []
         List {
@@ -42,7 +43,7 @@ struct ZhSetsView: View {
                     let n = Int(counts[code] ?? Double(min(15, total)))
                     Section {
                         ForEach(ss, id: \.id) { s in
-                            NavigationLink(value: Route.mathQuiz(.set(s.id))) {
+                            CWLink(value: Route.mathQuiz(.set(s.id))) {
                                 HStack {
                                     Image(systemName: "list.number").foregroundStyle(Color.accentColor).frame(width: 24)
                                     Text(s.l).font(.headline)
@@ -58,7 +59,7 @@ struct ZhSetsView: View {
                                 Slider(value: Binding(get: { Double(min(max(n, 5), total)) }, set: { counts[code] = $0.rounded() }), in: 5...Double(max(total, 6)), step: 1)
                             }
                         }
-                        NavigationLink(value: Route.mathQuiz(.custom(["\(chapterID):\(code)"], max(1, min(n, total)), true))) {
+                        CWLink(value: Route.mathQuiz(.custom(["\(chapterID):\(code)"], max(1, min(n, total)), true))) {
                             Label("開始 \(ZhSec.name(code)) 測驗", systemImage: "play.fill").bold()
                         }
                     } header: {
@@ -75,7 +76,8 @@ struct ZhSetsView: View {
         .navigationTitle(c?.t ?? "")
         .navigationBarTitleDisplayMode(.inline)
         .task { await MathContent.shared.ensure(chapterID) }
-    }
+    
+}}
 }
 
 /// Custom range for Chinese: pick 範文 and sections, then a question count.
@@ -97,7 +99,7 @@ struct ZhCustomSection: View {
         }
     }
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Section {
             HStack {
                 Button(picked.count == chs.count ? "全部取消" : "全選") {
@@ -109,7 +111,7 @@ struct ZhCustomSection: View {
             .buttonStyle(.borderless)
             .listRowBackground(Color.cardBackground)
             ForEach(lib.books("zh")) { b in
-                ForEach(b.chs.filter { !$0.sets.isEmpty }) { c in
+                ForEach(b.chs.filter { !$0.sets.isEmpty }) { c in WithPerceptionTracking {
                     Button { toggle(c.id) } label: {
                         HStack {
                             Image(systemName: picked.contains(c.id) ? "checkmark.circle.fill" : "circle")
@@ -120,7 +122,8 @@ struct ZhCustomSection: View {
                         }
                     }
                     .listRowBackground(Color.cardBackground)
-                }
+                
+}}
             }
         } header: {
             Text("自訂範圍 · 範文")
@@ -143,7 +146,7 @@ struct ZhCustomSection: View {
                 }
             }
             .listRowBackground(Color.cardBackground)
-            NavigationLink(value: Route.mathQuiz(.custom(entries, max(1, min(n, max(available, 1))), true))) {
+            CWLink(value: Route.mathQuiz(.custom(entries, max(1, min(n, max(available, 1))), true))) {
                 Label("開始", systemImage: "play.fill").bold()
             }
             .disabled(entries.isEmpty)
@@ -153,7 +156,8 @@ struct ZhCustomSection: View {
         } footer: {
             Text("先出沒做過的題，再出做錯的題。")
         }
-    }
+    
+}}
 
     private func toggle(_ id: String) {
         var s = picked

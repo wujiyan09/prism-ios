@@ -1,12 +1,12 @@
 import SwiftUI
+import Perception
 import AuthenticationServices
-import Observation
 
 /// Google sign-in + cross-device sync (last writer wins per record).
 /// Local changes are found by diffing against the last synced snapshot, so anything changed offline
 /// is pushed the next time sync runs.
 @MainActor
-@Observable
+@Perceptible
 final class SyncManager: NSObject, ASWebAuthenticationPresentationContextProviding {
     static let shared = SyncManager()
     static let base = URL(string: "https://prism-sync.wujiyan2009.workers.dev")!

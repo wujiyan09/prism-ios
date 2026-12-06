@@ -1,13 +1,13 @@
 import SwiftUI
+import Perception
 import AuthenticationServices
 import CryptoKit
-import Observation
 
 /// Google 云端硬盘备份: mirrors the app's own data (notes, PDF handwriting, scratch paper, imports, records, settings)
 /// into a "Prism 备份" folder in the user's Drive. drive.file scope: the app only sees files it created.
 /// Only changed files upload (SHA-256 manifest). 从备份恢复 downloads everything back.
 @MainActor
-@Observable
+@Perceptible
 final class DriveBackup: NSObject, ASWebAuthenticationPresentationContextProviding {
     static let shared = DriveBackup()
 
@@ -348,7 +348,7 @@ struct DriveBackupView: View {
     @State private var confirmRestore = false
     @State private var restored = false
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Form {
             Section {
                 if b.signedIn {
@@ -383,5 +383,6 @@ struct DriveBackupView: View {
         .alert("恢复完成", isPresented: $restored) {
             Button("好") {}
         } message: { Text("请从多任务界面完全关掉 \(AppBrand.name) 再打开，恢复的内容才会显示。") }
-    }
+    
+}}
 }

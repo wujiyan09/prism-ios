@@ -1,4 +1,5 @@
 import SwiftUI
+import Perception
 import PDFKit
 import UIKit.UIGestureRecognizerSubclass
 
@@ -44,7 +45,7 @@ struct PadSource {
 struct PadMC { var count: Int; var selected: Int?; var pick: (Int) -> Void }
 
 /// Shared, in-process hub: the active canvas, live stroke sync between windows, and the main window's controls.
-@Observable
+@Perceptible
 final class PadHub {
     static let shared = PadHub()
 
@@ -70,13 +71,13 @@ final class PadHub {
     }
     var padOpen = false { didSet { if padOpen != oldValue { if !padOpen { latest = [:] }; NotificationCenter.default.post(name: .padState, object: nil) } } }
     /// Id of the stroke being previewed; cleared when its PKStroke commits or the touch is cancelled.
-    @ObservationIgnored var strokeSeq = 0
+    @PerceptionIgnored var strokeSeq = 0
 
-    @ObservationIgnored var prev: (() -> Void)?
-    @ObservationIgnored var next: (() -> Void)?
-    @ObservationIgnored private var mcPick: ((Int) -> Void)?
-    @ObservationIgnored private var latest: [String: InkDrawing] = [:]
-    @ObservationIgnored private var listeners: [String: [(id: ObjectIdentifier, f: (InkDrawing) -> Void)]] = [:]
+    @PerceptionIgnored var prev: (() -> Void)?
+    @PerceptionIgnored var next: (() -> Void)?
+    @PerceptionIgnored private var mcPick: ((Int) -> Void)?
+    @PerceptionIgnored private var latest: [String: InkDrawing] = [:]
+    @PerceptionIgnored private var listeners: [String: [(id: ObjectIdentifier, f: (InkDrawing) -> Void)]] = [:]
 
     func activate(_ s: PadSource, index i: Int = 0, force: Bool = false) {
         if force || source?.owner != s.owner || source?.pages.count != s.pages.count || source?.title != s.title { source = s }
@@ -136,11 +137,11 @@ final class PadHub {
         }
     }
     static let inkKinds: Set<Kind> = [.pen, .pencil, .marker, .monoline]
-    @ObservationIgnored private var liveListeners: [String: [(id: ObjectIdentifier, f: (Live?) -> Void)]] = [:]
-    @ObservationIgnored private var hoverAt: [String: CFTimeInterval] = [:]
-    @ObservationIgnored private var inkAt: [String: CFTimeInterval] = [:]
+    @PerceptionIgnored private var liveListeners: [String: [(id: ObjectIdentifier, f: (Live?) -> Void)]] = [:]
+    @PerceptionIgnored private var hoverAt: [String: CFTimeInterval] = [:]
+    @PerceptionIgnored private var inkAt: [String: CFTimeInterval] = [:]
     /// The 手写板 window's scene, so sheets/pickers from the main window are never presented there.
-    @ObservationIgnored weak var padScene: UIWindowScene?
+    @PerceptionIgnored weak var padScene: UIWindowScene?
     /// The main (non-pad) window scene to present from.
     static var mainScene: UIWindowScene? {
         let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.filter { $0 !== shared.padScene }
@@ -183,21 +184,21 @@ final class PadHub {
         didSet { UserDefaults.standard.set(syncMode, forKey: "pad.syncMode") }
     }
     var mainFollows: Bool { syncMode > 0 }
-    @ObservationIgnored var navOwner: UUID?
+    @PerceptionIgnored var navOwner: UUID?
     /// Last time a window applied the other's viewport (echo guard).
-    @ObservationIgnored var padApplied = Date.distantPast
-    @ObservationIgnored var mainApplied = Date.distantPast
+    @PerceptionIgnored var padApplied = Date.distantPast
+    @PerceptionIgnored var mainApplied = Date.distantPast
     /// 同步范围: true = 页码 + 上下位置 + 缩放 (default), false = 页码 + 上下位置.
     static var syncZoom: Bool { shared.syncMode == 2 }
     /// Page the pad shows (paged sources); main window follows.
     var padIndex = 0
     /// padIndex was derived from a scroll offset (leader or follower): don't turn it into a separate page jump.
-    @ObservationIgnored var indexFromOffset = false
-    @ObservationIgnored var posX: [String: CGFloat] = [:]
+    @PerceptionIgnored var indexFromOffset = false
+    @PerceptionIgnored var posX: [String: CGFloat] = [:]
     /// Pad's visible rect per channel (drawing units): the big screen fits this whole region into its own view.
-    @ObservationIgnored var posRect: [String: CGRect] = [:]
-    @ObservationIgnored var scratchX: CGFloat = 0
-    @ObservationIgnored private var posListeners: [String: [(id: ObjectIdentifier, f: (CGFloat, CGFloat) -> Void)]] = [:]
+    @PerceptionIgnored var posRect: [String: CGRect] = [:]
+    @PerceptionIgnored var scratchX: CGFloat = 0
+    @PerceptionIgnored private var posListeners: [String: [(id: ObjectIdentifier, f: (CGFloat, CGFloat) -> Void)]] = [:]
     /// Pad's top y in logical units (continuous sources).
     /// Pad is the master: the main window always follows the pad's viewport (top y, visible width; sheet units).
     func padMoved(_ ch: String, _ y: CGFloat, _ w: CGFloat) { guard padOpen else { return }; for x in posListeners[ch] ?? [] { x.f(y, w) } }
@@ -586,12 +587,22 @@ enum PadSources {
 // MARK: Entry button
 
 struct PadButton: View {
-    @Environment(\.openWindow) private var openWindow
     var body: some View {
+        if #available(iOS 16.0, *) {
+            PadButtonModern()
+        }
+        // iOS 15：没有 openWindow，手写板窗口入口不显示。
+    }
+}
+
+@available(iOS 16.0, *)
+private struct PadButtonModern: View {
+    @Environment(\.openWindow) private var openWindow
+    var body: some View { WithPerceptionTracking {
         if UIDevice.current.userInterfaceIdiom == .pad && UIApplication.shared.supportsMultipleScenes {
             Button { openWindow(id: "pad") } label: { Label("打开手写板", systemImage: "rectangle.and.pencil.and.ellipsis") }
         }
-    }
+    }}
 }
 
 // MARK: Pad window
@@ -610,8 +621,8 @@ struct PadView: View {
         return min(max(0, hub.padIndex), s.pages.count - 1)
     }
 
-    var body: some View {
-        NavigationStack {
+    var body: some View { WithPerceptionTracking {
+        CWNavigationStack {
             Group {
                 if let s = hub.source, !s.pages.isEmpty {
                     if s.continuous {
@@ -639,23 +650,24 @@ struct PadView: View {
         }
         .onAppear { hub.padOpen = true; hub.padIndex = hub.index }
         .onDisappear { hub.padOpen = false }
-        .onChange(of: phase) { _, p in hub.padOpen = p != .background }
-        .onChange(of: hub.source?.owner) { _, _ in if hub.mainFollows { hub.padIndex = hub.index } }
-        .onChange(of: hub.padIndex) { _, i in
+        .cwOnChange(of: phase) { _, p in hub.padOpen = p != .background }
+        .cwOnChange(of: hub.source?.owner) { _, _ in if hub.mainFollows { hub.padIndex = hub.index } }
+        .cwOnChange(of: hub.padIndex) { _, i in
             if hub.indexFromOffset { hub.indexFromOffset = false; return }   // offset sync already moved the other window
             guard hub.mainFollows, let o = hub.source?.owner, i != hub.index else { return }
             NotificationCenter.default.post(name: .padPage, object: o, userInfo: ["i": i])
         }
-        .onChange(of: hub.index) { _, i in if hub.mainFollows && hub.padIndex != i { hub.indexFromOffset = true; hub.padIndex = i } }
-        .onChange(of: hub.mainFollows) { _, on in if on { hub.padIndex = hub.index } }
-        .onChange(of: hub.source?.owner, initial: true) { _, o in zlock = ZoomLock.get(o ?? "") }
+        .cwOnChange(of: hub.index) { _, i in if hub.mainFollows && hub.padIndex != i { hub.indexFromOffset = true; hub.padIndex = i } }
+        .cwOnChange(of: hub.mainFollows) { _, on in if on { hub.padIndex = hub.index } }
+        .cwOnChange(of: hub.source?.owner, initial: true) { _, o in zlock = ZoomLock.get(o ?? "") }
         .onReceive(NotificationCenter.default.publisher(for: .zoomLockChanged)) { n in
             if let o = hub.source?.owner, (n.object as? String) == o { zlock = ZoomLock.get(o) }
         }
-    }
+    
+}}
 
     @ToolbarContentBuilder private var bar: some ToolbarContent {
-        ToolbarItemGroup(placement: .topBarTrailing) {
+        ToolbarItemGroup(placement: .navigationBarTrailing) {
             if abs(zoom - 1) > 0.01 { Button("\(Int(zoom * 100))%") { if !zlock { zoom = 1 } } }
             Button { if let o = hub.source?.owner { zlock.toggle(); ZoomLock.set(o, zlock) } } label: {
                 Label(zlock ? "解锁缩放" : "锁定缩放", systemImage: zlock ? "lock.fill" : "lock.open")
@@ -688,7 +700,8 @@ struct PadView: View {
                             jumpCtl.thumb = { i in s.pages.indices.contains(i) ? s.pages[i].background() : nil }
                             jumping = true
                         } label: { Text("\(pageIndex + 1)/\(s.pages.count)").font(.subheadline.monospacedDigit()).padding(.horizontal, 6) }
-                        .popover(isPresented: $jumping) { PageJump(ctl: jumpCtl) { jumping = false }.padding().frame(minWidth: 320) }
+                        .popover(isPresented: $jumping) { WithPerceptionTracking { PageJump(ctl: jumpCtl) { jumping = false }.padding().frame(minWidth: 320) 
+}}
                         Button { hub.padIndex = min(s.pages.count - 1, pageIndex + 1) } label: { Label("下一页", systemImage: "chevron.down") }.disabled(pageIndex >= s.pages.count - 1)
                     }
                 }
@@ -704,13 +717,14 @@ struct PadView: View {
             if hub.mcCount > 0 {
                 glass {
                     HStack(spacing: 4) {
-                        ForEach(0..<min(hub.mcCount, 6), id: \.self) { i in
+                        ForEach(0..<min(hub.mcCount, 6), id: \.self) { i in WithPerceptionTracking {
                             Button { hub.pick(i) } label: {
                                 Text(["A", "B", "C", "D", "E", "F"][i]).font(.headline).frame(minWidth: 30, minHeight: 30)
                                     .foregroundStyle(hub.mcSelected == i ? Color.white : Color.primary)
                                     .background(hub.mcSelected == i ? Color.accentColor : Color.clear, in: Circle())
                             }
-                        }
+                        
+}}
                     }
                 }
             }
@@ -1005,7 +1019,7 @@ struct PadCanvas: UIViewRepresentable {
                 let z = max(v.zoomScale, 0.0001)
                 let p = g.location(in: v)
                 let (kind, color, w) = PadHub.describe(picker.selectedTool)
-                let lift = g.zOffset   // 0 (touching) … 1 (max hover height)
+                let lift = g.cwZOffset   // 0 (touching) … 1 (max hover height)
                 let eraser = kind == .eraser || kind == .bitmapEraser
                 PadHub.shared.live(ch, .init(points: [CGPoint(x: p.x / z, y: p.y / z)], color: color,
                                              width: eraser ? w : w * (1 + 1.5 * lift), kind: kind))
@@ -1071,12 +1085,13 @@ struct PadMCRegister: ViewModifier {
     let count: Int
     let selected: Int?
     let pick: (Int) -> Void
-    func body(content: Content) -> some View {
+    func body(content: Content) -> some View { WithPerceptionTracking {
         content
             .onAppear { PadHub.shared.setMC(PadMC(count: count, selected: selected, pick: pick)) }
-            .onChange(of: id + "|\(selected ?? -1)|\(count)") { _, _ in PadHub.shared.setMC(PadMC(count: count, selected: selected, pick: pick)) }
+            .cwOnChange(of: id + "|\(selected ?? -1)|\(count)") { _, _ in PadHub.shared.setMC(PadMC(count: count, selected: selected, pick: pick)) }
             .onDisappear { PadHub.shared.setMC(nil) }
-    }
+    
+}}
 }
 extension View {
     func padMC(_ id: String, count: Int, selected: Int?, pick: @escaping (Int) -> Void) -> some View {
@@ -1552,7 +1567,7 @@ final class PadPageWire: NSObject, InkCanvasDelegate {
         case .began, .changed:
             guard let p = picker else { return }
             let (kind, color, w) = PadHub.describe(p.selectedTool)
-            let lift = g.zOffset
+            let lift = g.cwZOffset
             let eraser = kind == .eraser || kind == .bitmapEraser
             PadHub.shared.live(ch, .init(points: [g.location(in: canvas)], color: color, width: eraser ? w : w * (1 + 1.5 * lift), kind: kind))
         default:
@@ -1603,15 +1618,16 @@ private struct PadSubmitHook: ViewModifier {
     let active: Bool
     let action: () -> Void
     @State private var token = UUID()
-    func body(content: Content) -> some View {
+    func body(content: Content) -> some View { WithPerceptionTracking {
         content
             .onAppear { PadHub.shared.canSubmit = active; PadSubmitHook.owner = token }
-            .onChange(of: active) { _, v in if PadSubmitHook.owner == token { PadHub.shared.canSubmit = v } }
+            .cwOnChange(of: active) { _, v in if PadSubmitHook.owner == token { PadHub.shared.canSubmit = v } }
             .onDisappear { if PadSubmitHook.owner == token { PadHub.shared.canSubmit = false; PadSubmitHook.owner = nil } }
             .onReceive(NotificationCenter.default.publisher(for: .padSubmit)) { _ in
                 if active && PadSubmitHook.owner == token { action() }
             }
-    }
+    
+}}
     @MainActor static var owner: UUID?
 }
 extension View {

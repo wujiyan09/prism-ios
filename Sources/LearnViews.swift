@@ -1,4 +1,5 @@
 import SwiftUI
+import Perception
 
 enum PartFilter: String, CaseIterable, Identifiable {
     case all, compulsory, elective
@@ -30,7 +31,7 @@ struct BookListView: View {
     @AppStorage("learn.part") private var part: PartFilter = .all
     @AppStorage("learn.status") private var status: LearnedFilter = .all
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         List {
             if query.isEmpty {
                 Section { summary }
@@ -47,7 +48,8 @@ struct BookListView: View {
         .searchable(text: $query, prompt: T("Search knowledge cards", "搜索知识卡"))
         .refreshable { await lib.refresh() }
         .toolbar { ToolbarItem(placement: .primaryAction) { FilterMenu(part: $part, status: $status) } }
-    }
+    
+}}
 
     private var summary: some View {
         let t = lib.totals
@@ -74,10 +76,11 @@ struct BookListView: View {
         let shown = books.filter { b in status == .all || b.chapters.contains { status.keep(prog.learned.contains($0.id)) } }
         if !shown.isEmpty {
             Section(title) {
-                ForEach(shown) { b in
-                    NavigationLink(value: Route.book(b.id)) { BookRow(book: b) }
+                ForEach(shown) { b in WithPerceptionTracking {
+                    CWLink(value: Route.book(b.id)) { BookRow(book: b) }
                         .listRowBackground(Color.cardBackground)
-                }
+                
+}}
             }
         }
     }
@@ -92,15 +95,16 @@ struct BookListView: View {
             }
         }
         return Section(T("\(hits.count) cards", "\(hits.count) 张知识卡")) {
-            ForEach(Array(hits.enumerated()), id: \.offset) { _, h in
-                NavigationLink(value: Route.cards(h.0.id, h.1)) {
+            ForEach(Array(hits.enumerated()), id: \.offset) { _, h in WithPerceptionTracking {
+                CWLink(value: Route.cards(h.0.id, h.1)) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(h.2.t)
                         Text(h.0.name).font(.caption).foregroundStyle(.secondary)
                     }
                 }
                 .listRowBackground(Color.cardBackground)
-            }
+            
+}}
         }
     }
 }
@@ -110,7 +114,7 @@ struct FilterMenu: View {
     @Binding var status: LearnedFilter
     var showPart = true
     @Environment(\.tr) private var T
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Menu {
             if showPart {
                 Picker(T("Part", "部分"), selection: $part) {
@@ -123,14 +127,15 @@ struct FilterMenu: View {
         } label: {
             Label(T("Filter", "筛选"), systemImage: (part == .all && status == .all) ? "line.3.horizontal.decrease.circle" : "line.3.horizontal.decrease.circle.fill")
         }
-    }
+    
+}}
 }
 
 struct BookRow: View {
     let book: Book
     @Environment(ProgressStore.self) private var prog
     @Environment(\.tr) private var T
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let n = book.chapters.filter { prog.learned.contains($0.id) }.count
         HStack(spacing: 12) {
             Text(book.id)
@@ -148,7 +153,8 @@ struct BookRow: View {
             }
         }
         .padding(.vertical, 4)
-    }
+    
+}}
 }
 
 /// Textbook level 3: chapters of one book, each with a learned checkmark.
@@ -161,25 +167,26 @@ struct BookChaptersView: View {
     @State private var part: PartFilter = .all
     @State private var selecting = false
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if let b = lib.books.first(where: { $0.id == bookID }) {
             let shown = b.chapters.filter { status.keep(prog.learned.contains($0.id)) }
             List {
                 Section {
-                    ForEach(shown) { c in
+                    ForEach(shown) { c in WithPerceptionTracking {
                         Group {
                             if selecting {
                                 Button { withAnimation { prog.toggleLearned(c.id) } } label: { ChapterRow(chapter: c, showCheck: true) }
                                     .buttonStyle(.plain)
                             } else {
-                                NavigationLink(value: Route.chapter(c.id)) { ChapterRow(chapter: c) }
+                                CWLink(value: Route.chapter(c.id)) { ChapterRow(chapter: c) }
                                     .simultaneousGesture(LongPressGesture(minimumDuration: 0.45).onEnded { _ in
                                         withAnimation { selecting = true }
                                     })
                             }
                         }
                         .listRowBackground(Color.cardBackground)
-                    }
+                    
+}}
                     if shown.isEmpty {
                         Text(status == .learned ? T("No chapters marked as learned yet.", "还没有标记为已学的章节。") : T("All chapters learned.", "全部章节都学完了。"))
                             .foregroundStyle(.secondary)
@@ -217,19 +224,21 @@ struct BookChaptersView: View {
         } else {
             ContentUnavailableView(T("Not found", "找不到"), systemImage: "questionmark")
         }
-    }
+    
+}}
 }
 
 struct StatPill: View {
     let value: String
     let label: String
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         VStack(alignment: .leading, spacing: 0) {
             Text(value).font(.title2.bold()).monospacedDigit()
             Text(label).font(.caption).foregroundStyle(.secondary)
         }
         .frame(minWidth: 64, alignment: .leading)
-    }
+    
+}}
 }
 
 struct ChapterRow: View {
@@ -237,7 +246,7 @@ struct ChapterRow: View {
     var showCheck = false
     @Environment(ProgressStore.self) private var prog
     @Environment(\.tr) private var T
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let s = prog.stat(chapter.mc)
         let learned = prog.learned.contains(chapter.id)
         HStack(spacing: 12) {
@@ -245,7 +254,7 @@ struct ChapterRow: View {
                 Image(systemName: learned ? "checkmark.circle.fill" : "circle")
                     .font(.title2)
                     .foregroundStyle(learned ? Color.green : Color.secondary)
-                    .contentTransition(.symbolEffect(.replace))
+                    .cwSymbolReplaceTransition()
                     .transition(.move(edge: .leading).combined(with: .opacity))
                     .accessibilityLabel(learned ? T("Learned", "已学") : T("Not learned", "未学"))
             }
@@ -264,7 +273,8 @@ struct ChapterRow: View {
             }
         }
         .contentShape(Rectangle())
-    }
+    
+}}
 }
 
 // MARK: - Chapter
@@ -277,7 +287,7 @@ struct ChapterView: View {
     @Environment(\.tr) private var T
     @State private var tab = 0
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if let c = lib.chapter(chapterID) {
             List {
                 Section {
@@ -318,19 +328,20 @@ struct ChapterView: View {
         } else {
             ContentUnavailableView(T("Not found", "找不到"), systemImage: "questionmark")
         }
-    }
+    
+}}
 
     @ViewBuilder private func cardsTab(_ c: Chapter) -> some View {
         Section {
-            NavigationLink(value: Route.cards(c.id, 0)) {
+            CWLink(value: Route.cards(c.id, 0)) {
                 Label(T("Read from the start", "从第一张开始"), systemImage: "rectangle.stack")
             }
             .listRowBackground(Color.cardBackground)
         }
-        ForEach(groupedCards(c), id: \.0) { sec, list in
+        ForEach(groupedCards(c), id: \.0) { sec, list in WithPerceptionTracking {
             Section(sec.isEmpty ? T("Cards", "知识卡") : sectionTitle(c, sec)) {
-                ForEach(list, id: \.0) { i, k in
-                    NavigationLink(value: Route.cards(c.id, i)) {
+                ForEach(list, id: \.0) { i, k in WithPerceptionTracking {
+                    CWLink(value: Route.cards(c.id, i)) {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(k.t)
@@ -344,9 +355,11 @@ struct ChapterView: View {
                         }
                     }
                     .listRowBackground(Color.cardBackground)
-                }
+                
+}}
             }
-        }
+        
+}}
     }
 
     private func sectionTitle(_ c: Chapter, _ num: String) -> String {
@@ -367,7 +380,7 @@ struct ChapterView: View {
     @ViewBuilder private func practiceTab(_ c: Chapter) -> some View {
         let s = prog.stat(c.mc)
         Section {
-            ForEach([10, 20, 40].filter { $0 < c.mc.count } + [c.mc.count], id: \.self) { n in
+            ForEach([10, 20, 40].filter { $0 < c.mc.count } + [c.mc.count], id: \.self) { n in WithPerceptionTracking {
                 Button {
                     scene.start(c.name, Array(prog.prioritised(c.mc).prefix(n)))
                 } label: {
@@ -375,7 +388,8 @@ struct ChapterView: View {
                           systemImage: n == 10 ? "play.fill" : "play")
                 }
                 .listRowBackground(Color.cardBackground)
-            }
+            
+}}
         } header: {
             Text(T("Multiple choice", "选择题"))
         } footer: {
@@ -389,7 +403,7 @@ struct ChapterView: View {
         }
         if bySec.count > 1 {
             Section(T("By section", "按小节")) {
-                ForEach(bySec, id: \.0) { title, keys in
+                ForEach(bySec, id: \.0) { title, keys in WithPerceptionTracking {
                     let st = prog.stat(keys)
                     Button {
                         scene.start(title, Array(prog.prioritised(keys).prefix(10)))
@@ -402,7 +416,8 @@ struct ChapterView: View {
                         }
                     }
                     .listRowBackground(Color.cardBackground)
-                }
+                
+}}
             }
         }
         if !c.elective, let t = Topics.bookTopic[c.bookID] {
@@ -441,9 +456,9 @@ struct ChapterView: View {
 
     @ViewBuilder private func handsOnTab(_ c: Chapter) -> some View {
         Section {
-            ForEach(c.pr, id: \.self) { k in
+            ForEach(c.pr, id: \.self) { k in WithPerceptionTracking {
                 if let it = lib.items[k], let p = it.practical {
-                    NavigationLink(value: Route.practical(k)) {
+                    CWLink(value: Route.practical(k)) {
                         HStack {
                             Text(T(p.t, p.tz ?? p.t))
                             Spacer()
@@ -456,7 +471,8 @@ struct ChapterView: View {
                     }
                     .listRowBackground(Color.cardBackground)
                 }
-            }
+            
+}}
         } footer: {
             Text(T("SQL, Python, JavaScript and HTML are checked automatically. PHP shows a model answer.", "SQL、Python、JavaScript 和 HTML 会自动判对错；PHP 给参考答案。"))
         }
@@ -476,7 +492,7 @@ struct CardPagerView: View {
     @State private var visited: Set<Int> = []
     @Environment(SceneModel.self) private var scene
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if let c = lib.chapter(chapterID), c.isStub {
             DownloadOverlay().task { await lib.ensureChapter(chapterID) }
         } else if let c = lib.chapter(chapterID), !c.cards.isEmpty {
@@ -499,18 +515,18 @@ struct CardPagerView: View {
             .appScreen()
             .navigationTitle(c.name)
             .navigationBarTitleDisplayMode(.inline)
-            .focusable()
-            .focusEffectDisabled()
+            .cwFocusable()
+            .cwFocusEffectDisabled()
             .focused($focused)
-            .onKeyPress(.leftArrow) { if i > 0 { index = i - 1 }; return .handled }
-            .onKeyPress(.rightArrow) { if i < c.cards.count - 1 { index = i + 1 }; return .handled }
+            .cwOnArrowKey(.left) { if i > 0 { index = i - 1 }; return .handled }
+            .cwOnArrowKey(.right) { if i < c.cards.count - 1 { index = i + 1 }; return .handled }
             .focusedSceneValue(\.pager, PagerActions(prev: i > 0 ? { index = i - 1 } : nil,
                                                        next: i < c.cards.count - 1 ? { index = i + 1 } : nil))
             .keyPager(PagerActions(prev: i > 0 ? { index = i - 1 } : nil,
                                                        next: i < c.cards.count - 1 ? { index = i + 1 } : nil))
             .onAppear { prog.seen.insert("\(c.id)-\(i)"); focused = true }
             .noteRecent(.cards(c.id, i), c.name, T("Card \(i + 1) of \(c.cards.count) · ", "第 \(i + 1)/\(c.cards.count) 张 · ") + c.cards[i].t)
-            .onChange(of: i) { _, n in prog.seen.insert("\(c.id)-\(n)"); visited.insert(n); tickIfRead(c) }
+            .cwOnChange(of: i) { _, n in prog.seen.insert("\(c.id)-\(n)"); visited.insert(n); tickIfRead(c) }
             .onAppear { visited.insert(i) }
             .deepSeek(DSContext.ictCard(c, i))
             .pageNav {
@@ -529,7 +545,8 @@ struct CardPagerView: View {
         } else {
             ContentUnavailableView(T("No cards", "没有知识卡"), systemImage: "rectangle.stack")
         }
-    }
+    
+}}
 }
 
 extension CardPagerView {
@@ -548,7 +565,7 @@ struct CardContent: View {
     @Environment(\.tr) private var T
     @State private var open: Set<Int> = []
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 4) {
                 Text([card.sec, card.ty, position].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
@@ -561,9 +578,10 @@ struct CardContent: View {
             }
             RichText(html: T.en ? (card.en ?? card.zh ?? "") : (card.zh ?? card.en ?? ""))
             if let demo = card.demo { DemoView(demo: demo).id(card.t) }
-            ForEach(Array((card.code ?? []).enumerated()), id: \.offset) { _, c in
+            ForEach(Array((card.code ?? []).enumerated()), id: \.offset) { _, c in WithPerceptionTracking {
                 CodeSnippetView(snip: c)
-            }
+            
+}}
             ForEach(Array((card.ex ?? []).enumerated()), id: \.offset) { j, e in
                 let mistake = e.mistake == true
                 VStack(alignment: .leading, spacing: 10) {
@@ -586,5 +604,6 @@ struct CardContent: View {
             }
         }
         .card()
-    }
+    
+}}
 }

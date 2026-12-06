@@ -1,5 +1,5 @@
 import SwiftUI
-import Observation
+import Perception
 
 /// "刚才在学": the last place visited in each section, saved on device.
 enum RecentTarget: Codable, Hashable {
@@ -29,7 +29,7 @@ struct RecentEntry: Codable, Hashable {
     var time: Double = Date().timeIntervalSince1970
 }
 
-@Observable
+@Perceptible
 final class RecentStore {
     static let shared = RecentStore()
     var entries: [String: RecentEntry] = [:] { didSet { save() } }
@@ -90,7 +90,7 @@ struct RecentSection: View {
     @Environment(\.tr) private var T
     @State private var store = RecentStore.shared
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if !ReviewStore.shared.pending.isEmpty && (section == .learn || section == .daily) {
             Section(T("Waiting for self-marking", "待自评")) { PendingReviewRows(section: section) }
         }
@@ -102,7 +102,7 @@ struct RecentSection: View {
                             .font(.system(size: 17, weight: .semibold))
                             .foregroundStyle(.white)
                             .frame(width: 36, height: 36)
-                            .background(section.tint.gradient, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                            .background(section.tint.cwGradient, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
                         VStack(alignment: .leading, spacing: 2) {
                             Text(e.title).font(.headline).foregroundStyle(.primary).lineLimit(2)
                             if !e.detail.isEmpty { Text(e.detail).font(.caption).foregroundStyle(.secondary).lineLimit(1) }
@@ -118,7 +118,8 @@ struct RecentSection: View {
                 Text(T("Just now", "刚才在学"))
             }
         }
-    }
+    
+}}
 
     private func icon(_ t: RecentTarget) -> String {
         switch t {
@@ -176,7 +177,7 @@ private struct NoteRecent: ViewModifier {
     let title: String
     let detail: String
     @Environment(SceneModel.self) private var scene
-    func body(content: Content) -> some View {
+    func body(content: Content) -> some View { WithPerceptionTracking {
         content
             .onAppear {
                 RecentStore.shared.note(scene.section, target, title, detail)
@@ -189,9 +190,10 @@ private struct NoteRecent: ViewModifier {
                     ResumeStore.shared.touch(Activity(id: "t:" + String(describing: target), title: title, subject: subj, target: target))
                 }
             }
-            .onChange(of: target) { _, t in RecentStore.shared.note(scene.section, t, title, detail) }
+            .cwOnChange(of: target) { _, t in RecentStore.shared.note(scene.section, t, title, detail) }
             .onDisappear { LastOpen.clear(target) }
-    }
+    
+}}
 }
 extension View {
     func noteRecent(_ target: RecentTarget, _ title: String, _ detail: String = "") -> some View {

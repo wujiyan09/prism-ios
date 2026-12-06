@@ -1,4 +1,5 @@
 import SwiftUI
+import Perception
 import UIKit
 import SwiftMath
 
@@ -129,10 +130,10 @@ struct MathText: View {
     @AppStorage(Reading.paraKey) private var para = Reading.paraDefault
     @AppStorage(Reading.sizeKey) private var scale = Reading.sizeDefault
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let blocks = MathText.blocks(text)
         VStack(alignment: .leading, spacing: para) {
-            ForEach(Array(blocks.enumerated()), id: \.offset) { _, b in
+            ForEach(Array(blocks.enumerated()), id: \.offset) { _, b in WithPerceptionTracking {
                 switch b {
                 case .para(let s):
                     inline(s)
@@ -145,11 +146,13 @@ struct MathText: View {
                 case .table(let rows):
                     MathTable(rows: rows, head: "row", size: size - 2)
                 }
-            }
+            
+}}
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .textSelection(.enabled)
-    }
+    
+}}
 
     private var uiColor: UIColor {
         let base = UIColor(color)
@@ -269,7 +272,7 @@ struct DisplayMath: View {
     let tex: String
     let size: CGFloat
     let color: UIColor
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if let r = TeX.render(tex, size: size, color: color, display: true) {
             ScrollView(.horizontal, showsIndicators: false) {
                 Image(uiImage: r.image)
@@ -277,11 +280,12 @@ struct DisplayMath: View {
             }
             .frame(maxWidth: .infinity)
             .frame(height: r.image.size.height + 4)
-            .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+            .cwScrollBounceBasedOnSize(horizontal: true)
         } else {
             Text(tex).font(.system(size: size, design: .monospaced)).foregroundStyle(.secondary)
         }
-    }
+    
+}}
 }
 
 /// Table with LaTeX cells. head: "row" | "col" | "both" | "".
@@ -290,13 +294,13 @@ struct MathTable: View {
     let head: String
     var size: CGFloat = 15
     @Environment(\.colorScheme) private var scheme
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let color = UIColor.label.resolvedColor(with: UITraitCollection(userInterfaceStyle: scheme == .dark ? .dark : .light))
         ScrollView(.horizontal, showsIndicators: false) {
             Grid(horizontalSpacing: 0, verticalSpacing: 0) {
-                ForEach(Array(rows.enumerated()), id: \.offset) { r, row in
+                ForEach(Array(rows.enumerated()), id: \.offset) { r, row in WithPerceptionTracking {
                     GridRow {
-                        ForEach(Array(row.enumerated()), id: \.offset) { c, cell in
+                        ForEach(Array(row.enumerated()), id: \.offset) { c, cell in WithPerceptionTracking {
                             let isHead = ((head == "row" || head == "both") && r == 0) || ((head == "col" || head == "both") && c == 0)
                             MathText.inlineText(cell, size: size, weight: isHead ? .semibold : .regular, color: color)
                                 .fixedSize()
@@ -304,15 +308,18 @@ struct MathTable: View {
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                                 .background(isHead ? Color.secondary.opacity(0.15) : Color.clear)
                                 .overlay(Rectangle().stroke(Color.secondary.opacity(0.35), lineWidth: 0.5))
-                        }
+                        
+}}
                     }
-                }
+                
+}}
             }
             .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(Color.secondary.opacity(0.35), lineWidth: 0.5))
         }
-        .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
-    }
+        .cwScrollBounceBasedOnSize(horizontal: true)
+    
+}}
 }
 
 /// Maths with Chinese inside (e.g. $P(\text{两人都在}\mid\text{至少一人})$): SwiftMath drops CJK,

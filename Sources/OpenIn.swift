@@ -1,8 +1,9 @@
 import SwiftUI
+import Perception
 import PDFKit
 
 /// Files sent to Prism from another app's share sheet ("拷贝到 Prism") or opened from Files.
-@Observable
+@Perceptible
 final class OpenIn {
     static let shared = OpenIn()
     struct Item: Identifiable { let id = UUID(); var name: String; var doc: PDFDocument?; var error: String?; var restored = false }
@@ -37,7 +38,7 @@ struct OpenInSheet: View {
     @State private var newFolder = false
     @State private var newName = ""
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Form {
             if let e = item.error {
                 Label(e, systemImage: "exclamationmark.triangle").foregroundStyle(.red)
@@ -91,10 +92,11 @@ struct OpenInSheet: View {
                 NoteStore.shared.addFolder("", n); folder = n
             }
         }
-    }
+    
+}}
     private var title: String { name.trimmingCharacters(in: .whitespaces).isEmpty ? item.name : name }
     private func finish(_ s: String) {
         done = s
-        Task { await SyncManager.shared.sync(); try? await Task.sleep(for: .seconds(1)); dismiss() }
+        Task { await SyncManager.shared.sync(); try? await Task.sleep(nanoseconds: UInt64(1 * 1_000_000_000)); dismiss() }
     }
 }

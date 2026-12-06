@@ -1,4 +1,5 @@
 import SwiftUI
+import Perception
 import PDFKit
 
 // MARK: - 把 PDF 题目转成可作答
@@ -6,7 +7,7 @@ import PDFKit
 // cropped from the page), reading answer / marking-scheme pages in the same PDF when there are any.
 // Runs in the background over every page (no page limit), in batches, with progress on the new paper.
 
-@MainActor @Observable
+@MainActor @Perceptible
 final class ImpConvert {
     static let shared = ImpConvert()
     /// paper id → progress text (nil when done)
@@ -78,7 +79,7 @@ struct PDFQuizSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var error: String?
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Form {
             Section {
                 Text("把这份 PDF 上已有的题目逐页拆成可以直接作答的题：选择题带选项，长题保留小题和分数，附图从页面裁出。PDF 里如果有答案或评分标准页，会自动对上；没有的话答案留空，你可以自己填。")
@@ -95,7 +96,8 @@ struct PDFQuizSheet: View {
         .navigationTitle("把 PDF 题目转成可作答")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } } }
-    }
+    
+}}
 
     private func convert() {
         guard let d = pdf() else { error = "读不到 PDF"; return }

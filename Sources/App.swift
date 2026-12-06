@@ -1,5 +1,5 @@
 import SwiftUI
-import Observation
+import Perception
 
 @main
 struct ICTApp: App {
@@ -13,6 +13,7 @@ struct ICTApp: App {
 
     var body: some Scene {
         WindowGroup {
+            WithPerceptionTracking {
             RootView().overlay { ExportHUD() }
                 .preferredColorScheme(appearance == "light" ? .light : (appearance == "dark" ? .dark : nil))
                 .environment(library)
@@ -30,15 +31,17 @@ struct ICTApp: App {
                 .task { SyncManager.shared.start() }
                 .task { DriveBackup.shared.start() }
                 .onOpenURL { OpenIn.shared.receive($0) }
-                .sheet(item: Binding(get: { OpenIn.shared.item }, set: { OpenIn.shared.item = $0 })) { it in
-                    NavigationStack { OpenInSheet(item: it) }
-                }
-                .onChange(of: phase) { _, p in
+                .sheet(item: Binding(get: { OpenIn.shared.item }, set: { OpenIn.shared.item = $0 })) { it in WithPerceptionTracking {
+                    CWNavigationStack { OpenInSheet(item: it) }
+                
+}}
+                .cwOnChange(of: phase) { _, p in
                     if p != .active { InkSafety.flushAll() }   // write pending ink before the app can be killed
                     if p == .active { Reminders.shared.reschedule(); Task { await PortalSubmit.shared.flush() } }
                     if p != .inactive { Task { await SyncManager.shared.sync() } }
                     if p == .background { DriveBackup.shared.autoBackup() }
                 }
+            }
         }
         .commands {
             SectionCommands()
@@ -47,8 +50,10 @@ struct ICTApp: App {
         }
         // 手写板: opened on the iPad screen while Prism runs on an external display. Never receives URLs.
         WindowGroup("手写板", id: "pad") {
+            WithPerceptionTracking {
             PadView()
                 .preferredColorScheme(appearance == "light" ? .light : (appearance == "dark" ? .dark : nil))
+            }
         }
         .handlesExternalEvents(matching: [])
     }
@@ -93,7 +98,7 @@ extension Color {
 extension View {
     /// Card-style grouped list on the app background.
     func appList() -> some View {
-        self.scrollContentBackground(.hidden).appScreen().softEdges()
+        self.cwScrollContentBackgroundHidden().appScreen().softEdges()
     }
     /// Same background as build-10 (only on content pages).
     func appScreen() -> some View {
@@ -267,13 +272,13 @@ enum ToolKind: String, CaseIterable, Hashable, Identifiable {
 }
 
 /// Per-window state: current section, navigation paths and the active practice session.
-@Observable
+@Perceptible
 final class SceneModel {
     /// Relaunch: back to the last section; first launch / unknown → 最近使用.
     var section: AppSection = AppSection(rawValue: UserDefaults.standard.string(forKey: "last.section") ?? "") ?? .recent {
         didSet { UserDefaults.standard.set(section.rawValue, forKey: "last.section") }
     }
-    var paths: [AppSection: NavigationPath] = [:]
+    var paths: [AppSection: [Route]] = [:]
     var session: Session? {
         didSet {
             guard let old = oldValue, old !== session else { return }
@@ -289,7 +294,7 @@ final class SceneModel {
         }
     }
 
-    func path(_ s: AppSection) -> NavigationPath { paths[s] ?? NavigationPath() }
+    func path(_ s: AppSection) -> [Route] { paths[s] ?? [Route]() }
 
     var cardTask: (exam: UUID, task: String, chapter: String)?
 
@@ -311,7 +316,7 @@ final class SceneModel {
     func open(_ s: AppSection, _ route: Route? = nil) {
         section = s
         if let route {
-            var p = NavigationPath()
+            var p = [Route]()
             p.append(route)
             paths[s] = p
         }
@@ -335,14 +340,15 @@ struct SectionCommands: Commands {
     var body: some Commands {
         CommandMenu(lang == "en" ? "Go" : "前往") {
             let _ = (orderRaw, hiddenRaw)
-            ForEach(AppSection.visible) { s in
+            ForEach(AppSection.visible) { s in WithPerceptionTracking {
                 if let k = s.shortcut {
                     Button(s.title(Tr(en: lang == "en"))) { selection?.wrappedValue = s }
                         .keyboardShortcut(k, modifiers: .command)
                 } else {
                     Button(s.title(Tr(en: lang == "en"))) { selection?.wrappedValue = s }
                 }
-            }
+            
+}}
         }
     }
 }

@@ -1,12 +1,13 @@
 import SwiftUI
+import Perception
 
 struct ToolsView: View {
     @Environment(\.tr) private var T
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         List {
             RecentSection(section: .tools)
-            ForEach(ToolKind.allCases) { k in
-                NavigationLink(value: Route.tool(k)) {
+            ForEach(ToolKind.allCases) { k in WithPerceptionTracking {
+                CWLink(value: Route.tool(k)) {
                     Label {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(k.title(T))
@@ -15,19 +16,21 @@ struct ToolsView: View {
                     } icon: { Image(systemName: k.icon) }
                 }
                 .listRowBackground(Color.cardBackground)
-            }
+            
+}}
         }
         .listStyle(.insetGrouped)
         .appList()
         .navigationTitle(T("Tools", "工具"))
         .sectionToolbar()
-    }
+    
+}}
 }
 
 struct ToolView: View {
     let kind: ToolKind
     @Environment(\.tr) private var T
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Group {
             switch kind {
             case .base: BaseTool()
@@ -38,17 +41,18 @@ struct ToolView: View {
             }
         }
         .appList()
-        .scrollDismissesKeyboard(.interactively)
+        .cwScrollDismissesKeyboardInteractively()
         .navigationTitle(kind.title(T))
         .noteRecent(.tool(kind.rawValue), kind.title(T))
         .navigationBarTitleDisplayMode(.inline)
-    }
+    
+}}
 }
 
 struct ValueRow: View {
     let label: String
     let value: String
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         ViewThatFits(in: .horizontal) {
             HStack {
                 Text(label).foregroundStyle(.secondary)
@@ -61,7 +65,8 @@ struct ValueRow: View {
             }
         }
         .accessibilityElement(children: .combine)
-    }
+    
+}}
 }
 
 // MARK: Number bases
@@ -71,7 +76,7 @@ struct BaseTool: View {
     @State private var input = "200"
     @State private var base = 10
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let v = Int(input.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: " ", with: ""), radix: base)
         Form {
             Section {
@@ -82,7 +87,7 @@ struct BaseTool: View {
                 TextField(T("Value", "数值"), text: $input)
                     .font(.body.monospaced())
                     .keyboardType(base == 16 ? .asciiCapable : .numberPad)
-                    .autocorrectionDisabled().textInputAutocapitalization(.characters)
+                    .disableAutocorrection(true).textInputAutocapitalization(.characters)
             }
             .listRowBackground(Color.cardBackground)
             Section {
@@ -98,7 +103,8 @@ struct BaseTool: View {
             }
             .listRowBackground(Color.cardBackground)
         }
-    }
+    
+}}
 
     private func group(_ s: String) -> String {
         let pad = String(repeating: "0", count: (4 - s.count % 4) % 4) + s
@@ -127,7 +133,7 @@ struct TwosTool: View {
         return u >= 128 ? u - 256 : u
     }
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Form {
             Section(T("Decimal → 8-bit", "十进制 → 8 位补码")) {
                 TextField("-128…127", text: $dec).font(.body.monospaced()).keyboardType(.numbersAndPunctuation)
@@ -180,7 +186,8 @@ struct TwosTool: View {
             }
             .listRowBackground(Color.cardBackground)
         }
-    }
+    
+}}
 }
 
 // MARK: Subnet
@@ -190,7 +197,7 @@ struct SubnetTool: View {
     @State private var ip = "192.168.10.77"
     @State private var prefix = 26
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Form {
             Section {
                 TextField(T("IPv4 address", "IPv4 地址"), text: $ip).font(.body.monospaced()).keyboardType(.decimalPad)
@@ -216,7 +223,8 @@ struct SubnetTool: View {
             }
             .listRowBackground(Color.cardBackground)
         }
-    }
+    
+}}
 
     private func parse(_ s: String) -> UInt32? {
         let p = s.trimmingCharacters(in: .whitespaces).split(separator: ".").compactMap { UInt32($0) }
@@ -263,7 +271,7 @@ struct SQLTool: View {
 
     static func fresh() -> SQLDatabase { let d = SQLDatabase(); _ = try? d.exec(seed); return d }
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Form {
             Section {
                 CodeEditor(text: $sql, minHeight: 120)
@@ -287,15 +295,17 @@ struct SQLTool: View {
                 .listRowBackground(Color.cardBackground)
             }
             Section(T("Examples", "例子")) {
-                ForEach(Self.examples, id: \.self) { e in
+                ForEach(Self.examples, id: \.self) { e in WithPerceptionTracking {
                     Button { sql = e; run() } label: {
                         Text(e).font(.callout.monospaced()).foregroundStyle(.primary).multilineTextAlignment(.leading)
                     }
-                }
+                
+}}
             }
             .listRowBackground(Color.cardBackground)
         }
-    }
+    
+}}
 
     @ViewBuilder private var buttons: some View {
         Button { run() } label: { Label(T("Run", "运行"), systemImage: "play.fill") }
@@ -322,7 +332,7 @@ struct TraceTool: View {
     @State private var input = "5, 1, 4, 2, 8"
     @State private var target = "4"
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Form {
             Section {
                 Picker(T("Algorithm", "算法"), selection: $algo) {
@@ -347,7 +357,8 @@ struct TraceTool: View {
             }
             .listRowBackground(Color.cardBackground)
         }
-    }
+    
+}}
 
     private func trace() -> (head: [String], rows: [[String]], note: String, summary: String) {
         if algo == .bin {

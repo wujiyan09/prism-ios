@@ -1,8 +1,8 @@
 import SwiftUI
-import Observation
+import Perception
 
 /// Maths content is downloaded on first open (not bundled), cached offline, and updated incrementally.
-@Observable
+@Perceptible
 final class MathContent {
     static let shared = MathContent()
     static let base = URL(string: "https://prism-content.wujiyan2009.workers.dev/")!
@@ -221,7 +221,7 @@ final class MathContent {
 struct MathContentBanner: View {
     @State private var c = MathContent.shared
     @Environment(\.tr) private var T
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         switch c.state {
         case .downloading(let p):
             Section {
@@ -246,7 +246,8 @@ struct MathContentBanner: View {
         default:
             EmptyView()
         }
-    }
+    
+}}
 }
 
 // MARK: - Settings → Storage
@@ -258,12 +259,13 @@ struct StorageView: View {
     @State private var confirmDeleteDailyScratch = false
     private let lib = MathLibrary.shared
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let sizes = c.sizes()
         let total = sizes.values.reduce(0, +)
         Form {
             Section {
-                NavigationLink { DriveBackupView() } label: {
+                NavigationLink { WithPerceptionTracking { DriveBackupView() 
+}} label: {
                     LabeledContent {
                         Text(DriveBackup.shared.signedIn ? (DriveBackup.shared.lastBackup.map { $0.formatted(.relative(presentation: .named)) } ?? "已登录") : "未开启")
                     } label: { Label("Google 云端硬盘备份", systemImage: "externaldrive.badge.icloud") }
@@ -338,7 +340,7 @@ struct StorageView: View {
                     Toggle(T("Download for offline use", "下载以供离线使用"), isOn: Binding(get: { pinnedAll }, set: { on in
                         for id in ids { c.setPinned(id, on) }
                     }))
-                    ForEach(b.chs) { ch in
+                    ForEach(b.chs) { ch in WithPerceptionTracking {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(ch.label)
@@ -354,7 +356,8 @@ struct StorageView: View {
                                 Button(T("Remove", "删除"), role: .destructive) { c.remove(ch.id) }
                             }
                         }
-                    }
+                    
+}}
                     if ids.contains(where: { (sizes[$0] ?? 0) > 0 }) {
                         Button(T("Remove download", "删除下载"), role: .destructive) { for id in ids { c.remove(id) } }
                     }
@@ -366,7 +369,8 @@ struct StorageView: View {
         }
         .navigationTitle(T("Storage", "存储"))
         .onAppear { dailySize = Self.folderSize(dailyDir); imgSize = Library.imageCacheSize }
-    }
+    
+}}
 
     @State private var dailySize = 0
     @State private var imgSize = 0
@@ -390,7 +394,7 @@ struct MathStatsView: View {
     @Environment(\.tr) private var T
     private let lib = MathLibrary.shared
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let chs = lib.chapters(subj)
         let allQ = chs.flatMap { $0.sets.flatMap { $0.qids } }.map { MathMC.key($0) }
         let s = prog.stat(allQ)
@@ -434,7 +438,8 @@ struct MathStatsView: View {
         .listStyle(.insetGrouped)
         .appList()
         .navigationTitle(MathLibrary.title(subj, T) + T(" Progress", " 进度"))
-    }
+    
+}}
 
     @ViewBuilder private func pills(_ s: (done: Int, correct: Int, total: Int), _ learned: Int, _ read: Int) -> some View {
         StatPill(value: "\(learned)/\(lib.chapters(subj).count)", label: T("chapters learned", "已学章节"))

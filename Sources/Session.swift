@@ -1,8 +1,8 @@
 import PencilKit
 import SwiftUI
-import Observation
+import Perception
 
-@Observable
+@Perceptible
 final class Session: Identifiable {
     let id = UUID()
     let title: String
@@ -16,7 +16,7 @@ final class Session: Identifiable {
     var selfMarks: [Int: [Int: Int]] = [:] { didSet { persist() } }
     var submitted = false { didSet { persist() } }
     /// Autosave key (set by SceneModel.start); nil while restoring.
-    @ObservationIgnored var resumeKey: String?
+    @PerceptionIgnored var resumeKey: String?
 
     struct Snap: Codable {
         var index: Int; var mc: [Int: Int]; var text: [Int: [Int: String]]; var code: [Int: String]
@@ -145,11 +145,12 @@ struct PagerCommands: Commands {
             Button(T("Next (⌘)", "下一页（⌘）")) { pager?.next?() }
                 .keyboardShortcut("]", modifiers: .command)
             Divider()
-            ForEach(0..<4, id: \.self) { i in
+            ForEach(0..<4, id: \.self) { i in WithPerceptionTracking {
                 Button(T("Choose ", "选 ") + ["A", "B", "C", "D"][i]) { pager?.choose?(i) }
                     .keyboardShortcut(KeyEquivalent(Character(["a", "b", "c", "d"][i])), modifiers: [])
                     .disabled(pager?.choose == nil)
-            }
+            
+}}
             Divider()
             Button(T("Submit", "交卷")) {
                 if let f = pager?.submit { f() } else if PadHub.shared.canSubmit { NotificationCenter.default.post(name: .padSubmit, object: nil) }
@@ -177,7 +178,7 @@ struct PagerCommands: Commands {
 // MARK: - Session screen (native List/Form)
 
 struct SessionView: View {
-    @Bindable var session: Session
+    @Perception.Bindable var session: Session
     @Environment(Library.self) private var lib
     @Environment(ProgressStore.self) private var prog
     @Environment(SceneModel.self) private var scene
@@ -188,8 +189,8 @@ struct SessionView: View {
     @AppStorage("math.split.on") private var splitOn = true
     private var sheetKey: String { "ict-s-" + session.id.uuidString }
 
-    var body: some View {
-        NavigationStack {
+    var body: some View { WithPerceptionTracking {
+        CWNavigationStack {
             Group {
                 if session.submitted {
                     ResultView(session: session)
@@ -244,9 +245,10 @@ struct SessionView: View {
         .keyPager(actions)
         .padMC("ict-\(session.index)", count: padMCCount, selected: session.submitted ? nil : session.mc[session.index], pick: { j in actions.choose?(j) })
         .hardTopEdge()
-        .onKeyPress(.leftArrow) { guard !typing, !session.submitted else { return .ignored }; go(-1); return .handled }
-        .onKeyPress(.rightArrow) { guard !typing, !session.submitted else { return .ignored }; go(1); return .handled }
-    }
+        .cwOnArrowKey(.left) { guard !typing, !session.submitted else { return .ignored }; go(-1); return .handled }
+        .cwOnArrowKey(.right) { guard !typing, !session.submitted else { return .ignored }; go(1); return .handled }
+    
+}}
 
     private var padMCCount: Int {
         guard !session.submitted, let it = lib.items[session.keys[session.index]], it.type == .mc else { return 0 }
@@ -313,7 +315,7 @@ struct SessionView: View {
 struct QuestionHeader: View {
     let item: Item
     @Environment(\.tr) private var T
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         VStack(alignment: .leading, spacing: 10) {
             if !item.q.isEmpty {
                 RichText(html: item.q, code: item.code && !HTML.hasTag(item.q))
@@ -322,19 +324,21 @@ struct QuestionHeader: View {
             if let f = item.fig { PageImage(url: f) }
             if !item.st.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
-                    ForEach(Array(item.st.enumerated()), id: \.offset) { i, s in
+                    ForEach(Array(item.st.enumerated()), id: \.offset) { i, s in WithPerceptionTracking {
                         HStack(alignment: .firstTextBaseline, spacing: 6) {
                             if s.range(of: #"^\s*\(\d\)"#, options: .regularExpression) == nil {
                                 Text("(\(i + 1))").monospacedDigit()
                             }
                             RichText(html: s)
                         }
-                    }
+                    
+}}
                 }
             }
         }
         .padding(.vertical, 4)
-    }
+    
+}}
 
     var meta: String {
         [item.src, (!item.pct.isEmpty && item.pct != "-" && item.isReal) ? T("% correct \(item.pct)", "当年答对率 \(item.pct)") : ""]
@@ -349,7 +353,7 @@ struct OptionRow: View {
     let code: Bool
     var selected = false
     var mark: Bool? = nil   // true = correct answer, false = your wrong choice
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             MCLetter(l: letter, color: .primary)
             RichText(html: html, code: code).foregroundStyle(Color.primary)
@@ -370,17 +374,18 @@ struct OptionRow: View {
         .listRowInsets(EdgeInsets(top: 4, leading: 12, bottom: 4, trailing: 12))
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(selected ? .isSelected : [])
-    }
+    
+}}
 }
 
 struct QuestionForm: View {
     let item: Item
     let index: Int
-    @Bindable var session: Session
+    @Perception.Bindable var session: Session
     var typing: FocusState<Bool>.Binding
     @Environment(\.tr) private var T
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let hdr = QuestionHeader(item: item)
         Form {
             Section {
@@ -392,7 +397,7 @@ struct QuestionForm: View {
             switch item.type {
             case .mc:
                 Section(T("Choose one", "选一个答案")) {
-                    ForEach(Array(item.o.enumerated()), id: \.offset) { j, o in
+                    ForEach(Array(item.o.enumerated()), id: \.offset) { j, o in WithPerceptionTracking {
                         Button {
                             session.mc[index] = session.mc[index] == j ? nil : j
                             session.autoAdvance(from: index)
@@ -400,7 +405,8 @@ struct QuestionForm: View {
                             OptionRow(letter: ["A", "B", "C", "D"][min(j, 3)], html: o, code: item.code && o.contains("\n"),
                                       selected: session.mc[index] == j)
                         }
-                    }
+                    
+}}
                 }
                 .listRowBackground(Color.cardBackground)
             case .sq, .lq:
@@ -414,10 +420,9 @@ struct QuestionForm: View {
                     Section {
                         if let q = p.q, !q.isEmpty { RichText(html: q) }
                         ForEach(p.figs ?? [], id: \.self) { PageImage(url: Library.imageFile($0)) }
-                        TextField(T("Your answer", "你的答案"),
+                        CWExpandingField(T("Your answer", "你的答案"),
                                   text: Binding(get: { session.text[index]?[j] ?? "" }, set: { session.text[index, default: [:]][j] = $0 }),
-                                  axis: .vertical)
-                            .lineLimit(4...)
+                                  minLines: 4)
                             .focused(typing)
                     } header: {
                         Text([p.l ?? "", T("\(p.marks) marks", "\(p.marks) 分")].filter { !$0.isEmpty }.joined(separator: " · "))
@@ -437,20 +442,21 @@ struct QuestionForm: View {
             }
         }
         .appList()
-        .scrollDismissesKeyboard(.interactively)
-    }
+        .cwScrollDismissesKeyboardInteractively()
+    
+}}
 }
 
 // MARK: - Results
 
 struct ResultView: View {
-    @Bindable var session: Session
+    @Perception.Bindable var session: Session
     @Environment(Library.self) private var lib
     @Environment(ProgressStore.self) private var prog
     @Environment(SceneModel.self) private var scene
     @Environment(\.tr) private var T
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let sc = session.score(lib)
         let wrong = session.keys.enumerated().filter { i, k in
             guard let it = lib.items[k], it.type == .mc, !it.cancel else { return false }
@@ -476,14 +482,16 @@ struct ResultView: View {
             }
             .listRowBackground(Color.cardBackground)
             DSAnalyseChapters(chapters: Array(NSOrderedSet(array: session.keys.compactMap { lib.items[$0]?.chapterID }.filter { lib.chapter($0) != nil })) as? [String] ?? [])
-            ForEach(Array(session.keys.enumerated()), id: \.offset) { i, k in
+            ForEach(Array(session.keys.enumerated()), id: \.offset) { i, k in WithPerceptionTracking {
                 if let it = lib.items[k] { review(i, it) }
-            }
+            
+}}
         }
         .listStyle(.insetGrouped)
         .appList()
         .deepSeek(DSContext.ictResult(session, lib))
-    }
+    
+}}
 
     @ViewBuilder private func review(_ i: Int, _ it: Item) -> some View {
         let hdr = QuestionHeader(item: it)
@@ -493,10 +501,11 @@ struct ResultView: View {
             case .mc:
                 let a = session.mc[i]
                 let ok = it.cancel || a == it.a
-                ForEach(Array(it.o.enumerated()), id: \.offset) { j, o in
+                ForEach(Array(it.o.enumerated()), id: \.offset) { j, o in WithPerceptionTracking {
                     OptionRow(letter: ["A", "B", "C", "D"][min(j, 3)], html: o, code: it.code && o.contains("\n"),
                               selected: a == j, mark: j == it.a ? true : (a == j ? false : nil))
-                }
+                
+}}
                 Label {
                     Text(T("Answer", "答案") + " " + (it.cancel ? T("(cancelled, mark given)", "（题目取消，全部给分）") : (it.a >= 0 && it.a < 4 ? ["A", "B", "C", "D"][it.a] : "?"))
                          + (a == nil ? " · " + T("not answered", "未作答") : ""))
@@ -547,7 +556,7 @@ struct PageImage: View {
     let url: URL
     @State private var full = false
     @State private var tick = 0
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Group {
             let _ = tick
             if !FileManager.default.fileExists(atPath: url.path) {
@@ -559,10 +568,12 @@ struct PageImage: View {
                     .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                     .onTapGesture { full = true }
                     .accessibilityAddTraits(.isButton)
-                    .sheet(isPresented: $full) { ZoomImage(image: img) }
+                    .sheet(isPresented: $full) { WithPerceptionTracking { ZoomImage(image: img) 
+}}
             }
         }
-    }
+    
+}}
 }
 
 struct ZoomImage: View {
@@ -570,8 +581,8 @@ struct ZoomImage: View {
     @Environment(\.dismiss) private var dismiss
     @State private var scale: CGFloat = 1
     @GestureState private var pinch: CGFloat = 1
-    var body: some View {
-        NavigationStack {
+    var body: some View { WithPerceptionTracking {
+        CWNavigationStack {
             ScrollView([.horizontal, .vertical]) {
                 Image(uiImage: image).resizable().scaledToFit()
                     .frame(width: 700 * scale * pinch)
@@ -581,7 +592,8 @@ struct ZoomImage: View {
                 .onEnded { v in scale = min(4, max(0.5, scale * v.magnification)) })
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("OK") { dismiss() } } }
         }
-    }
+    
+}}
 }
 
 
@@ -593,7 +605,7 @@ extension Session {
         // 交卷-gated: no feedback before 交卷, so just wait 1 s.
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
             guard let self, self.index == i, self.mc[i] != nil, !self.submitted else { return }
-            withAnimation(.snappy) { self.index = i + 1 }
+            withAnimation(.cwSnappy) { self.index = i + 1 }
         }
     }
 }

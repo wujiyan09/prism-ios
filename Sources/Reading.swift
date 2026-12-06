@@ -1,4 +1,5 @@
 import SwiftUI
+import Perception
 import CoreText
 
 /// Apple Books–style reading settings for content (cards, questions, options, solutions).
@@ -32,16 +33,18 @@ struct ReadingText: ViewModifier {
     @AppStorage(Reading.lineKey) private var line = Reading.lineDefault
     @AppStorage(Reading.sizeKey) private var scale = Reading.sizeDefault
     var size: CGFloat = 17
-    func body(content: Content) -> some View {
+    func body(content: Content) -> some View { WithPerceptionTracking {
         content
             .font(Font(Reading.uiFont(size * scale)))
             .lineSpacing(line)
-    }
+    
+}}
 }
 
 struct ReadingMargin: ViewModifier {
     @AppStorage(Reading.marginKey) private var margin = Reading.marginDefault
-    func body(content: Content) -> some View { content.padding(.horizontal, margin) }
+    func body(content: Content) -> some View { WithPerceptionTracking { content.padding(.horizontal, margin) 
+}}
 }
 
 extension View {
@@ -65,7 +68,7 @@ struct ReadingSettingsView: View {
     A protocol is a set of rules that allows two devices to exchange data. 协议规定了数据的格式和传输方式。
     """
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         VStack(spacing: 0) {
             ScrollView {
                 MathText(text: sample, size: 17)
@@ -93,11 +96,12 @@ struct ReadingSettingsView: View {
                 }
                 .listRowBackground(Color.cardBackground)
             }
-            .scrollContentBackground(.hidden)
+            .cwScrollContentBackgroundHidden()
         }
         .appScreen()
         .navigationTitle(T("Reading", "阅读"))
-    }
+    
+}}
 
     private func slider(_ title: String, value: Binding<Double>, in r: ClosedRange<Double>, step: Double, label: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {

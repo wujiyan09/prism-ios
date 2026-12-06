@@ -1,4 +1,5 @@
 import SwiftUI
+import Perception
 
 struct RootView: View {
     #if NODUS
@@ -12,9 +13,9 @@ struct RootView: View {
     @AppStorage("theme") private var theme = AppTheme.fallback.rawValue
     @State private var scene = SceneModel()
     @State private var openNote = OpenNote.shared
-    @State private var columns = NavigationSplitViewVisibility.automatic
+    @State private var columns = CWColumns.automatic
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let T = Tr(en: lang == "en")
         Group {
             if Self.notesOnly {
@@ -38,7 +39,7 @@ struct RootView: View {
         .tint((AppTheme(rawValue: theme) ?? .fallback).accent)
         .environment(scene)
         .environment(\.tr, T)
-        .onChange(of: Reminders.shared.openExam) { _, id in
+        .cwOnChange(of: Reminders.shared.openExam) { _, id in
             guard let id else { return }
             scene.open(.plan, .exam(id))
             Reminders.shared.openExam = nil
@@ -49,19 +50,21 @@ struct RootView: View {
             // Launch: reopen the document that was open last time; with none (or it was deleted), start on 最近使用.
             if !RootRestore.done {
                 RootRestore.done = true
-                if let (s, r) = LastOpen.route() { scene.section = s; var p = NavigationPath(); p.append(r); scene.paths[s] = p }
+                if let (s, r) = LastOpen.route() { scene.section = s; var p = [Route](); p.append(r); scene.paths[s] = p }
                 else { scene.section = .recent }
             }
         }
-        .fullScreenCover(item: Binding(get: { scene.session }, set: { scene.session = $0 })) { s in
+        .fullScreenCover(item: Binding(get: { scene.session }, set: { scene.session = $0 })) { s in WithPerceptionTracking {
             SessionView(session: s)
                 .environment(scene)
                 .environment(\.tr, T)
                 .environment(lib)
                 .environment(ProgressStore.shared)
                 .environment(ExamStore.shared)
-        }
-    }
+        
+}}
+    
+}}
 
     @AppStorage("sidebar.order") private var sidebarOrder = ""
     @AppStorage("sidebar.hidden") private var sidebarHidden = ""
@@ -86,8 +89,27 @@ struct RootView: View {
         }
     }
 
+    @ViewBuilder
     private func split(_ T: Tr) -> some View {
-        NavigationSplitView(columnVisibility: $columns) {
+        if #available(iOS 16.0, *) {
+            NavigationSplitView(columnVisibility: Binding(get: { columns.native }, set: { columns = CWColumns($0) })) {
+                sidebar(T)
+            } detail: {
+                stack(scene.section)
+                    .id(scene.section)
+            }
+        } else {
+            NavigationView {
+                sidebar(T)
+                stack(scene.section, embedded: true)
+                    .id(scene.section)
+            }
+            .navigationViewStyle(.columns)
+        }
+    }
+
+    @ViewBuilder
+    private func sidebar(_ T: Tr) -> some View {
           Group {
             if Self.notesOnly, let nid = openNote.id {
                 // Nodus: an open note turns the sidebar into its page thumbnails (same column).
@@ -100,6 +122,7 @@ struct RootView: View {
                 Section {
                     ForEach(sidebarEditing.isEditing ? AppSection.ordered : AppSection.visible) { s in
                         Label(s.title(T), systemImage: s.icon).tag(s)
+                            .cwSidebarSelect(s == scene.section) { scene.section = s }
                             .opacity(AppSection.hidden.contains(s) ? 0.4 : 1)
                             .contextMenu {
                                 Button { withAnimation { sidebarEditing = .active } } label: { Label(T("Edit sidebar", "编辑侧边栏"), systemImage: "arrow.up.arrow.down") }
@@ -144,21 +167,16 @@ struct RootView: View {
             }
           }
           .animation(.easeInOut(duration: 0.28), value: openNote.id)
-          .onChange(of: openNote.sidebarToggle) { _, _ in
+          .cwOnChange(of: openNote.sidebarToggle) { _, _ in
               withAnimation(.spring(response: 0.35, dampingFraction: 0.86)) { columns = columns == .detailOnly ? .all : .detailOnly }
           }
-          .onChange(of: openNote.id) { _, v in if v == nil, columns == .detailOnly { withAnimation { columns = .automatic } } }
-        } detail: {
-            stack(scene.section)
-                .id(scene.section)
-        }
+          .cwOnChange(of: openNote.id) { _, v in if v == nil, columns == .detailOnly { withAnimation { columns = .automatic } } }
     }
 
-    private func stack(_ s: AppSection) -> some View {
-        NavigationStack(path: Binding(get: { scene.path(s) }, set: { scene.paths[s] = $0 })) {
+    private func stack(_ s: AppSection, embedded: Bool = false) -> some View {
+        RouteStack(path: Binding(get: { scene.path(s) }, set: { scene.paths[s] = $0 }), embedded: embedded) {
             SectionRoot(section: s, asRoot: true)
-                .navigationDestination(for: Route.self) { r in RouteView(route: r) }
-        }
+        } destination: { r in WithPerceptionTracking { RouteView(route: r) } }
     }
 }
 
@@ -167,7 +185,7 @@ struct RootView: View {
 struct SectionRoot: View {
     let section: AppSection
     var asRoot = false
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         switch section {
         case .learn, .dse, .quiz, .progress: SubjectListView(section: section)
         case .tools: ToolsView()
@@ -178,7 +196,8 @@ struct SectionRoot: View {
         case .plan: PlanListView()
         case .daily: DailyListView()
         }
-    }
+    
+}}
 }
 
 struct RouteView: View {
@@ -198,9 +217,10 @@ struct RouteView: View {
         default: return false
         }
     }
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         content.environment(\.zhSerif, zh)
-    }
+    
+}}
     @ViewBuilder private var content: some View {
         switch route {
         case .chapter(let id): ChapterView(chapterID: id)
@@ -263,26 +283,27 @@ struct SubjectListView: View {
         _ = orderRaw
         return Subject.ordered.filter { section == .learn || section == .quiz || section == .progress || !$0.bundled || $0.id == "math" || $0.id == "chem" }
     }
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         List {
             RecentSection(section: section)
             if section == .progress {
                 Section {
-                    NavigationLink { RunHistoryView() } label: {
+                    NavigationLink { WithPerceptionTracking { RunHistoryView() 
+}} label: {
                         Label("练习记录（\(prog.runs.count)）", systemImage: "checklist")
                     }
                 } footer: { Text("每次交卷 / 结算的成绩和每题对错。") }
                 .listRowBackground(Color.cardBackground)
             }
             Section {
-                ForEach(subjects) { sub in
-                    NavigationLink(value: Route.subject(section, sub.id)) {
+                ForEach(subjects) { sub in WithPerceptionTracking {
+                    CWLink(value: Route.subject(section, sub.id)) {
                         HStack(spacing: 14) {
                             Image(systemName: sub.icon)
                                 .font(.title2)
                                 .foregroundStyle(.white)
                                 .frame(width: 48, height: 48)
-                                .background(section.tint.gradient, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                .background(section.tint.cwGradient, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(T(sub.name, sub.nameZh)).font(.headline)
                                 Text(detail(sub)).font(.caption).foregroundStyle(.secondary)
@@ -291,7 +312,8 @@ struct SubjectListView: View {
                         .padding(.vertical, 4)
                     }
                     .listRowBackground(Color.cardBackground)
-                }
+                
+}}
                 .onMove { from, to in
                     var all = Subject.ordered
                     let shown = subjects
@@ -312,7 +334,8 @@ struct SubjectListView: View {
         .environment(\.editMode, $editing)
         .toolbar { ToolbarItem(placement: .primaryAction) { EditButton().environment(\.editMode, $editing).tint(.primary).foregroundStyle(.primary) } }
         .navigationTitle(section.title(T))
-    }
+    
+}}
 
     private func detail(_ sub: Subject) -> String {
         if sub.id == "math" && section == .dse { return T("HKCEE by topic · school papers", "HKCEE 按课题 · 学校卷") }
@@ -368,8 +391,8 @@ struct MoreRoot: View {
     @Environment(Library.self) private var lib
     @Environment(ProgressStore.self) private var prog
     @Environment(\.tr) private var T
-    var body: some View {
-        NavigationStack(path: Binding(get: { scene.path(.tools) }, set: { scene.paths[.tools] = $0 })) {
+    var body: some View { WithPerceptionTracking {
+        RouteStack(path: Binding(get: { scene.path(.tools) }, set: { scene.paths[.tools] = $0 })) {
             List {
                 Section {
                     HStack(spacing: 14) {
@@ -391,16 +414,18 @@ struct MoreRoot: View {
 
                 Section(T("Study", "学习")) {
                     let _ = (sidebarOrder, sidebarHidden)
-                    ForEach(AppSection.moreSections.filter { $0 != .settings }) { s in row(s, sub(s)) }
+                    ForEach(AppSection.moreSections.filter { $0 != .settings }) { s in WithPerceptionTracking { row(s, sub(s)) 
+}}
                 }
                 .listRowBackground(Color.cardBackground)
 
                 Section(T("Tools", "工具")) {
-                    ForEach(ToolKind.allCases) { k in
-                        NavigationLink(value: Route.tool(k)) {
+                    ForEach(ToolKind.allCases) { k in WithPerceptionTracking {
+                        CWLink(value: Route.tool(k)) {
                             Label { Text(k.title(T)) } icon: { IconTile(symbol: k.icon, color: .indigo) }
                         }
-                    }
+                    
+}}
                 }
                 .listRowBackground(Color.cardBackground)
 
@@ -412,9 +437,9 @@ struct MoreRoot: View {
             .listStyle(.insetGrouped)
             .appList()
             .navigationTitle(T("More", "更多"))
-            .navigationDestination(for: Route.self) { r in RouteView(route: r) }
-        }
-    }
+        } destination: { r in WithPerceptionTracking { RouteView(route: r) } }
+    
+}}
 
     @AppStorage("sidebar.order") private var sidebarOrder = ""
     @AppStorage("sidebar.hidden") private var sidebarHidden = ""
@@ -434,7 +459,7 @@ struct MoreRoot: View {
         }
     }
     private func row(_ s: AppSection, _ sub: String) -> some View {
-        NavigationLink(value: Route.section(s)) {
+        CWLink(value: Route.section(s)) {
             HStack(spacing: 12) {
                 IconTile(symbol: s.icon, color: s.tint)
                 VStack(alignment: .leading, spacing: 2) {
@@ -449,18 +474,19 @@ struct MoreRoot: View {
 struct IconTile: View {
     let symbol: String
     let color: Color
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Image(systemName: symbol)
             .font(.system(size: 15, weight: .semibold))
             .foregroundStyle(.white)
             .frame(width: 30, height: 30)
-            .background(color.gradient, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
-    }
+            .background(color.cwGradient, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+    
+}}
 }
 
 struct LanguageMenu: View {
     @AppStorage("lang") private var lang = "zh"
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Menu {
             Picker("Language", selection: $lang) {
                 Text("全英文 · English").tag("en")
@@ -469,21 +495,23 @@ struct LanguageMenu: View {
         } label: {
             Label(lang == "en" ? "Language" : "语言", systemImage: "globe")
         }
-    }
+    
+}}
 }
 
 /// Shared toolbar for section roots.
 struct SectionToolbar: ViewModifier {
-    func body(content: Content) -> some View {
+    func body(content: Content) -> some View { WithPerceptionTracking {
         content
-    }
+    
+}}
 }
 extension View { func sectionToolbar() -> some View { modifier(SectionToolbar()) } }
 
 struct DownloadView: View {
     @Environment(Library.self) private var lib
     @AppStorage("lang") private var lang = "zh"
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let T = Tr(en: lang == "en")
         VStack(spacing: 20) {
             Image(systemName: "arrow.down.circle").font(.system(size: 56)).foregroundStyle(Color.accentColor)
@@ -507,7 +535,8 @@ struct DownloadView: View {
         .padding(32)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .appScreen()
-    }
+    
+}}
 }
 
 struct SettingsView: View {
@@ -519,17 +548,20 @@ struct SettingsView: View {
     @AppStorage("theme") private var theme = AppTheme.fallback.rawValue
     @AppStorage("scratch.daily.keepForever") private var keepDailyScratch = true
     @AppStorage("scratch.appearance") private var scratchAppearance = ScratchAppearance.defaultValue
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let T = Tr(en: lang == "en")
         Form {
             Section(T("Writing & AI", "书写与 AI")) {
-                NavigationLink { InkPresetEditor(picker: ToolSync.makePicker()) } label: { Label(T("Pen presets", "笔的预设"), systemImage: "pencil.tip") }
-                NavigationLink { DSPromptEditor() } label: { Label(T("DeepSeek system prompt", "DeepSeek 系统提示词"), systemImage: "text.quote") }
+                NavigationLink { WithPerceptionTracking { InkPresetEditor(picker: ToolSync.makePicker()) 
+}} label: { Label(T("Pen presets", "笔的预设"), systemImage: "pencil.tip") }
+                NavigationLink { WithPerceptionTracking { DSPromptEditor() 
+}} label: { Label(T("DeepSeek system prompt", "DeepSeek 系统提示词"), systemImage: "text.quote") }
             }
             Section {
-                NavigationLink {
+                NavigationLink { WithPerceptionTracking {
                     AccountView()
-                } label: {
+                
+}} label: {
                     HStack(spacing: 14) {
                         Image(systemName: "person.crop.circle.fill")
                             .font(.system(size: 52))
@@ -547,21 +579,24 @@ struct SettingsView: View {
                     }
                     .padding(.vertical, 6)
                 }
-                NavigationLink {
+                NavigationLink { WithPerceptionTracking {
                     StorageView()
-                } label: {
+                
+}} label: {
                     Label(T("Storage", "存储"), systemImage: "internaldrive")
                 }
                 if !RootView.notesOnly {
-                NavigationLink {
+                NavigationLink { WithPerceptionTracking {
                     ReadingSettingsView()
-                } label: {
+                
+}} label: {
                     Label(T("Reading", "阅读"), systemImage: "textformat.size")
                 }
                 }
-                NavigationLink {
+                NavigationLink { WithPerceptionTracking {
                     DeepSeekSettingsView()
-                } label: {
+                
+}} label: {
                     Label("DeepSeek", systemImage: "sparkles")
                 }
             }
@@ -583,8 +618,10 @@ struct SettingsView: View {
             .listRowBackground(Color.cardBackground)
             }
             Section {
-                NavigationLink { SidebarOrderView() } label: { Label(T("Sidebar", "侧边栏"), systemImage: "sidebar.left") }
-                if !RootView.notesOnly { NavigationLink { SubjectOrderView() } label: { Label(T("Subject order", "学科顺序"), systemImage: "arrow.up.arrow.down") } }
+                NavigationLink { WithPerceptionTracking { SidebarOrderView() 
+}} label: { Label(T("Sidebar", "侧边栏"), systemImage: "sidebar.left") }
+                if !RootView.notesOnly { NavigationLink { WithPerceptionTracking { SubjectOrderView() 
+}} label: { Label(T("Subject order", "学科顺序"), systemImage: "arrow.up.arrow.down") } }
             } header: {
                 Text(T("Order", "顺序"))
             }
@@ -672,7 +709,8 @@ struct SettingsView: View {
         }
         .appList()
         .navigationTitle(T("Settings", "设置"))
-    }
+    
+}}
 }
 
 
@@ -681,11 +719,11 @@ struct SidebarOrderView: View {
     @Environment(\.tr) private var T
     @AppStorage("sidebar.order") private var orderRaw = ""
     @AppStorage("sidebar.hidden") private var hiddenRaw = ""
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let _ = (orderRaw, hiddenRaw)
         List {
             Section {
-                ForEach(AppSection.ordered) { s in
+                ForEach(AppSection.ordered) { s in WithPerceptionTracking {
                     HStack(spacing: 12) {
                         IconTile(symbol: s.icon, color: s.tint)
                         Text(s.title(T))
@@ -696,7 +734,8 @@ struct SidebarOrderView: View {
                             })).labelsHidden()
                         }
                     }
-                }
+                
+}}
                 .onMove { from, to in
                     var all = AppSection.ordered
                     all.move(fromOffsets: from, toOffset: to)
@@ -715,17 +754,19 @@ struct SidebarOrderView: View {
         .environment(\.editMode, .constant(.active))
         .appList()
         .navigationTitle(T("Sidebar", "侧边栏"))
-    }
+    
+}}
 }
 
 /// 设置 › 学科顺序.
 struct SubjectOrderView: View {
     @Environment(\.tr) private var T
     @AppStorage("subject.order") private var orderRaw = ""
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let _ = orderRaw
         List {
-            ForEach(Subject.ordered) { s in Label(T(s.name, s.nameZh), systemImage: s.icon) }
+            ForEach(Subject.ordered) { s in WithPerceptionTracking { Label(T(s.name, s.nameZh), systemImage: s.icon) 
+}}
                 .onMove { from, to in
                     var all = Subject.ordered
                     all.move(fromOffsets: from, toOffset: to)
@@ -736,17 +777,56 @@ struct SubjectOrderView: View {
         .environment(\.editMode, .constant(.active))
         .appList()
         .navigationTitle(T("Subject order", "学科顺序"))
-    }
+    
+}}
 }
 
 /// 设置 › 外接显示器 › 同步范围.
 struct PadSyncPicker: View {
-    @Bindable private var hub = PadHub.shared
-    var body: some View {
+    @Perception.Bindable private var hub = PadHub.shared
+    var body: some View { WithPerceptionTracking {
         Picker("同步", selection: $hub.syncMode) {
             Text("不同步").tag(0); Text("位置").tag(1); Text("位置 + 缩放").tag(2)
+        }
+    
+}}
+}
+
+@MainActor enum RootRestore { static var done = false }
+
+
+/// NavigationSplitViewVisibility（iOS 16）的可存储替身。
+enum CWColumns: Equatable {
+    case automatic, all, detailOnly
+    @available(iOS 16.0, *)
+    var native: NavigationSplitViewVisibility {
+        switch self {
+        case .automatic: return .automatic
+        case .all: return .all
+        case .detailOnly: return .detailOnly
+        }
+    }
+    @available(iOS 16.0, *)
+    init(_ v: NavigationSplitViewVisibility) {
+        switch v {
+        case .all, .doubleColumn: self = .all
+        case .detailOnly: self = .detailOnly
+        default: self = .automatic
         }
     }
 }
 
-@MainActor enum RootRestore { static var done = false }
+extension View {
+    /// iOS 15 的侧边栏 List 不响应非编辑状态的选择：补上点按和选中背景。
+    @ViewBuilder
+    func cwSidebarSelect(_ selected: Bool, _ action: @escaping () -> Void) -> some View {
+        if #available(iOS 16.0, *) {
+            self
+        } else {
+            self
+                .contentShape(Rectangle())
+                .onTapGesture(perform: action)
+                .listRowBackground(selected ? Color.accentColor.opacity(0.2) : nil)
+        }
+    }
+}

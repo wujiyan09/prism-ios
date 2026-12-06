@@ -1,4 +1,5 @@
 import SwiftUI
+import Perception
 
 /// Official materials in exam plans: school papers for the same assessment, HKCEE sets on the exam's chapters.
 enum OfficialPlan {
@@ -44,7 +45,7 @@ enum OfficialPlan {
 struct OfficialRoute: View {
     let id: String
     let set: Bool
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if let idx = PP.index() {
             if set, let c = idx.ce.first(where: { $0.id == id }) { PPSetView(info: c) }
             else if !set, let s = ChemPP.schoolAsPP().first(where: { $0.id == id }) { PPSchoolPaper(info: s, folder: "papers/chem/", group: "pp-c-" + s.id) }
@@ -53,7 +54,8 @@ struct OfficialRoute: View {
         } else {
             ContentUnavailableView("先打开一次「真题」下载试卷目录", systemImage: "arrow.down.circle")
         }
-    }
+    
+}}
 }
 
 // MARK: - Chemistry papers (papers/chem/index.json)
@@ -79,7 +81,7 @@ struct ChemPapersHome: View {
     @Environment(\.tr) private var T
     @State private var idx: ChemIndex?
     @State private var failed = false
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         List {
             Section { ImportLibraryLink() }.listRowBackground(Color.cardBackground)
             if let idx {
@@ -87,7 +89,8 @@ struct ChemPapersHome: View {
                 ForEach(years, id: \.self) { y in
                     Section(T("School papers ", "学校卷 ") + y) {
                         ForEach(idx.school.filter { $0.yr == y }) { s in
-                            NavigationLink { PPSchoolPaper(info: ChemPP.pp(s), folder: "papers/chem/", group: "pp-c-" + s.id) } label: {
+                            NavigationLink { WithPerceptionTracking { PPSchoolPaper(info: ChemPP.pp(s), folder: "papers/chem/", group: "pp-c-" + s.id) 
+}} label: {
                                 VStack(alignment: .leading, spacing: 3) {
                                     Text([s.fm, s.ak].compactMap { $0 }.joined(separator: " ")).font(.headline)
                                     if let t = s.tp, !t.isEmpty { Text(t).font(.caption).foregroundStyle(.secondary) }
@@ -100,12 +103,14 @@ struct ChemPapersHome: View {
                 }
                 if let tp = idx.topic, !tp.isEmpty {
                     Section(T("By topic", "按课题")) {
-                        ForEach(tp) { t in
-                            NavigationLink {
+                        ForEach(tp) { t in WithPerceptionTracking {
+                            NavigationLink { WithPerceptionTracking {
                                 PPSchoolPaper(info: PPIndex.School(id: t.id, yr: "", fm: "", sj: "CHEM", ak: t.t, pp: "", p: t.p ?? "", ms: t.ms ?? "", tp: nil),
                                               folder: "papers/chem/", group: "pp-c-" + t.id)
-                            } label: { Text(t.t) }
-                        }
+                            
+}} label: { Text(t.t) }
+                        
+}}
                     }
                     .listRowBackground(Color.cardBackground)
                 }
@@ -122,5 +127,6 @@ struct ChemPapersHome: View {
             idx = ChemPP.index()
             if idx == nil { await MathContent.shared.ensure("meta"); idx = ChemPP.index(); failed = idx == nil }
         }
-    }
+    
+}}
 }

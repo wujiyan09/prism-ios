@@ -1,5 +1,5 @@
 import SwiftUI
-import Observation
+import Perception
 
 // MARK: - 每日练习: the 17:00 daily practice paper, done in the app.
 // Data: <ict-portal>/daily/index.json + daily/<date>.json + daily/figs/*.png (downloaded, cached offline).
@@ -32,7 +32,7 @@ struct DailyResult: Codable {
     var submitted = false
 }
 
-@Observable
+@Perceptible
 final class DailyStore {
     static let shared = DailyStore()
     static let raw = "https://raw.githubusercontent.com/wujiyan09/ict-portal/main/daily/"
@@ -173,10 +173,10 @@ struct DailyText: View {
     let text: String
     var size: CGFloat = 17
     var color: Color = .primary
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let parts = text.components(separatedBy: "```")
         VStack(alignment: .leading, spacing: 8) {
-            ForEach(Array(parts.enumerated()), id: \.offset) { i, p in
+            ForEach(Array(parts.enumerated()), id: \.offset) { i, p in WithPerceptionTracking {
                 if i % 2 == 1 {
                     let code = p.hasPrefix("\n") ? String(p.dropFirst()) : p
                     ScrollView(.horizontal, showsIndicators: false) {
@@ -190,10 +190,12 @@ struct DailyText: View {
                 } else if !p.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     MathText(text: p.trimmingCharacters(in: .newlines), size: size, color: color)
                 }
-            }
+            
+}}
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-    }
+    
+}}
 }
 
 // MARK: - List of days
@@ -202,7 +204,7 @@ struct DailyListView: View {
     @Environment(\.tr) private var T
     @State private var store = DailyStore.shared
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         List {
             RecentSection(section: .daily)
             if store.days.isEmpty {
@@ -214,9 +216,10 @@ struct DailyListView: View {
                 }
             } else {
                 Section {
-                    ForEach(store.days) { d in
-                        NavigationLink(value: Route.daily(d.date)) { row(d) }
-                    }
+                    ForEach(store.days) { d in WithPerceptionTracking {
+                        CWLink(value: Route.daily(d.date)) { row(d) }
+                    
+}}
                 } footer: {
                     Text(T("A new paper arrives every day at 17:00. The PDF is also saved in your Drive.", "每天 17:00 会有一份新卷，PDF 也会存一份在 Drive 里。"))
                 }
@@ -228,7 +231,8 @@ struct DailyListView: View {
         .navigationTitle(T("Daily Practice", "每日练习"))
         .refreshable { await store.refresh() }
         .task { await store.refresh() }
-    }
+    
+}}
 
     private func row(_ d: DailyDayMeta) -> some View {
         HStack(spacing: 12) {
@@ -266,7 +270,7 @@ struct DailyDayView: View {
     @State private var showKeys = true
     @State private var openEx: Set<Int> = []
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Group {
             if let day {
                 content(day)
@@ -284,7 +288,8 @@ struct DailyDayView: View {
             if day == nil { day = await store.day(date); failed = day == nil }
         }
         .noteRecent(.daily(date), "\(DailySubject.name(day?.subject ?? "", T)) · \(date)", T("Daily practice", "每日练习"))
-    }
+    
+}}
 
     private func content(_ d: DailyDay) -> some View {
         let s = store.score(d)
@@ -313,12 +318,13 @@ struct DailyDayView: View {
 
                 DisclosureGroup(isExpanded: $showKeys) {
                     VStack(alignment: .leading, spacing: 10) {
-                        ForEach(Array(d.keyPoints.enumerated()), id: \.offset) { _, k in
+                        ForEach(Array(d.keyPoints.enumerated()), id: \.offset) { _, k in WithPerceptionTracking {
                             HStack(alignment: .firstTextBaseline, spacing: 8) {
                                 Text("•").foregroundStyle(.secondary)
                                 DailyText(text: k, size: 16)
                             }
-                        }
+                        
+}}
                     }
                     .padding(.top, 8)
                 } label: { Label(T("Key Points Today", "今日重点"), systemImage: "key").font(.headline) }
@@ -327,7 +333,7 @@ struct DailyDayView: View {
                 if !d.examples.isEmpty {
                     VStack(alignment: .leading, spacing: 12) {
                         Label(T("Worked examples", "例题"), systemImage: "lightbulb").font(.headline)
-                        ForEach(Array(d.examples.enumerated()), id: \.offset) { i, e in
+                        ForEach(Array(d.examples.enumerated()), id: \.offset) { i, e in WithPerceptionTracking {
                             VStack(alignment: .leading, spacing: 8) {
                                 Text(e.title).font(.subheadline.bold())
                                 DailyText(text: e.question, size: 16)
@@ -336,12 +342,13 @@ struct DailyDayView: View {
                                 } label: { Text(T("Solution", "解答")).font(.subheadline) }
                             }
                             if i < d.examples.count - 1 { Divider() }
-                        }
+                        
+}}
                     }
                     .card()
                 }
 
-                NavigationLink(value: Route.dailyRun(d.date)) {
+                CWLink(value: Route.dailyRun(d.date)) {
                     Label(s.done ? T("Review answers", "回看答案") : (r.mc.isEmpty && r.marks.isEmpty ? T("Start", "开始做题") : T("Continue", "继续做题")),
                           systemImage: s.done ? "doc.text.magnifyingglass" : "pencil.and.outline")
                         .font(.headline)
@@ -370,7 +377,7 @@ struct DailyRunner: View {
     @State private var index = 0
     @State private var confirmSubmit = false
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Group {
             if let d = store.loaded[date] {
                 let qs = d.questions
@@ -414,7 +421,8 @@ struct DailyRunner: View {
         }
         .deepSeek(dsContext)
         .workingSession("daily-" + date)
-    }
+    
+}}
 
     @ViewBuilder private func pageBar(_ d: DailyDay) -> some View {
         PageCluster(index: index, count: d.questions.count,
@@ -529,7 +537,7 @@ struct DailyRunner: View {
     @ViewBuilder private func mc(_ q: DailyQuestion, _ r: DailyResult) -> some View {
         let chosen = r.mc[q.id]
         let letters = ["A", "B", "C", "D", "E", "F"]
-        ForEach(Array((q.options ?? []).enumerated()), id: \.offset) { i, opt in
+        ForEach(Array((q.options ?? []).enumerated()), id: \.offset) { i, opt in WithPerceptionTracking {
             let L = letters[min(i, 5)]
             let isAns = L == (q.answer ?? "").trimmingCharacters(in: CharacterSet.letters.inverted).uppercased().prefix(1).description
             Button {
@@ -547,7 +555,8 @@ struct DailyRunner: View {
                 .mcGlass(chosen == nil ? .idle : (isAns ? .correct : (chosen == L ? .wrong : .idle)))
             }
             .buttonStyle(.plain)
-        }
+        
+}}
         Color.clear.frame(height: 0)
             .padMC("daily-" + q.id, count: r.submitted || chosen != nil ? 0 : (q.options ?? []).count,
                    selected: nil, pick: { i in choose(q, r, i) })
@@ -564,7 +573,7 @@ struct DailyRunner: View {
 
     @ViewBuilder private func written(_ q: DailyQuestion, _ r: DailyResult, _ revealed: Bool) -> some View {
         if let ps = q.parts, !ps.isEmpty {
-            ForEach(ps, id: \.label) { p in
+            ForEach(ps, id: \.label) { p in WithPerceptionTracking {
                 VStack(alignment: .leading, spacing: 8) {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Text(p.label).font(.headline.monospaced())
@@ -574,7 +583,8 @@ struct DailyRunner: View {
                     if revealed { markBox(q, p.answer, key: q.id + "#" + p.label, max: p.marks, part: p.text, r) }
                 }
                 .padding(.vertical, 4)
-            }
+            
+}}
         } else if revealed, let a = q.answer ?? q.solution {
             markBox(q, a, key: q.id, max: q.marks, part: nil, r)
         }
@@ -645,7 +655,7 @@ struct DailyRunner: View {
                     Text(T("MC \(mcGot)/\(mcs.count) correct", "选择题对 \(mcGot)/\(mcs.count) 题")).foregroundStyle(.secondary)
                 }
                 VStack(spacing: 0) {
-                    ForEach(Array(d.questions.enumerated()), id: \.offset) { i, q in
+                    ForEach(Array(d.questions.enumerated()), id: \.offset) { i, q in WithPerceptionTracking {
                         Button { index = i } label: {
                             HStack {
                                 Text("Q\(q.n)").font(.body.monospaced())
@@ -663,7 +673,8 @@ struct DailyRunner: View {
                         }
                         .buttonStyle(.plain)
                         if i < d.questions.count - 1 { Divider() }
-                    }
+                    
+}}
                 }
                 .card()
                 .frame(maxWidth: 620)

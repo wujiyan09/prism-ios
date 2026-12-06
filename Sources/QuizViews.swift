@@ -1,4 +1,5 @@
 import SwiftUI
+import Perception
 
 struct QuizBuilderView: View {
     @Environment(Library.self) private var lib
@@ -7,8 +8,8 @@ struct QuizBuilderView: View {
     @Environment(\.tr) private var T
     @State private var noType = false
 
-    var body: some View {
-        @Bindable var prog = prog
+    var body: some View { WithPerceptionTracking {
+        @Perception.Bindable var prog = prog
         Form {
             Section {
                 VStack(alignment: .leading) {
@@ -35,9 +36,11 @@ struct QuizBuilderView: View {
             Section {
                 scopeToggle("comp", T("All compulsory", "全部必修"))
                 scopeToggle("elec", T("All electives", "全部选修"))
-                ForEach(lib.books.filter(\.elective)) { b in scopeToggle("b:" + b.id, T("Elective · ", "选修 · ") + b.name) }
-                ForEach(Topics.order, id: \.self) { t in scopeToggle("t:" + t, Topics.name(t)) }
-                NavigationLink(value: Route.chapterPicker) {
+                ForEach(lib.books.filter(\.elective)) { b in WithPerceptionTracking { scopeToggle("b:" + b.id, T("Elective · ", "选修 · ") + b.name) 
+}}
+                ForEach(Topics.order, id: \.self) { t in WithPerceptionTracking { scopeToggle("t:" + t, Topics.name(t)) 
+}}
+                CWLink(value: Route.chapterPicker) {
                     HStack {
                         Text(T("Choose chapters", "选择章节"))
                         Spacer()
@@ -93,14 +96,16 @@ struct QuizBuilderView: View {
                 if prog.runs.isEmpty {
                     Text("—").foregroundStyle(.secondary)
                 }
-                ForEach(prog.runs.prefix(10)) { r in
-                    NavigationLink { RunDetailView(run: r) } label: { HStack {
+                ForEach(prog.runs.prefix(10)) { r in WithPerceptionTracking {
+                    NavigationLink { WithPerceptionTracking { RunDetailView(run: r) 
+}} label: { HStack {
                         Text(r.title).lineLimit(2)
                         Spacer()
                         Text("\(r.got)/\(r.tot) · \(Date(timeIntervalSince1970: r.t).formatted(date: .abbreviated, time: .omitted))")
                             .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
                     } }
-                }
+                
+}}
             }
             .listRowBackground(Color.cardBackground)
         }
@@ -108,7 +113,8 @@ struct QuizBuilderView: View {
         .navigationTitle(T(Library.subject.name + " Quiz", Library.subject.name + " 测验"))
         .alert(T("Pick a question type", "请选题型"), isPresented: $noType) {}
         .sectionToolbar()
-    }
+    
+}}
 
     private func typeToggle(_ v: String, _ label: String) -> some View {
         Toggle(label, isOn: Binding(
@@ -168,7 +174,7 @@ struct ChapterPickerView: View {
     @State private var part: PartFilter = .all
     @State private var status: LearnedFilter = .all
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         List {
             Section {
                 Button {
@@ -231,7 +237,8 @@ struct ChapterPickerView: View {
                 Button(T("Clear", "清除")) { prog.quiz.scope.removeAll { $0.hasPrefix("c:") } }
             }
         }
-    }
+    
+}}
 }
 
 // MARK: - Progress
@@ -243,7 +250,7 @@ struct StatsView: View {
     @Environment(\.tr) private var T
     @State private var confirmReset = false
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         List {
             Section {
                 let all = lib.chapters.flatMap { $0.mc } + lib.dseMC
@@ -264,10 +271,11 @@ struct StatsView: View {
             .listRowBackground(Color.cardBackground)
 
             Section(T("Textbook MC", "课本选择题")) {
-                ForEach(lib.chapters) { c in
+                ForEach(lib.chapters) { c in WithPerceptionTracking {
                     let s = prog.stat(c.mc)
                     if s.done > 0 { bar(c.name, s) }
-                }
+                
+}}
                 if lib.chapters.allSatisfy({ prog.stat($0.mc).done == 0 }) {
                     Text(T("Nothing yet.", "还没做题。")).foregroundStyle(.secondary)
                 }
@@ -288,7 +296,8 @@ struct StatsView: View {
         .confirmationDialog(T("Reset all progress? This can't be undone.", "清除全部进度？无法恢复。"), isPresented: $confirmReset, titleVisibility: .visible) {
             Button(T("Reset", "清除"), role: .destructive) { prog.reset() }
         }
-    }
+    
+}}
 
     @ViewBuilder private func pills(_ s: (done: Int, correct: Int, total: Int)) -> some View {
         StatPill(value: "\(s.done)", label: T("MC done", "已做选择题"))

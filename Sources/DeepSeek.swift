@@ -1,7 +1,7 @@
 import SwiftUI
+import Perception
 import Security
 import UIKit
-import Observation
 
 // MARK: - DeepSeek: key (Keychain, this device only), client (OpenAI-format chat/completions, SSE streaming)
 
@@ -377,7 +377,7 @@ struct DeepSeekSettingsView: View {
     @State private var confirmClear = false
     @AppStorage("ds.autoDelete") private var autoDelete = 30
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Form {
             Section {
                 HStack {
@@ -385,10 +385,10 @@ struct DeepSeekSettingsView: View {
                         if reveal { TextField("sk-…", text: $key) } else { SecureField("sk-…", text: $key) }
                     }
                     .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
+                    .disableAutocorrection(true)
                     .font(.body.monospaced())
                     .onSubmit { DSKey.set(key) }
-                    .onChange(of: key) { _, v in DSKey.set(v) }
+                    .cwOnChange(of: key) { _, v in DSKey.set(v) }
                     Button { reveal.toggle() } label: { Image(systemName: reveal ? "eye.slash" : "eye") }
                         .buttonStyle(.borderless)
                 }
@@ -428,7 +428,7 @@ struct DeepSeekSettingsView: View {
                 Picker("自动删除对话", selection: $autoDelete) {
                     Text("7 天").tag(7); Text("30 天").tag(30); Text("90 天").tag(90); Text("永不").tag(0)
                 }
-                .onChange(of: autoDelete) { _, _ in DSStore.shared.prune() }
+                .cwOnChange(of: autoDelete) { _, _ in DSStore.shared.prune() }
             } footer: { Text("按最后一次使用时间计算。") }
             .listRowBackground(Color.cardBackground)
             Section {
@@ -442,7 +442,8 @@ struct DeepSeekSettingsView: View {
         .confirmationDialog("删除所有 DeepSeek 对话？（会同步删除其他设备上的；批改和分析记录保留）", isPresented: $confirmClear, titleVisibility: .visible) {
             Button("删除", role: .destructive) { DSStore.shared.clearChats() }
         }
-    }
+    
+}}
 }
 
 // MARK: - Entry: toolbar button + inspector (sheet on compact)
@@ -453,7 +454,7 @@ extension View {
 }
 
 /// Remembered display mode for the panel on iPad: sheet, or pinned as a trailing column inside the screen.
-@Observable
+@Perceptible
 final class DSDock {
     static let shared = DSDock()
     var pinned = UserDefaults.standard.object(forKey: "ds.pinned") as? Bool ?? true { didSet { UserDefaults.standard.set(pinned, forKey: "ds.pinned") } }
@@ -484,27 +485,27 @@ struct DeepSeekEntry: ViewModifier {
     static let pinEnabled = true
     private var showPinned: Bool { Self.pinEnabled && hsc == .regular && dock.pinned && dock.visible }
 
-    func body(content: Content) -> some View {
+    func body(content: Content) -> some View { WithPerceptionTracking {
         content
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button {
-                        if Self.pinEnabled && hsc == .regular && dock.pinned { withAnimation(.smooth(duration: 0.35)) { dock.visible.toggle() } }
+                        if Self.pinEnabled && hsc == .regular && dock.pinned { withAnimation(.cwSmooth(duration: 0.35)) { dock.visible.toggle() } }
                         else { open = true }
                     } label: { Label("问 DeepSeek", systemImage: "sparkles") }
                         .accessibilityLabel("问 DeepSeek")
                 }
             }
             .onReceive(NotificationCenter.default.publisher(for: .padAskDS)) { _ in
-                if Self.pinEnabled && hsc == .regular && dock.pinned { withAnimation(.smooth(duration: 0.35)) { dock.visible = true } }
+                if Self.pinEnabled && hsc == .regular && dock.pinned { withAnimation(.cwSmooth(duration: 0.35)) { dock.visible = true } }
                 else { open = true }
             }
             .safeAreaInset(edge: .trailing, spacing: 0) {
                 if showPinned {
                     // Floating Liquid Glass panel, inset from the edges like the iOS 26 sidebar.
                     // Stable identity: the panel follows the page by swapping its context, never by being rebuilt.
-                    DSLazyPanel(make: make, embedded: true, close: { withAnimation(.smooth(duration: 0.35)) { dock.visible = false } },
-                                togglePin: { withAnimation(.smooth(duration: 0.35)) { dock.pinned = false; open = true } })
+                    DSLazyPanel(make: make, embedded: true, close: { withAnimation(.cwSmooth(duration: 0.35)) { dock.visible = false } },
+                                togglePin: { withAnimation(.cwSmooth(duration: 0.35)) { dock.pinned = false; open = true } })
                         .frame(width: liveWidth ?? dock.width)
                         .frame(maxHeight: .infinity)
                         .transaction { if liveWidth != nil { $0.animation = nil } }
@@ -527,18 +528,19 @@ struct DeepSeekEntry: ViewModifier {
                         .transition(.move(edge: .trailing).combined(with: .opacity))
                 }
             }
-            .sheet(isPresented: $open) {
+            .sheet(isPresented: $open) { WithPerceptionTracking {
                 DSLazyPanel(make: make, embedded: false, close: { open = false },
                             togglePin: Self.pinEnabled && hsc == .regular ? {
                                 open = false
                                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
-                                    withAnimation(.snappy) { dock.pinned = true; dock.visible = true }
+                                    withAnimation(.cwSnappy) { dock.pinned = true; dock.visible = true }
                                 }
                             } : nil)
-                .presentationDetents([.medium, .large])
-                .presentationBackgroundInteraction(.enabled(upThrough: .medium))
-            }
-    }
+                .cwPresentationDetentsMediumLarge(interactUpToMedium: true)
+            
+}}
+    
+}}
 }
 
 /// Builds the page context when shown; if the page content is still downloading, waits and retries.
@@ -550,7 +552,7 @@ struct DSLazyPanel: View {
     var togglePin: (() -> Void)? = nil
     @State private var ctx: DSContext?
     @State private var gaveUp = false
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Group {
             if let ctx {
                 DeepSeekPanel(ctx: ctx, embedded: embedded, close: close, togglePin: togglePin, refresh: make)
@@ -576,7 +578,8 @@ struct DSLazyPanel: View {
                 if let c = make(), c.key != ctx?.key, !c.page.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !c.images.isEmpty { ctx = c; gaveUp = false }
             }
         }
-    }
+    
+}}
 }
 
 // MARK: - Panel
@@ -634,7 +637,8 @@ struct DeepSeekPanel: View {
                     LazyVStack(alignment: .leading, spacing: 14) {
                         if !DSKey.has { noKey }
                         if msgs.isEmpty && grade == nil { intro }
-                        ForEach(msgs) { m in DSBubble(msg: m).id(m.id) }
+                        ForEach(msgs) { m in WithPerceptionTracking { DSBubble(msg: m).id(m.id) 
+}}
                         if let g = grade { DSGradeCard(result: g, spec: ctx.grade).id("grade") }
                         if let e = error {
                             Label(e, systemImage: "exclamationmark.triangle").font(.callout).foregroundStyle(.red)
@@ -645,22 +649,22 @@ struct DeepSeekPanel: View {
                     }
                     .padding()
                 }
-                .scrollDismissesKeyboard(.interactively)
+                .cwScrollDismissesKeyboardInteractively()
                 // Dragging up stops auto-follow; reaching the bottom again resumes it.
                 .simultaneousGesture(DragGesture(minimumDistance: 8).onChanged { v in if v.translation.height > 0 { follow = false } })
-                .onChange(of: msgs.last?.text) { if follow { proxy.scrollTo("end", anchor: .bottom) } }
-                .onChange(of: msgs.count) { follow = true; proxy.scrollTo("end", anchor: .bottom) }
+                .cwOnChange(of: msgs.last?.text) { if follow { proxy.scrollTo("end", anchor: .bottom) } }
+                .cwOnChange(of: msgs.count) { follow = true; proxy.scrollTo("end", anchor: .bottom) }
                 .overlay(alignment: .bottom) {
                     if !atBottom && !msgs.isEmpty {
                         Button { follow = true; withAnimation { proxy.scrollTo("end", anchor: .bottom) } } label: {
                             Image(systemName: "arrow.down").font(.body.weight(.semibold)).frame(width: 36, height: 36)
                         }
-                        .glassButton().buttonBorderShape(.circle).padding(.bottom, 10)
+                        .glassButton().cwCircleButtonBorder().padding(.bottom, 10)
                         .accessibilityLabel("跳到最新")
                         .transition(.opacity)
                     }
                 }
-                .onChange(of: grade?.summary) { _, v in if v != nil { withAnimation { proxy.scrollTo("grade", anchor: .top) } } }
+                .cwOnChange(of: grade?.summary) { _, v in if v != nil { withAnimation { proxy.scrollTo("grade", anchor: .top) } } }
             }
             Divider()
             composer
@@ -688,7 +692,7 @@ struct DeepSeekPanel: View {
         } label: { Label("选项", systemImage: "ellipsis.circle") }
     }
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Group {
             if embedded {
                 // Pinned column: no NavigationStack (it sits inside the screen's own stack).
@@ -700,24 +704,28 @@ struct DeepSeekPanel: View {
                         Button { close() } label: { Label("收起", systemImage: "sidebar.trailing") }
                             .labelStyle(.iconOnly)
                     }
-                    .glassButton().buttonBorderShape(.circle)
+                    .glassButton().cwCircleButtonBorder()
                     .padding(.horizontal, 14).padding(.vertical, 8)
                     Divider()
                     content
                 }
-                .sheet(isPresented: $showSettings) { NavigationStack { DeepSeekSettingsView() } }
-                .sheet(isPresented: $showHistory) { NavigationStack { DSHistoryView(scope: ctx.key) } }
+                .sheet(isPresented: $showSettings) { WithPerceptionTracking { CWNavigationStack { DeepSeekSettingsView() } 
+}}
+                .sheet(isPresented: $showHistory) { WithPerceptionTracking { CWNavigationStack { DSHistoryView(scope: ctx.key) } 
+}}
             } else {
-                NavigationStack {
+                CWNavigationStack {
                     content
                         .navigationTitle("DeepSeek")
                         .navigationBarTitleDisplayMode(.inline)
                         .toolbar {
-                            ToolbarItem(placement: .topBarLeading) { menu }
+                            ToolbarItem(placement: .navigationBarLeading) { menu }
                             ToolbarItem(placement: .confirmationAction) { Button("完成") { close() } }
                         }
-                        .navigationDestination(isPresented: $showSettings) { DeepSeekSettingsView() }
-                        .navigationDestination(isPresented: $showHistory) { DSHistoryView(scope: ctx.key) }
+                        .cwNavigationDestination(isPresented: $showSettings) { WithPerceptionTracking { DeepSeekSettingsView() 
+}}
+                        .cwNavigationDestination(isPresented: $showHistory) { WithPerceptionTracking { DSHistoryView(scope: ctx.key) 
+}}
                 }
             }
         }
@@ -725,7 +733,7 @@ struct DeepSeekPanel: View {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { focused = true }
         }
         .onAppear { msgs = DSStore.shared.chats[chatKey]?.msgs ?? []; loadedKey = chatKey; grade = DSStore.shared.history(ctx.key, "grade").first.flatMap { DSGradeResult.parse($0.body, max: ctx.grade?.maxMarks ?? 0) }; useScratch = false }
-        .onChange(of: ctx.key) { _, _ in
+        .cwOnChange(of: ctx.key) { _, _ in
             // New question: swap only what belongs to it. Input text stays; with 继续 the thread (same key) stays as is.
             grade = DSStore.shared.history(ctx.key, "grade").first.flatMap { DSGradeResult.parse($0.body, max: ctx.grade?.maxMarks ?? 0) }
             guard chatKey != loadedKey else { return }
@@ -734,7 +742,8 @@ struct DeepSeekPanel: View {
             loadedKey = chatKey; error = nil
         }
         .onDisappear { task?.cancel() }
-    }
+    
+}}
 
     private var noKey: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -782,17 +791,18 @@ struct DeepSeekPanel: View {
                 }
                 .padding(.horizontal, 2).padding(.vertical, 2)
             }
-            .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+            .cwScrollBounceBasedOnSize(horizontal: true)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 6) {
-                    ForEach(quick, id: \.0) { q in
+                    ForEach(quick, id: \.0) { q in WithPerceptionTracking {
                         Button { send(q.1, shown: q.0) } label: { Text(q.0).lineLimit(1).fixedSize() }
                             .glassButton().controlSize(.small).disabled(busy)
-                    }
+                    
+}}
                 }
                 .padding(.horizontal, 2).padding(.vertical, 2)
             }
-            .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+            .cwScrollBounceBasedOnSize(horizontal: true)
             HStack(alignment: .center, spacing: 6) {
                 DSInput(text: $input, focused: $focused) { send(input, shown: input) }
                     .padding(.leading, 16).padding(.vertical, 8)
@@ -987,14 +997,14 @@ struct DSGradeCard: View {
     let spec: DSGradeSpec?
     @State private var applied = false
     private func f(_ x: Double) -> String { x == x.rounded() ? String(Int(x)) : String(format: "%.1f", x) }
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Label("DeepSeek 批改（仅供参考）", systemImage: "checkmark.seal").font(.subheadline.bold())
                 Spacer()
                 Text("\(result.score)/\(result.max)").font(.title3.bold().monospacedDigit())
             }
-            ForEach(result.points) { p in
+            ForEach(result.points) { p in WithPerceptionTracking {
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(alignment: .firstTextBaseline) {
                         Image(systemName: p.awarded >= p.max && p.max > 0 ? "checkmark.circle.fill" : (p.awarded > 0 ? "circle.lefthalf.filled" : "xmark.circle"))
@@ -1005,7 +1015,8 @@ struct DSGradeCard: View {
                     }
                     if !p.comment.isEmpty { DSMarkdown(text: p.comment).foregroundStyle(.secondary).padding(.leading, 26) }
                 }
-            }
+            
+}}
             if !result.summary.isEmpty { DSMarkdown(text: result.summary) }
             if let a = spec?.apply {
                 Button { a(result.score); applied = true } label: {
@@ -1017,7 +1028,8 @@ struct DSGradeCard: View {
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.accentColor.opacity(0.08), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-    }
+    
+}}
 }
 
 // MARK: - Reply rendering: Markdown + LaTeX + code blocks
@@ -1025,7 +1037,7 @@ struct DSGradeCard: View {
 struct DSBubble: View {
     let msg: DSMessage
     @State private var copied = false
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if msg.role == "user" {
             VStack(alignment: .trailing, spacing: 3) {
                 Text(msg.text).padding(.horizontal, 12).padding(.vertical, 8)
@@ -1048,7 +1060,8 @@ struct DSBubble: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-    }
+    
+}}
 }
 
 struct DSMarkdown: View {
@@ -1182,16 +1195,18 @@ struct DSMarkdown: View {
         return out
     }
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         VStack(alignment: .leading, spacing: 10) {
-            ForEach(Array(Self.segments(text).enumerated()), id: \.offset) { _, s in
+            ForEach(Array(Self.segments(text).enumerated()), id: \.offset) { _, s in WithPerceptionTracking {
                 switch s {
                 case .text(let t): MathText(text: t, size: 16)
                 case .code(let l, let c): CodeBlock(text: c, lang: l)
                 }
-            }
+            
+}}
         }
-    }
+    
+}}
 }
 
 
@@ -1318,7 +1333,7 @@ struct DSPromptEditor: View {
     @AppStorage("ds.systemPrompt") private var custom = ""
     @State private var text = ""
     @State private var confirmReset = false
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Form {
             Section {
                 TextEditor(text: $text).font(.system(.callout, design: .monospaced)).frame(minHeight: 380)
@@ -1334,7 +1349,8 @@ struct DSPromptEditor: View {
         .confirmationDialog("恢复默认提示词？", isPresented: $confirmReset, titleVisibility: .visible) {
             Button("恢复默认", role: .destructive) { custom = ""; text = DSClient.defaultSystemPrompt }
         }
-    }
+    
+}}
 }
 
 /// "3-12", "3–12", "3~12", "5", "1-3,7" → zero-based page indices within 0..<count (empty if nothing valid).
@@ -1363,7 +1379,7 @@ struct DSRangeWheels: View {
         let r = DSRange.parse(range, count: count)
         return r.isEmpty ? (1, count) : (r.first! + 1, r.last! + 1)
     }
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let (a, b) = cur
         Button("第 \(a)–\(b) 页") { open = true }
             .font(.caption).buttonStyle(.bordered).controlSize(.small)
@@ -1378,7 +1394,8 @@ struct DSRangeWheels: View {
                     }.pickerStyle(.wheel).frame(width: 130)
                 }
                 .padding()
-                .presentationCompactAdaptation(.popover)
+                .cwPresentationPopoverOnCompact()
             }
-    }
+    
+}}
 }

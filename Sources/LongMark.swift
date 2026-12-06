@@ -1,4 +1,5 @@
 import SwiftUI
+import Perception
 
 /// Self-marking for a long (non-MC) question after 交卷.
 /// The marking scheme is split into 得分点 (lines with 1M / 1A / (2) …); each point gets a 0…n stepper.
@@ -24,7 +25,7 @@ struct LongMarkCard: View {
 
     private var full: Int { max ?? (pts.isEmpty ? 0 : pts.reduce(0) { $0 + $1.max }) }
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Label(T("Self-mark", "自评"), systemImage: "pencil.and.list.clipboard").font(.headline)
@@ -38,7 +39,8 @@ struct LongMarkCard: View {
             }
             if !pts.isEmpty {
                 Text(T("Points in the marking scheme", "得分点")).font(.subheadline.bold()).foregroundStyle(.secondary)
-                ForEach($pts) { $p in pointRow($p) }
+                ForEach($pts) { $p in WithPerceptionTracking { pointRow($p) 
+}}
             } else if full > 0 {
                 chips(0...full, selected: score) { v in score = v }
             } else {
@@ -73,7 +75,8 @@ struct LongMarkCard: View {
         }
         .card()
         .onAppear(perform: load)
-    }
+    
+}}
 
     // MARK: rows
 
@@ -98,7 +101,7 @@ struct LongMarkCard: View {
     private func chips(_ r: ClosedRange<Int>, selected: Int?, _ set: @escaping (Int) -> Void) -> some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 6) {
-                ForEach(Array(r), id: \.self) { v in
+                ForEach(Array(r), id: \.self) { v in WithPerceptionTracking {
                     Button { set(v) } label: {
                         Text("\(v)").font(.subheadline.monospacedDigit().bold())
                             .frame(minWidth: 34, minHeight: 30)
@@ -106,7 +109,8 @@ struct LongMarkCard: View {
                             .foregroundStyle(selected == v ? Color.white : Color.primary)
                     }
                     .buttonStyle(.borderless)
-                }
+                
+}}
             }
         }
     }

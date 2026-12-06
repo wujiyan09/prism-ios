@@ -1,9 +1,9 @@
 import SwiftUI
+import Perception
 import UserNotifications
-import Observation
 
 /// System-level study reminders for exam plans (local notifications).
-@Observable
+@Perceptible
 final class Reminders: NSObject, UNUserNotificationCenterDelegate {
     static let shared = Reminders()
     var status: UNAuthorizationStatus = .notDetermined
@@ -39,7 +39,7 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
     func reschedule() {
         pending?.cancel()
         pending = Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(400))
+            try? await Task.sleep(nanoseconds: UInt64(400) * 1_000_000)
             guard !Task.isCancelled else { return }
             await build()
         }
@@ -118,7 +118,7 @@ struct ReminderSettingsSection: View {
     @Environment(\.tr) private var T
     @Environment(\.openURL) private var openURL
     @State private var r = Reminders.shared
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Section {
             switch r.status {
             case .denied:
@@ -137,5 +137,6 @@ struct ReminderSettingsSection: View {
         }
         .listRowBackground(Color.cardBackground)
         .task { await r.refreshStatus() }
-    }
+    
+}}
 }

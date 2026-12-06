@@ -1,5 +1,5 @@
 import SwiftUI
-import Observation
+import Perception
 
 /// 收件箱: ideas / to-dos / notes, added in the app or remotely by Quest. Synced as "inbox/<id>".
 struct InboxItem: Codable, Identifiable, Hashable {
@@ -29,7 +29,7 @@ struct InboxItem: Codable, Identifiable, Hashable {
     static func kindIcon(_ k: String) -> String { ["idea": "lightbulb", "todo": "checklist", "note": "note.text"][k] ?? "note.text" }
 }
 
-@Observable
+@Perceptible
 final class InboxStore {
     static let shared = InboxStore()
     var items: [String: InboxItem] = [:] { didSet { save() } }
@@ -53,7 +53,7 @@ struct InboxView: View {
     @State private var filter = "all"
     @State private var editing: InboxItem?
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let list = store.sorted.filter { filter == "all" || $0.kind == filter }
         List {
             Section {
@@ -69,7 +69,7 @@ struct InboxView: View {
                                        description: Text(T("Ideas, to-dos and notes land here, from you or from Quest.", "想法、待办和笔记会放在这里，可以自己加，也可以由 Quest 发来。")))
                     .listRowBackground(Color.clear)
             }
-            ForEach(list) { i in
+            ForEach(list) { i in WithPerceptionTracking {
                 row(i)
                     .listRowBackground(Color.cardBackground)
                     .swipeActions(edge: .trailing) {
@@ -80,7 +80,8 @@ struct InboxView: View {
                             Label(i.done ? T("Undo", "未完成") : T("Done", "完成"), systemImage: i.done ? "arrow.uturn.backward" : "checkmark")
                         }.tint(.green)
                     }
-            }
+            
+}}
         }
         .listStyle(.insetGrouped)
         .appList()
@@ -91,8 +92,10 @@ struct InboxView: View {
                 Button { editing = InboxItem() } label: { Label(T("Add", "添加"), systemImage: "plus") }
             }
         }
-        .sheet(item: $editing) { i in InboxEditor(item: i).environment(\.tr, T) }
-    }
+        .sheet(item: $editing) { i in WithPerceptionTracking { InboxEditor(item: i).environment(\.tr, T) 
+}}
+    
+}}
 
     private func row(_ i: InboxItem) -> some View {
         HStack(alignment: .top, spacing: 12) {
@@ -121,15 +124,15 @@ struct InboxEditor: View {
     @State var item: InboxItem
     @Environment(\.dismiss) private var dismiss
     @Environment(\.tr) private var T
-    var body: some View {
-        NavigationStack {
+    var body: some View { WithPerceptionTracking {
+        CWNavigationStack {
             Form {
                 Picker(T("Kind", "类型"), selection: $item.kind) {
                     ForEach(InboxItem.kinds, id: \.self) { k in Text(InboxItem.kindName(k)).tag(k) }
                 }
                 .pickerStyle(.segmented)
                 TextField(T("Title", "标题"), text: $item.title)
-                TextField(T("Details (Markdown, $LaTeX$)", "内容（支持 Markdown 和 $LaTeX$）"), text: $item.body, axis: .vertical).lineLimit(4...12)
+                CWExpandingField(T("Details (Markdown, $LaTeX$)", "内容（支持 Markdown 和 $LaTeX$）"), text: $item.body, lines: 4...12)
                 Toggle(T("Done", "已完成"), isOn: $item.done)
             }
             .navigationTitle(T("Inbox item", "收件箱条目"))
@@ -142,5 +145,6 @@ struct InboxEditor: View {
                 }
             }
         }
-    }
+    
+}}
 }

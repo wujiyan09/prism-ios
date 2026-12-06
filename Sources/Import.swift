@@ -1,4 +1,5 @@
 import SwiftUI
+import Perception
 import PDFKit
 import UIKit
 import PhotosUI
@@ -46,7 +47,7 @@ struct ImpPaper: Codable, Identifiable, Hashable {
 /// Synced summary (files stay on the device).
 struct ImpSummary: Codable, Hashable { var id: String; var name: String; var subject: String; var created: Double; var score: Int?; var total: Int?; var settled: Bool }
 
-@Observable
+@Perceptible
 final class ImportStore {
     static let shared = ImportStore()
     var papers: [String: ImpPaper] = [:]
@@ -255,10 +256,10 @@ struct ImportLibraryView: View {
     @State private var confirm: [String] = []
     @State private var picker: ImportSource?
     @State private var pending: PendingDoc?
-    @State private var photoItems: [PhotosPickerItem] = []
+    @State private var photoItems: [Data] = []
     @State private var error: String?
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         List(selection: $selection) {
             ImportPendingRows()
             if store.papers.isEmpty {
@@ -266,19 +267,21 @@ struct ImportLibraryView: View {
                     .listRowBackground(Color.clear)
             }
             ForEach(store.sorted) { p in
-                NavigationLink { ImportPaperView(id: p.id) } label: { row(p) }
+                NavigationLink { WithPerceptionTracking { ImportPaperView(id: p.id) 
+}} label: { row(p) }
                     .tag(p.id)
                     .swipeActions { Button("删除", role: .destructive) { confirm = [p.id] } }
             }
             .listRowBackground(Color.cardBackground)
             if !store.remote.isEmpty {
                 Section {
-                    ForEach(Array(store.remote.values).sorted { $0.created > $1.created }, id: \.id) { s in
+                    ForEach(Array(store.remote.values).sorted { $0.created > $1.created }, id: \.id) { s in WithPerceptionTracking {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(s.name)
                             Text(scoreText(s.score, s.total) + " · 文件在其他设备上").font(.caption).foregroundStyle(.secondary)
                         }
-                    }
+                    
+}}
                 } header: { Text("其他设备") }
                 .listRowBackground(Color.cardBackground)
             }
@@ -313,11 +316,13 @@ struct ImportLibraryView: View {
         .importPickers(source: $picker, photos: $photoItems) { doc, err in
             if let doc { pending = PendingDoc(doc: doc) } else if let err { error = err }
         }
-        .sheet(item: $pending) { p in
-            NavigationStack { ImportNewSheet(doc: p.doc) { pending = nil } }
-        }
+        .sheet(item: $pending) { p in WithPerceptionTracking {
+            CWNavigationStack { ImportNewSheet(doc: p.doc) { pending = nil } }
+        
+}}
         .alert("导入失败", isPresented: Binding(get: { error != nil }, set: { if !$0 { error = nil } })) {} message: { Text(error ?? "") }
-    }
+    
+}}
 
     private func row(_ p: ImpPaper) -> some View {
         VStack(alignment: .leading, spacing: 3) {
@@ -348,14 +353,14 @@ enum ImportSource: String, Identifiable { case files, photos, scan; var id: Stri
 
 extension View {
     /// Files / Photos / document-camera pickers that hand back one PDF (images become pages). `.prismpaper` bundles restore directly.
-    func importPickers(source: Binding<ImportSource?>, photos: Binding<[PhotosPickerItem]>, separate: Bool = false, done: @escaping (PDFDocument?, String?) -> Void) -> some View {
+    func importPickers(source: Binding<ImportSource?>, photos: Binding<[Data]>, separate: Bool = false, done: @escaping (PDFDocument?, String?) -> Void) -> some View {
         modifier(ImportPickers(source: source, photos: photos, separate: separate, done: done))
     }
 }
 
 struct ImportPickers: ViewModifier {
     @Binding var source: ImportSource?
-    @Binding var photos: [PhotosPickerItem]
+    @Binding var photos: [Data]
     /// Several PDFs picked: one document each (otherwise they're merged into one).
     var separate = false
     let done: (PDFDocument?, String?) -> Void
@@ -363,7 +368,7 @@ struct ImportPickers: ViewModifier {
     @State private var busyText = "正在导入…"
     @State private var busyProgress: Double?
 
-    func body(content: Content) -> some View {
+    func body(content: Content) -> some View { WithPerceptionTracking {
         content
             .overlay {
                 if busy {
@@ -374,27 +379,29 @@ struct ImportPickers: ViewModifier {
                     .padding(20).glassBackground(RoundedRectangle(cornerRadius: 16)).transition(.opacity)
                 }
             }
-            .onChange(of: source) { _, s in
+            .cwOnChange(of: source) { _, s in
                 guard s == .files else { return }
                 source = nil
                 FilePick.open { urls in handle(urls) }
             }
-            .photosPicker(isPresented: Binding(get: { source == .photos }, set: { if !$0 { source = nil } }), selection: $photos, matching: .images)
-            .onChange(of: photos) { _, items in
+            .cwPhotoPicker(isPresented: Binding(get: { source == .photos }, set: { if !$0 { source = nil } }), limit: 0) { photos = $0 }
+            .cwOnChange(of: photos) { _, items in
                 guard !items.isEmpty else { return }
                 Task {
                     var ims: [UIImage] = []
-                    for it in items { if let d = try? await it.loadTransferable(type: Data.self), let im = UIImage(data: d) { ims.append(im) } }
+                    for d in items { if let im = UIImage(data: d) { ims.append(im) } }
                     photos = []
                     let d = ims.isEmpty ? nil : await ImpPDF.fromAsync(images: ims)
-                    try? await Task.sleep(for: .milliseconds(600))   // let the picker finish dismissing
+                    try? await Task.sleep(nanoseconds: UInt64(600) * 1_000_000)   // let the picker finish dismissing
                     done(d, ims.isEmpty ? "没有读到图片" : nil)
                 }
             }
-            .fullScreenCover(isPresented: Binding(get: { source == .scan }, set: { if !$0 { source = nil } })) {
+            .fullScreenCover(isPresented: Binding(get: { source == .scan }, set: { if !$0 { source = nil } })) { WithPerceptionTracking {
                 DocScanner { ims in source = nil; if !ims.isEmpty { busy = true; Task { let d = await ImpPDF.fromAsync(images: ims); busy = false; done(d, nil) } } }.ignoresSafeArea()
-            }
-    }
+            
+}}
+    
+}}
 
     private func handle(_ urls: [URL]) {
         // Feedback right away; reading/merging the PDF happens off the main thread.
@@ -570,7 +577,7 @@ struct ImportNewSheet: View {
         }
     }
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Form {
             Section {
                 LabeledContent("名称", value: name)
@@ -579,7 +586,7 @@ struct ImportNewSheet: View {
                     Text("Mathematics").tag("math"); Text("M2").tag("m2"); Text("ICT").tag("ict"); Text("Physics").tag("phy")
                     Text("Chemistry").tag("chem"); Text("中文").tag("zh"); Text("其他").tag("other")
                 }
-                .onChange(of: subject) { _, _ in chapters = [] }
+                .cwOnChange(of: subject) { _, _ in chapters = [] }
             }
             .listRowBackground(Color.cardBackground)
             .onAppear { if let f = fileName { name = f } }
@@ -603,7 +610,8 @@ struct ImportNewSheet: View {
                 Button("导入") { _ = ImportStore.shared.create(name: name.isEmpty ? "导入的试卷" : name, subject: subject, chapters: chapters, pdf: doc); close() }.bold()
             }
         }
-    }
+    
+}}
 }
 
 // MARK: - Paper screen
@@ -625,7 +633,7 @@ struct ImportPaperView: View {
     @State private var showEdit = false
     @State private var showMark = false
     @State private var msSource: ImportSource?
-    @State private var msPhotos: [PhotosPickerItem] = []
+    @State private var msPhotos: [Data] = []
     @State private var share: ShareItem?
     @State private var confirmSubmit = false
     @State private var confirmSettle = false
@@ -637,7 +645,7 @@ struct ImportPaperView: View {
     private var p: ImpPaper? { store.papers[id] }
     private var sheet: String { "imp-" + id }
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Group {
             if let p {
                 if p.mode == "cards" { cards(p) } else { inkView(p) }
@@ -649,32 +657,38 @@ struct ImportPaperView: View {
         .navigationTitle(p?.name ?? "")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbar }
-        .onChange(of: inkOn) { _, v in ink.enabled = v; msInk.enabled = v }
+        .cwOnChange(of: inkOn) { _, v in ink.enabled = v; msInk.enabled = v }
         .importPickers(source: $msSource, photos: $msPhotos) { d, _ in
             if let d { store.setMS(id, d); ms = store.ms(id) }
         }
-        .sheet(isPresented: $showEdit) { NavigationStack { ImportEditSheet(id: id) } }
-        .sheet(isPresented: $showQuiz) {
+        .sheet(isPresented: $showEdit) { WithPerceptionTracking { CWNavigationStack { ImportEditSheet(id: id) } 
+}}
+        .sheet(isPresented: $showQuiz) { WithPerceptionTracking {
             if let d = doc, let p {
-                NavigationStack {
+                CWNavigationStack {
                     PDFQuizSheet(title: p.name, subject: p.subject, chapters: p.chapters, pageCount: d.pageCount,
                                  page: { i in (ImpPDF.pageImage(d, i, width: 1400), d.page(at: i)?.string ?? "") },
                                  pdf: { d }, startPage: page, onDone: { nid in DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { newPaper = nid } })
                 }
             }
-        }
-        .sheet(isPresented: $showGen) {
+        
+}}
+        .sheet(isPresented: $showGen) { WithPerceptionTracking {
             if let d = doc, let p {
-                NavigationStack {
+                CWNavigationStack {
                     PDFGenSheet(title: p.name, subject: p.subject, chapters: p.chapters, pageCount: d.pageCount,
                                  page: { i in (ImpPDF.pageImage(d, i, width: 1400), d.page(at: i)?.string ?? "") },
                                  pdf: { d }, startPage: page, onDone: { nid in DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { newPaper = nid } })
                 }
             }
-        }
-        .navigationDestination(item: $newPaper) { nid in ImportPaperView(id: nid) }
-        .sheet(isPresented: $showMark) { NavigationStack { ImportInkMarkSheet(id: id) } }
-        .sheet(item: $share) { s in RangeShareSheet(url: s.url, current: page) }
+        
+}}
+        .cwNavigationDestination(item: $newPaper) { nid in WithPerceptionTracking { ImportPaperView(id: nid) 
+}}
+        .sheet(isPresented: $showMark) { WithPerceptionTracking { CWNavigationStack { ImportInkMarkSheet(id: id) } 
+}}
+        .sheet(item: $share) { s in WithPerceptionTracking { RangeShareSheet(url: s.url, current: page) 
+}}
         .padSubmit(p.map { !$0.submitted } ?? false) { update { $0.submitted = true } }
         .confirmationDialog("确定交卷？", isPresented: $confirmSubmit, titleVisibility: .visible) {
             Button("交卷") { update { $0.submitted = true } }
@@ -695,7 +709,8 @@ struct ImportPaperView: View {
             await Task.yield()
             doc = store.doc(id); ms = store.ms(id)
         }
-    }
+    
+}}
 
     private func update(_ f: (inout ImpPaper) -> Void) {
         guard var x = store.papers[id] else { return }
@@ -900,7 +915,7 @@ struct ImportPaperView: View {
 struct ShareItem: Identifiable { let id = UUID(); let url: URL }
 
 /// Imports in flight: shown as placeholder rows at the top of the lists right away.
-@Observable final class ImportPending {
+@Perceptible final class ImportPending {
     static let shared = ImportPending()
     var names: [String] = []
 }
@@ -913,15 +928,17 @@ enum PageSizes {
 }
 struct ImportPendingRows: View {
     @State private var p = ImportPending.shared
-    var body: some View {
-        ForEach(Array(p.names.enumerated()), id: \.offset) { _, n in
+    var body: some View { WithPerceptionTracking {
+        ForEach(Array(p.names.enumerated()), id: \.offset) { _, n in WithPerceptionTracking {
             HStack(spacing: 12) {
                 ProgressView()
                 VStack(alignment: .leading) { Text(n).lineLimit(1); Text("正在导入…").font(.caption).foregroundStyle(.secondary) }
             }
-            .selectionDisabled()
-        }
-    }
+            .cwSelectionDisabled()
+        
+}}
+    
+}}
 }
 
 /// Every PDF export: choose 全部 / 当前页 / 自定义 (e.g. "1-3,5") before sharing. Other files are shared as they are.
@@ -932,11 +949,11 @@ struct RangeShareSheet: View {
     @State private var custom = ""
     @State private var out: URL?
     @State private var count = 0
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if url.pathExtension.lowercased() != "pdf" || count == 1 { ActivitySheet(url: url) }
         else if let out { ActivitySheet(url: out) }
         else {
-            NavigationStack {
+            CWNavigationStack {
                 Form {
                     Picker("范围", selection: $mode) {
                         Text("全部 \(count) 页").tag(0); Text("当前页（第 \(current + 1) 页）").tag(1); Text("自定义").tag(2)
@@ -954,7 +971,8 @@ struct RangeShareSheet: View {
             }
             .task { if count == 0 { let u = url; count = await Task.detached { PDFDocument(url: u)?.pageCount ?? 0 }.value } }
         }
-    }
+    
+}}
     private var pages: [Int] {
         switch mode {
         case 0: return Array(0..<count)
@@ -1060,7 +1078,7 @@ struct ImportQuestionView: View {
     @State private var showPage = false
     private let L = ["A", "B", "C", "D", "E", "F"]
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if let p = store.papers[id], let q = p.qs.first(where: { $0.id == qid }) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
@@ -1081,15 +1099,17 @@ struct ImportQuestionView: View {
                 .readingMargin()
             }
             .softEdges()
-            .sheet(isPresented: $showPage) {
-                NavigationStack {
+            .sheet(isPresented: $showPage) { WithPerceptionTracking {
+                CWNavigationStack {
                     ScrollView { if let d = doc, let im = ImpPDF.pageImage(d, q.page, width: 1800) { Image(uiImage: im).resizable().scaledToFit() } }
                         .navigationTitle("第 \(q.page + 1) 页").navigationBarTitleDisplayMode(.inline)
                         .toolbar { ToolbarItem(placement: .confirmationAction) { Button("完成") { showPage = false } } }
                 }
-            }
+            
+}}
         }
-    }
+    
+}}
 
     private func set(_ f: (inout ImpPaper) -> Void) {
         guard var x = store.papers[id] else { return }
@@ -1133,7 +1153,7 @@ struct ImportQuestionView: View {
             TextEditor(text: Binding(get: { store.papers[id]?.typed[q.id] ?? "" }, set: { v in set { $0.typed[q.id] = v } }))
                 .font(.body)
                 .frame(minHeight: 160)
-                .scrollContentBackground(.hidden)
+                .cwScrollContentBackgroundHidden()
                 .padding(8)
                 .background(Color.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
                 .disabled(p.submitted)
@@ -1173,7 +1193,7 @@ struct ImportEditSheet: View {
     @State private var store = ImportStore.shared
     @Environment(\.dismiss) private var dismiss
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let qs = store.papers[id]?.qs ?? []
         List {
             ForEach(Array(qs.enumerated()), id: \.element.id) { i, q in
@@ -1184,12 +1204,12 @@ struct ImportEditSheet: View {
                             .font(.caption)
                     }
                     TextEditor(text: bind(q.id, \.text)).frame(minHeight: 90).font(.callout)
-                        .scrollContentBackground(.hidden).background(Color.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
+                        .cwScrollContentBackgroundHidden().background(Color.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
                     Text("选项（一行一个，留空 = 长题）").font(.caption).foregroundStyle(.secondary)
                     TextEditor(text: Binding(get: { q.options.joined(separator: "\n") }, set: { v in
                         edit(q.id) { $0.options = v.components(separatedBy: "\n").filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty } }
                     })).frame(minHeight: 50).font(.callout)
-                        .scrollContentBackground(.hidden).background(Color.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
+                        .cwScrollContentBackgroundHidden().background(Color.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
                     HStack {
                         TextField("答案", text: Binding(get: { q.answer ?? "" }, set: { v in edit(q.id) { $0.answer = v.isEmpty ? nil : v } })).frame(maxWidth: 140)
                         TextField("分数", value: Binding(get: { q.marks }, set: { v in edit(q.id) { $0.marks = v } }), format: .number).frame(maxWidth: 70).keyboardType(.numberPad)
@@ -1215,7 +1235,8 @@ struct ImportEditSheet: View {
                 Button { mutate { $0.qs.append(ImpQ(page: $0.qs.last?.page ?? 0, n: "\($0.qs.count + 1)", text: "")) } } label: { Label("加一题", systemImage: "plus") }
             }
         }
-    }
+    
+}}
 
     private func mutate(_ f: (inout ImpPaper) -> Void) {
         guard var x = store.papers[id] else { return }
@@ -1262,7 +1283,7 @@ struct ImportInkMarkSheet: View {
     @State private var results: [Int: DSGradeResult] = [:]
     @State private var error: String?
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let p = store.papers[id]
         let pages = store.doc(id)?.pageCount ?? 0
         Form {
@@ -1283,9 +1304,10 @@ struct ImportInkMarkSheet: View {
                             }
                             if let r = results[i] {
                                 Text("\(r.score)/\(r.max) · " + r.summary).font(.callout)
-                                ForEach(r.points) { pt in
+                                ForEach(r.points) { pt in WithPerceptionTracking {
                                     Text("• \(pt.point)：\(Int(pt.awarded))/\(Int(pt.max))" + (pt.comment.isEmpty ? "" : " — " + pt.comment)).font(.caption).foregroundStyle(.secondary)
-                                }
+                                
+}}
                                 Button("采用这一页的分数") {
                                     mutate { $0.manualScore = ($0.manualScore ?? 0) + r.score; $0.manualTotal = ($0.manualTotal ?? 0) + r.max }
                                 }.font(.caption)
@@ -1311,7 +1333,8 @@ struct ImportInkMarkSheet: View {
         .navigationTitle("评分")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .confirmationAction) { Button("完成") { dismiss() } } }
-    }
+    
+}}
 
     private func mutate(_ f: (inout ImpPaper) -> Void) {
         guard var x = store.papers[id] else { return }
@@ -1519,34 +1542,38 @@ enum ImpBundle {
 
 struct ImportLibraryLink: View {
     @State private var store = ImportStore.shared
-    var body: some View {
-        NavigationLink { ImportLibraryView() } label: {
+    var body: some View { WithPerceptionTracking {
+        NavigationLink { WithPerceptionTracking { ImportLibraryView() 
+}} label: {
             HStack {
                 Label("导入的试卷", systemImage: "square.and.arrow.down.on.square")
                 Spacer()
                 if !store.papers.isEmpty { Text("\(store.papers.count)").foregroundStyle(.secondary) }
             }
         }
-    }
+    
+}}
 }
 
 struct ImportStorageSection: View {
     @State private var store = ImportStore.shared
     @State private var confirmAll = false
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Section {
             if store.papers.isEmpty { Text("没有导入的试卷").foregroundStyle(.secondary) }
-            ForEach(store.sorted) { p in
+            ForEach(store.sorted) { p in WithPerceptionTracking {
                 LabeledContent(p.name, value: ByteCountFormatter.string(fromByteCount: Int64(store.size(p.id)), countStyle: .file))
                     .swipeActions { Button("删除", role: .destructive) { store.delete(p.id) } }
-            }
+            
+}}
             if !store.papers.isEmpty { Button("全部删除", role: .destructive) { confirmAll = true } }
         } header: { Text("导入的试卷") } footer: { Text("导入的试卷、评分标准和手写只存在这台设备，不会自动删除。分数和名称会同步。") }
         .listRowBackground(Color.cardBackground)
         .confirmationDialog("删除所有导入的试卷？", isPresented: $confirmAll, titleVisibility: .visible) {
             Button("全部删除", role: .destructive) { store.papers.keys.forEach { store.delete($0) } }
         }
-    }
+    
+}}
 }
 
 /// One UIKit document picker presented from the top view controller (copies files in, so no security-scope issues
@@ -1590,7 +1617,7 @@ enum PDFFile {
 
 // MARK: - Export off the main thread, with progress
 
-@MainActor @Observable final class ExportProgress {
+@MainActor @Perceptible final class ExportProgress {
     static let shared = ExportProgress()
     var active = false
     var done = 0
@@ -1614,7 +1641,7 @@ enum Exporter {
 }
 struct ExportHUD: View {
     @State private var p = ExportProgress.shared
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if p.active {
             VStack(spacing: 10) {
                 if p.total > 1 {
@@ -1628,7 +1655,8 @@ struct ExportHUD: View {
             .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
             .transition(.opacity)
         }
-    }
+    
+}}
 }
 
 
@@ -1667,7 +1695,7 @@ struct ExportHUD: View {
             let ok = await withCheckedContinuation { c in d.done = { c.resume(returning: $0) } }
             _ = d
             guard ok else { return nil }
-            try? await Task.sleep(for: .milliseconds(400))   // let layout settle
+            try? await Task.sleep(nanoseconds: UInt64(400) * 1_000_000)   // let layout settle
             fmt = w.viewPrintFormatter()
         }
         let r = UIPrintPageRenderer()

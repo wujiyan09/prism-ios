@@ -1,8 +1,8 @@
 import SwiftUI
-import Observation
+import Perception
 
 /// Sends Maths portal MC set results to the school's marking backend on 交卷 (same format as the portal's own "Send result").
-@Observable
+@Perceptible
 final class PortalSubmit {
     static let shared = PortalSubmit()
     static let endpoint = URL(string: Secrets.portalURL) ?? URL(string: "https://example.invalid")!
@@ -87,7 +87,7 @@ struct PortalStatusView: View {
     let attempt: String
     @Environment(\.tr) private var T
     private var p: PortalSubmit { PortalSubmit.shared }
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         switch p.status[attempt] {
         case .sending?:
             Label(T("Sending to school site…", "正在提交到学校网站…"), systemImage: "arrow.up.circle").foregroundStyle(.secondary)
@@ -103,13 +103,14 @@ struct PortalStatusView: View {
                 Text(T("Set class and number in Settings to submit to the school site.", "在设置里填班别和学号，就能自动提交到学校网站。")).font(.caption).foregroundStyle(.secondary)
             }
         }
-    }
+    
+}}
 }
 
 struct PortalSettingsSection: View {
     @Environment(\.tr) private var T
     @State private var p = PortalSubmit.shared
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Section {
             Toggle(T("Auto-submit Maths MC sets", "交卷时自动提交数学选择题"), isOn: $p.enabled)
             Picker(T("Class", "班别"), selection: $p.cls) {
@@ -126,5 +127,6 @@ struct PortalSettingsSection: View {
                    "完成数学网站的练习套（Work / Challenge）后，成绩会提交给老师。自选范围测验不会提交。"))
         }
         .listRowBackground(Color.cardBackground)
-    }
+    
+}}
 }

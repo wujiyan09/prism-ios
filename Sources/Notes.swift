@@ -1,4 +1,5 @@
 import SwiftUI
+import Perception
 import PDFKit
 import UIKit
 import PhotosUI
@@ -50,7 +51,7 @@ enum NotePaper: String, CaseIterable, Identifiable {
     }
 }
 
-@Observable
+@Perceptible
 final class NoteStore {
     static let shared = NoteStore()
     var docs: [String: NoteDoc] = [:]
@@ -352,7 +353,7 @@ struct NotesLibraryView: View {
     @State private var edit: EditMode = .inactive
     @State private var confirm: [String] = []
     @State private var picker: ImportSource?
-    @State private var photoItems: [PhotosPickerItem] = []
+    @State private var photoItems: [Data] = []
     @State private var pending: PendingDoc?
     @State private var showNew = false
     @State private var rename: NoteDoc?
@@ -386,21 +387,23 @@ struct NotesLibraryView: View {
     @ViewBuilder private var folderSection: some View {
         if search.isEmpty && !store.children(folder).isEmpty {
             Section {
-                ForEach(store.children(folder), id: \.self) { f in
-                    NavigationLink { NotesLibraryView(folder: f) } label: {
+                ForEach(store.children(folder), id: \.self) { f in WithPerceptionTracking {
+                    NavigationLink { WithPerceptionTracking { NotesLibraryView(folder: f) 
+}} label: {
                         HStack {
                             Label(NoteStore.leaf(f), systemImage: "folder.fill")
                             Spacer()
                             Text(String(count(f))).foregroundStyle(.secondary)
                         }
                     }
-                    .dropDestination(for: String.self) { ids, _ in dropNotes(ids, f) }
+                    .cwDropStrings { ids in dropNotes(ids, f) }
                     .contextMenu {
                         Button { field = NoteStore.leaf(f); renameFolder = f } label: { Label("重命名文件夹", systemImage: "pencil") }
                         Button(role: .destructive) { deleteFolder = f } label: { Label("删除文件夹", systemImage: "trash") }
                     }
                     .swipeActions { Button("删除", role: .destructive) { deleteFolder = f } }
-                }
+                
+}}
             }
             .listRowBackground(Color.cardBackground)
         }
@@ -413,9 +416,10 @@ struct NotesLibraryView: View {
 
     @ViewBuilder private var notesHeader: some View { if !store.children(folder).isEmpty { Text("笔记") } }
     private func noteRow(_ n: NoteDoc) -> some View {
-        NavigationLink { NoteDocView(id: n.id) } label: { row(n) }
+        NavigationLink { WithPerceptionTracking { NoteDocView(id: n.id) 
+}} label: { row(n) }
             .tag(n.id)
-            .draggable(n.id)
+            .cwDraggable(n.id)
             .swipeActions { Button("删除", role: .destructive) { confirm = [n.id] } }
             .contextMenu { noteMenu(n) }
     }
@@ -429,12 +433,13 @@ struct NotesLibraryView: View {
     @ViewBuilder private var remoteSection: some View {
         if !store.remote.isEmpty && search.isEmpty && folder.isEmpty {
             Section("其他设备") {
-                ForEach(remoteSorted, id: \.id) { s in
+                ForEach(remoteSorted, id: \.id) { s in WithPerceptionTracking {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(s.title)
                         Text("\(s.pages) 页 · 文件在其他设备上").font(.caption).foregroundStyle(.secondary)
                     }
-                }
+                
+}}
             }
             .listRowBackground(Color.cardBackground)
         }
@@ -448,31 +453,35 @@ struct NotesLibraryView: View {
             }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 150, maximum: 200), spacing: 22, alignment: .top)], alignment: .leading, spacing: 26) {
                 if search.isEmpty {
-                    ForEach(store.children(folder), id: \.self) { f in
-                        NavigationLink { NotesLibraryView(folder: f) } label: {
+                    ForEach(store.children(folder), id: \.self) { f in WithPerceptionTracking {
+                        NavigationLink { WithPerceptionTracking { NotesLibraryView(folder: f) 
+}} label: {
                             FileGridCell(title: NoteStore.leaf(f), subtitle: "\(count(f)) 项") {
-                                Image(systemName: "folder.fill").resizable().scaledToFit().foregroundStyle(Color.accentColor.gradient).padding(18)
+                                Image(systemName: "folder.fill").resizable().scaledToFit().foregroundStyle(Color.accentColor.cwGradient).padding(18)
                             }
                         }
                         .buttonStyle(.plain)
-                        .dropDestination(for: String.self) { ids, _ in dropNotes(ids, f) }
+                        .cwDropStrings { ids in dropNotes(ids, f) }
                         .contextMenu {
                             Button { field = NoteStore.leaf(f); renameFolder = f } label: { Label("重命名文件夹", systemImage: "pencil") }
                             Button(role: .destructive) { deleteFolder = f } label: { Label("删除文件夹", systemImage: "trash") }
                         }
-                    }
+                    
+}}
                 }
-                ForEach(groups, id: \.0) { g in
+                ForEach(groups, id: \.0) { g in WithPerceptionTracking {
                     Section {
-                        ForEach(g.1) { n in gridCell(n) }
+                        ForEach(g.1) { n in WithPerceptionTracking { gridCell(n) 
+}}
                     } header: {
                         if !g.0.isEmpty { Text(g.0).font(.title3.bold()).frame(maxWidth: .infinity, alignment: .leading).padding(.top, 8) }
                     }
-                }
+                
+}}
             }
             .padding(20)
         }
-        .scrollContentBackground(.hidden)
+        .cwScrollContentBackgroundHidden()
         .background(Color.appBackground)
     }
     @ViewBuilder private func gridCell(_ n: NoteDoc) -> some View {
@@ -483,9 +492,10 @@ struct NotesLibraryView: View {
         if edit == .active {
             Button { if sel { selection.remove(n.id) } else { selection.insert(n.id) } } label: { cell }.buttonStyle(.plain)
         } else {
-            NavigationLink { NoteDocView(id: n.id) } label: { cell }
+            NavigationLink { WithPerceptionTracking { NoteDocView(id: n.id) 
+}} label: { cell }
                 .buttonStyle(.plain)
-                .draggable(n.id)
+                .cwDraggable(n.id)
                 .contextMenu { noteMenu(n) }
         }
     }
@@ -502,12 +512,14 @@ struct NotesLibraryView: View {
                 ContentUnavailableView("还没有笔记", systemImage: "note.text", description: Text("右上角 + 新建空白笔记，或导入 PDF、照片、扫描。"))
                     .listRowBackground(Color.clear)
             }
-            ForEach(groups, id: \.0) { g in
+            ForEach(groups, id: \.0) { g in WithPerceptionTracking {
                 Section {
-                    ForEach(g.1) { n in noteRow(n) }
+                    ForEach(g.1) { n in WithPerceptionTracking { noteRow(n) 
+}}
                 } header: { if g.0.isEmpty { notesHeader } else { Text(g.0) } }
                 .listRowBackground(Color.cardBackground)
-            }
+            
+}}
             remoteSection
         }
         .environment(\.editMode, $edit)
@@ -517,7 +529,7 @@ struct NotesLibraryView: View {
         content
         .searchable(text: $search, prompt: "搜索标题")
         .navigationTitle(folder.isEmpty ? "笔记" : NoteStore.leaf(folder))
-        .navigationDestination(item: $open) { NoteDocView(id: $0) }
+        .cwNavigationDestination(item: $open) { NoteDocView(id: $0) }
     }
 
     @ToolbarContentBuilder private var bar: some ToolbarContent {
@@ -557,10 +569,10 @@ struct NotesLibraryView: View {
                 let n = store.createFrom(title: t, pdf: doc); store.update(n.id) { $0.folder = folder }; open = n.id
             } else if let err { error = err }
         }
-        .sheet(isPresented: $showNew) { NavigationStack { NoteNewSheet { id in showNew = false; if let id { store.update(id) { $0.folder = folder }; open = id } } } }
+        .sheet(isPresented: $showNew) { CWNavigationStack { NoteNewSheet { id in showNew = false; if let id { store.update(id) { $0.folder = folder }; open = id } } } }
     }
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         core
         .alert("新建文件夹", isPresented: $newFolder) {
             TextField("名称", text: $field)
@@ -594,7 +606,8 @@ struct NotesLibraryView: View {
             }
         } message: { Text(store.folders.isEmpty ? "输入新文件夹名称" : "已有：" + store.folders.joined(separator: "、")) }
         .alert("导入失败", isPresented: Binding(get: { error != nil }, set: { if !$0 { error = nil } })) {} message: { Text(error ?? "") }
-    }
+    
+}}
 
     private func sync() { Task { await SyncManager.shared.sync() } }
 
@@ -614,7 +627,7 @@ struct NoteThumb: View {
     let id: String
     let page: NotePage?
     @State private var img: UIImage?
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         ZStack {
             Color.white
             if let img { Image(uiImage: img).resizable().scaledToFit() }
@@ -622,7 +635,8 @@ struct NoteThumb: View {
         .clipShape(RoundedRectangle(cornerRadius: 4))
         .overlay(RoundedRectangle(cornerRadius: 4).stroke(Color.secondary.opacity(0.3)))
         .task(id: page) { if let page { img = NoteRender.flat(id, page, width: 160) } }
-    }
+    
+}}
 }
 
 struct NoteNewSheet: View {
@@ -631,7 +645,7 @@ struct NoteNewSheet: View {
     @State private var style: NotePaper = .lined
     @State private var letter = false
     @State private var pages = 1
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Form {
             Section {
                 TextField("名称", text: $title)
@@ -652,7 +666,8 @@ struct NoteNewSheet: View {
                 }.bold()
             }
         }
-    }
+    
+}}
 }
 
 // MARK: - Document
@@ -679,7 +694,7 @@ struct NoteDocView: View {
     @State private var ctx: DSContext?
     @State private var share: ShareItem?
     @State private var imgSource: ImportSource?
-    @State private var imgPhotos: [PhotosPickerItem] = []
+    @State private var imgPhotos: [Data] = []
     @State private var camera = false
     @State private var rename = false
     @State private var field = ""
@@ -696,7 +711,7 @@ struct NoteDocView: View {
     private var doc: NoteDoc? { store.docs[id] }
     private var pageIndex: Int { doc?.pages.firstIndex { $0.id == current } ?? 0 }
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         HStack(spacing: 0) {
             if showPages && !Self.appSidebar {
                 // Collapsible page sidebar (like Preview / GoodNotes): thumbnails, jump, reorder/add/delete, bookmarks.
@@ -709,8 +724,9 @@ struct NoteDocView: View {
         }
         .onAppear { if Self.appSidebar { OpenNote.shared.id = id; OpenNote.shared.current = current; OpenNote.shared.go = { [vctl] i in vctl.goPage?(i) } } }
         .onDisappear { if Self.appSidebar, OpenNote.shared.id == id { OpenNote.shared.id = nil; OpenNote.shared.go = nil } }
-        .onChange(of: current) { _, c in if Self.appSidebar, OpenNote.shared.id == id { OpenNote.shared.current = c } }
-    }
+        .cwOnChange(of: current) { _, c in if Self.appSidebar, OpenNote.shared.id == id { OpenNote.shared.current = c } }
+    
+}}
 
     /// Nodus on iPad: page thumbnails live in the app's own sidebar column.
     static var appSidebar: Bool { RootView.notesOnly && UIDevice.current.userInterfaceIdiom == .pad }
@@ -751,7 +767,7 @@ struct NoteDocView: View {
                                 current = d.pages[i].id; jump = offset(d, base, d.pages[i].id)
                             }
                         }
-                        .onChange(of: base) { _, b in
+                        .cwOnChange(of: base) { _, b in
                             vctl.goPage = { i in
                                 guard let d = NoteStore.shared.docs[id], d.pages.indices.contains(i) else { return }
                                 current = d.pages[i].id; jump = offset(d, b, d.pages[i].id)
@@ -789,8 +805,8 @@ struct NoteDocView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbar }
         .deepSeek(ctx)
-        .onChange(of: zoom) { _, z in vctl.report(zoom: z) }
-        .onChange(of: pageIndex) { _, i in vctl.report(page: i, of: doc?.pages.count ?? 1) }
+        .cwOnChange(of: zoom) { _, z in vctl.report(zoom: z) }
+        .cwOnChange(of: pageIndex) { _, i in vctl.report(page: i, of: doc?.pages.count ?? 1) }
         .onAppear {
             vctl.setZoom = { z in zoom = z }
             vctl.thumb = { i in
@@ -809,19 +825,25 @@ struct NoteDocView: View {
             let last = doc.pages.last
             padAdd(after: last)
         }
-        .onChange(of: current) { _, _ in PadHub.shared.setIndex("note-" + id, pageIndex) }
-        .onChange(of: doc?.pages.count ?? 0) { _, _ in if let s = PadSources.note(id) { PadHub.shared.activate(s, index: pageIndex, force: true) } }
+        .cwOnChange(of: current) { _, _ in PadHub.shared.setIndex("note-" + id, pageIndex) }
+        .cwOnChange(of: doc?.pages.count ?? 0) { _, _ in if let s = PadSources.note(id) { PadHub.shared.activate(s, index: pageIndex, force: true) } }
         .task(id: "\(scope)|\(current ?? "")|\(Int(doc?.modified ?? 0))") {
-            try? await Task.sleep(for: .milliseconds(600))
+            try? await Task.sleep(nanoseconds: UInt64(600) * 1_000_000)
             if !Task.isCancelled { ctx = makeContext() }
         }
-        .onChange(of: showTools) { _, _ in selected = nil }
-        .sheet(isPresented: $showQuiz) { quizSheet(gen: false) }
-        .sheet(isPresented: $showGen) { quizSheet(gen: true) }
-        .navigationDestination(item: $newPaper) { nid in ImportPaperView(id: nid) }
-        .sheet(item: $editing) { it in NavigationStack { NoteTextEditor(docID: id, item: it) } }
-        .sheet(item: $share) { s in RangeShareSheet(url: s.url, current: pageIndex) }
-        .sheet(isPresented: $camera) { CameraPicker { im in camera = false; if let im { insert(im) } }.ignoresSafeArea() }
+        .cwOnChange(of: showTools) { _, _ in selected = nil }
+        .sheet(isPresented: $showQuiz) { WithPerceptionTracking { quizSheet(gen: false) 
+}}
+        .sheet(isPresented: $showGen) { WithPerceptionTracking { quizSheet(gen: true) 
+}}
+        .cwNavigationDestination(item: $newPaper) { nid in WithPerceptionTracking { ImportPaperView(id: nid) 
+}}
+        .sheet(item: $editing) { it in WithPerceptionTracking { CWNavigationStack { NoteTextEditor(docID: id, item: it) } 
+}}
+        .sheet(item: $share) { s in WithPerceptionTracking { RangeShareSheet(url: s.url, current: pageIndex) 
+}}
+        .sheet(isPresented: $camera) { WithPerceptionTracking { CameraPicker { im in camera = false; if let im { insert(im) } }.ignoresSafeArea() 
+}}
         .importPickers(source: $imgSource, photos: $imgPhotos) { d, _ in
             guard let d else { return }
             for i in 0..<min(d.pageCount, 10) { if let im = ImpPDF.pageImage(d, i, width: 1600) { insert(im) } }
@@ -861,7 +883,7 @@ struct NoteDocView: View {
             // Only pages near the viewport get a live page (background render + PencilKit canvas + items);
             // the rest are plain paper-coloured placeholders. Opening a 100-page PDF used to build all of them.
             let r = 1 + Int(ceil(1 / max(0.25, zoom)))
-            ForEach(Array(doc.pages.enumerated()), id: \.element.id) { i, p in
+            ForEach(Array(doc.pages.enumerated()), id: \.element.id) { i, p in WithPerceptionTracking {
                 if abs(i - ci) <= r {
                     NotePageView(docID: id, page: p, tool: tool, showTools: showTools, selected: $selected, editing: $editing, zoom: abs(i - ci) <= 1 ? zoom : 1)
                         .frame(width: base, height: base * CGFloat(p.aspect))
@@ -869,7 +891,8 @@ struct NoteDocView: View {
                     NotePagePlaceholder(docID: id, page: p)
                         .frame(width: base, height: base * CGFloat(p.aspect))
                 }
-            }
+            
+}}
         }
         .padding(.horizontal, 16).padding(.vertical, Self.pad)
         .frame(width: base + 32, alignment: .top)
@@ -887,7 +910,7 @@ struct NoteDocView: View {
     @ViewBuilder private func quizSheet(gen: Bool) -> some View {
         if gen {
             if let doc {
-                NavigationStack {
+                CWNavigationStack {
                     PDFGenSheet(title: doc.title, subject: "笔记", pageCount: doc.pages.count,
                                  page: { i in
                                      guard doc.pages.indices.contains(i) else { return (nil, "") }
@@ -901,7 +924,7 @@ struct NoteDocView: View {
             }
                 } else {
             if let doc {
-                NavigationStack {
+                CWNavigationStack {
                     PDFQuizSheet(title: doc.title, subject: "笔记", pageCount: doc.pages.count,
                                  page: { i in
                                      guard doc.pages.indices.contains(i) else { return (nil, "") }
@@ -1037,8 +1060,10 @@ struct NoteDocView: View {
                     // Blank writable paper beside every page (display only: the note's files and ink coordinates stay as they are).
                     Menu {
                         let m = NoteMargins.get(id)
-                        Section("左边") { ForEach(NoteMargins.steps, id: \.self) { v in Button { setMargin(l: v, r: m.r) } label: { Label(v == 0 ? "无" : "\(Int(v / 10))%", systemImage: abs(m.l - v) < 0.5 ? "checkmark" : "") } } }
-                        Section("右边") { ForEach(NoteMargins.steps, id: \.self) { v in Button { setMargin(l: m.l, r: v) } label: { Label(v == 0 ? "无" : "\(Int(v / 10))%", systemImage: abs(m.r - v) < 0.5 ? "checkmark" : "") } } }
+                        Section("左边") { ForEach(NoteMargins.steps, id: \.self) { v in WithPerceptionTracking { Button { setMargin(l: v, r: m.r) } label: { Label(v == 0 ? "无" : "\(Int(v / 10))%", systemImage: abs(m.l - v) < 0.5 ? "checkmark" : "") } 
+}} }
+                        Section("右边") { ForEach(NoteMargins.steps, id: \.self) { v in WithPerceptionTracking { Button { setMargin(l: m.l, r: v) } label: { Label(v == 0 ? "无" : "\(Int(v / 10))%", systemImage: abs(m.r - v) < 0.5 ? "checkmark" : "") } 
+}} }
                     } label: { Label("页边距", systemImage: "arrow.left.and.right.square") }
                 }
             } label: { Image(systemName: "plus.circle") }
@@ -1095,14 +1120,15 @@ struct NotePageView: View {
         return min(4000, W * DisplayInfo.mainScale * z)
     }
 
-    var body: some View {
-        GeometryReader { g in
+    var body: some View { WithPerceptionTracking {
+        GeometryReader { g in WithPerceptionTracking {
             let W = g.size.width
             ZStack(alignment: .topLeading) {
                 if let bg { Image(uiImage: bg).resizable() } else { Color.white }
-                ForEach(page.items) { it in
+                ForEach(page.items) { it in WithPerceptionTracking {
                     NoteItemView(docID: docID, pageID: page.id, item: it, W: W, active: tool == .select, selected: $selected, editing: $editing)
-                }
+                
+}}
                 NoteCanvas(key: NoteStore.inkKey(docID, page.id), title: NoteStore.shared.docs[docID]?.title ?? "", enabled: tool == .pen, tools: showTools)
                     .id(Int(W))
                     .allowsHitTesting(tool == .pen)
@@ -1115,24 +1141,27 @@ struct NotePageView: View {
                 let im = await NoteRender.renderOffMain(docID, page, width: bgWidth(W))
                 if !Task.isCancelled { bg = im }
             }
-        }
+        
+}}
         .aspectRatio(CGFloat(1 / page.aspect), contentMode: .fit)
         .clipShape(Rectangle())
         .shadow(color: .black.opacity(0.15), radius: 4, y: 2)
-    }
+    
+}}
 }
 
 /// A far page: white paper (and its small thumbnail if one is cached), no canvas, no full render.
 struct NotePagePlaceholder: View {
     let docID: String
     let page: NotePage
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         ZStack {
             Color.white
             if let t = NoteRender.cachedOnly(docID, page, width: 300) { Image(uiImage: t).resizable() }
         }
         .shadow(color: .black.opacity(0.15), radius: 4, y: 2)
-    }
+    
+}}
 }
 
 struct NoteItemView: View {
@@ -1148,7 +1177,7 @@ struct NoteItemView: View {
 
     private var isSel: Bool { active && selected == item.id }
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let w = max(30, item.w * W + grow.width), h = max(24, item.h * W + grow.height)
         content
             .frame(width: w, height: h, alignment: .topLeading)
@@ -1181,7 +1210,8 @@ struct NoteItemView: View {
             .onTapGesture(count: 2) { if active && item.kind == "text" { editing = item } }
             .onTapGesture { if active { selected = item.id } }
             .allowsHitTesting(active)
-    }
+    
+}}
 
     @ViewBuilder private var content: some View {
         if item.kind == "image" {
@@ -1217,10 +1247,10 @@ struct NoteTextEditor: View {
     let item: NoteItem
     @State private var text = ""
     @Environment(\.dismiss) private var dismiss
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         VStack(spacing: 0) {
             TextEditor(text: $text)
-                .font(.body.monospaced()).scrollContentBackground(.hidden)
+                .font(.body.monospaced()).cwScrollContentBackgroundHidden()
                 .padding(10).frame(minHeight: 160)
                 .background(Color.secondary.opacity(0.08))
             Divider()
@@ -1239,7 +1269,8 @@ struct NoteTextEditor: View {
             }
         }
         .onAppear { text = item.text ?? "" }
-    }
+    
+}}
 }
 
 /// Ink for one note page, stored at a fixed logical width so it survives resizing.
@@ -1384,7 +1415,7 @@ struct NotePagesSheet: View {
     @State private var markName = ""
     @Environment(\.dismiss) private var dismiss
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let all = store.docs[id]?.pages ?? []
         let marks = store.docs[id]?.marks ?? [:]
         let pages = all
@@ -1457,7 +1488,8 @@ struct NotePagesSheet: View {
         .confirmationDialog("删除这一页？上面的手写、图片和文本框也会删除。", isPresented: Binding(get: { confirm != nil }, set: { if !$0 { confirm = nil } }), titleVisibility: .visible) {
             Button("删除", role: .destructive) { if let c = confirm { store.deletePage(id, c); if current == c { current = nil } }; confirm = nil }
         }
-    }
+    
+}}
 }
 
 // MARK: - Export
@@ -1597,20 +1629,22 @@ enum NoteBundle {
 struct NotesStorageSection: View {
     @State private var store = NoteStore.shared
     @State private var confirmAll = false
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Section {
             if store.docs.isEmpty { Text("没有笔记").foregroundStyle(.secondary) }
-            ForEach(store.sorted) { n in
+            ForEach(store.sorted) { n in WithPerceptionTracking {
                 LabeledContent(n.title, value: ByteCountFormatter.string(fromByteCount: Int64(store.size(n.id)), countStyle: .file))
                     .swipeActions { Button("删除", role: .destructive) { store.delete(n.id) } }
-            }
+            
+}}
             if !store.docs.isEmpty { Button("全部删除", role: .destructive) { confirmAll = true } }
         } header: { Text("笔记") } footer: { Text("笔记的页面、手写、图片和文本框只存在这台设备，不会自动删除。标题和文件夹会同步。") }
         .listRowBackground(Color.cardBackground)
         .confirmationDialog("删除所有笔记？", isPresented: $confirmAll, titleVisibility: .visible) {
             Button("全部删除", role: .destructive) { store.docs.keys.forEach { store.delete($0) } }
         }
-    }
+    
+}}
 }
 
 extension Notification.Name { static let noteInkFlush = Notification.Name("noteInkFlush") }
@@ -1730,7 +1764,7 @@ struct NotePDFBody: View {
     @State private var pdf: PDFDocument?
     @State private var builtFor = ""
     @State private var ink = InkProvider()
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Group {
             if let pdf, let d = store.docs[id] {
                 PDFKitView(doc: pdf, onPage: onPage, ink: ink, inkKey: "note-" + id, inkTitle: d.title, ctl: ctl,
@@ -1754,13 +1788,14 @@ struct NotePDFBody: View {
         }
         .task {
             // Never sit on the spinner: if the PDF isn't ready in 6 s, open the classic view (same files, nothing changes).
-            try? await Task.sleep(for: .seconds(6))
+            try? await Task.sleep(nanoseconds: UInt64(6 * 1_000_000_000))
             if pdf == nil, !Task.isCancelled { onFail() }
         }
         .onAppear { ink.enabled = drawing }
-        .onChange(of: drawing) { _, v in ink.enabled = v }
+        .cwOnChange(of: drawing) { _, v in ink.enabled = v }
         .onDisappear { ink.flushAll() }
-    }
+    
+}}
 }
 
 
@@ -1772,7 +1807,7 @@ struct FileViewOptions: View {
     @Binding var sort: String
     @Binding var grouped: Bool
     var sorts: [(String, String)] = []
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Menu {
             Picker("显示方式", selection: $mode.animation()) {
                 Label("图标", systemImage: "square.grid.2x2").tag("grid")
@@ -1790,7 +1825,8 @@ struct FileViewOptions: View {
             Image(systemName: mode == "grid" ? "square.grid.2x2" : "list.bullet")
         }
         .accessibilityLabel("显示选项")
-    }
+    
+}}
     static func dateGroups<T>(_ xs: [T], _ time: (T) -> Double) -> [(String, [T])] {
         let cal = Calendar.current
         var b: [(String, [T])] = [("今天", []), ("昨天", []), ("过去 7 天", []), ("过去 30 天", []), ("更早", [])]
@@ -1810,7 +1846,7 @@ struct FileGridCell<Thumb: View>: View {
     let subtitle: String
     var selected: Bool? = nil
     @ViewBuilder let thumb: () -> Thumb
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         VStack(spacing: 6) {
             thumb()
                 .frame(height: 170)
@@ -1827,7 +1863,8 @@ struct FileGridCell<Thumb: View>: View {
             Text(subtitle).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
         }
         .contentShape(Rectangle())
-    }
+    
+}}
 }
 
 /// First page of a note (paper + ink + images), rendered once per change and cached.
@@ -1835,7 +1872,7 @@ struct NoteGridThumb: View {
     let doc: NoteDoc
     @State private var image: UIImage?
     private static let cache = NSCache<NSString, UIImage>()
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let key = "\(doc.id)-\(Int(doc.modified))" as NSString
         Group {
             if let im = image ?? Self.cache.object(forKey: key) {
@@ -1852,11 +1889,12 @@ struct NoteGridThumb: View {
         .task(id: key) {
             if Self.cache.object(forKey: key) != nil { return }
             guard let p = doc.pages.first else { return }
-            try? await Task.sleep(for: .milliseconds(30))
+            try? await Task.sleep(nanoseconds: UInt64(30) * 1_000_000)
             let im = NoteRender.flat(doc.id, p, width: 280)
             Self.cache.setObject(im, forKey: key); image = im
         }
-    }
+    
+}}
 }
 
 
@@ -1868,11 +1906,11 @@ extension NotePagesSheet {
 }
 
 /// The note open in the main window (Nodus shows its pages in the app sidebar while it's open).
-@MainActor @Observable final class OpenNote {
+@MainActor @Perceptible final class OpenNote {
     static let shared = OpenNote()
     var id: String?
     var current: String?
-    @ObservationIgnored var go: ((Int) -> Void)?
+    @PerceptionIgnored var go: ((Int) -> Void)?
     /// Toolbar "页面" button in Nodus toggles the app sidebar instead of a second one.
     var sidebarToggle = 0
 }

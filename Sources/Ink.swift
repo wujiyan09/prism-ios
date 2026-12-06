@@ -1,5 +1,6 @@
 import os
 import SwiftUI
+import Perception
 import PDFKit
 import UIKit
 
@@ -255,27 +256,29 @@ final class InkProvider: NSObject, PDFPageOverlayViewProvider, InkCanvasDelegate
 /// Toolbar toggle for writing on the PDF.
 struct InkToggle: View {
     @Binding var on: Bool
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Button { on.toggle() } label: { Image(systemName: on ? "pencil.tip.crop.circle.fill" : "pencil.tip.crop.circle") }
             .accessibilityLabel("在试卷上书写")
-    }
+    
+}}
 }
 
 /// 设置 › 存储: papers with handwriting.
 struct PDFInkSection: View {
     @State private var items = PDFInk.papers()
     @State private var confirmAll = false
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Section {
             if items.isEmpty { Text("还没有在试卷上写过字").foregroundStyle(.secondary) }
-            ForEach(items) { e in
+            ForEach(items) { e in WithPerceptionTracking {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(e.title).lineLimit(1)
                     Text("\(e.pages) 页 · " + ByteCountFormatter.string(fromByteCount: Int64(e.size), countStyle: .file) + " · " + e.date.formatted(date: .abbreviated, time: .shortened))
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 .swipeActions { Button("删除", role: .destructive) { PDFInk.delete(e.id); items = PDFInk.papers() } }
-            }
+            
+}}
             if !items.isEmpty { Button("全部删除", role: .destructive) { confirmAll = true } }
         } header: { Text("试卷上的手写") } footer: {
             Text("在 PDF 试卷上写的字只保存在这台设备，完成或结算后也会保留，直到在这里删除。左滑删除单份。")
@@ -285,7 +288,8 @@ struct PDFInkSection: View {
         .confirmationDialog("删除所有试卷上的手写？", isPresented: $confirmAll, titleVisibility: .visible) {
             Button("全部删除", role: .destructive) { PDFInk.deleteAll(); items = [] }
         }
-    }
+    
+}}
 }
 
 /// Text fields (e.g. the DeepSeek panel) steal first responder and hide the 笔盘.

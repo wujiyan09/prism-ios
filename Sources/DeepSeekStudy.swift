@@ -1,5 +1,5 @@
 import SwiftUI
-import Observation
+import Perception
 import PDFKit
 
 // MARK: - DeepSeek records: chats, grading, mastery analyses, 错题诊断, plan adjustments.
@@ -35,7 +35,7 @@ struct DSPlanState: Codable, Hashable {
     var isEmpty: Bool { extras.isEmpty && caps.isEmpty && priority.isEmpty }
 }
 
-@Observable
+@Perceptible
 final class DSStore {
     static let shared = DSStore()
     var chats: [String: DSChat] = [:] { didSet { save() } }
@@ -294,7 +294,7 @@ struct DSMasterySection: View {
     @State private var error: String?
     @State private var showAll = false
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let hist = store.history(chapterID, "mastery")
         Section {
             if let r = hist.first, let m = DSMastery.parse(r.body) {
@@ -311,12 +311,13 @@ struct DSMasterySection: View {
             if let e = error { Text(e).font(.footnote).foregroundStyle(.red) }
             if hist.count > 1 {
                 DisclosureGroup("历史（\(hist.count - 1)）", isExpanded: $showAll) {
-                    ForEach(hist.dropFirst()) { r in
+                    ForEach(hist.dropFirst()) { r in WithPerceptionTracking {
                         if let m = DSMastery.parse(r.body) {
-                            NavigationLink {
+                            NavigationLink { WithPerceptionTracking {
                                 ScrollView { DSMasteryCard(chapterID: chapterID, record: r, m: m).padding() }
                                     .navigationTitle(r.date.formatted(date: .abbreviated, time: .shortened))
-                            } label: {
+                            
+}} label: {
                                 HStack {
                                     Text(r.date.formatted(date: .abbreviated, time: .shortened))
                                     Spacer()
@@ -324,7 +325,8 @@ struct DSMasterySection: View {
                                 }
                             }
                         }
-                    }
+                    
+}}
                 }
             }
         } header: { Text("掌握程度分析 · DeepSeek") } footer: {
@@ -332,7 +334,8 @@ struct DSMasterySection: View {
         }
         .listRowBackground(Color.cardBackground)
         .onAppear { if autoRun && !busy { run() } }
-    }
+    
+}}
 
     private func run() {
         guard DSKey.has else { error = DSError.noKey.errorDescription; return }
@@ -375,17 +378,18 @@ struct DSMasteryCard: View {
     @Environment(SceneModel.self) private var scene
     @State private var added: String?
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Text("掌握度").font(.subheadline.bold())
-                HStack(spacing: 2) { ForEach(1...5, id: \.self) { i in Image(systemName: i <= m.level ? "circle.fill" : "circle").font(.caption2) } }
+                HStack(spacing: 2) { ForEach(1...5, id: \.self) { i in WithPerceptionTracking { Image(systemName: i <= m.level ? "circle.fill" : "circle").font(.caption2) 
+}} }
                     .foregroundStyle(Color.accentColor)
                 Spacer()
                 Text(record.date.formatted(date: .abbreviated, time: .shortened)).font(.caption).foregroundStyle(.secondary)
             }
             if !m.summary.isEmpty { MathText(text: m.summary, size: 15) }
-            ForEach(m.subtopics, id: \.self) { s in
+            ForEach(m.subtopics, id: \.self) { s in WithPerceptionTracking {
                 HStack(alignment: .firstTextBaseline) {
                     Image(systemName: s.level >= 4 ? "checkmark.circle.fill" : (s.level <= 2 ? "exclamationmark.circle.fill" : "circle.lefthalf.filled"))
                         .foregroundStyle(s.level >= 4 ? Color.green : (s.level <= 2 ? Color.red : Color.orange))
@@ -394,7 +398,8 @@ struct DSMasteryCard: View {
                         if !s.note.isEmpty { MathText(text: s.note, size: 14, color: .secondary) }
                     }
                 }
-            }
+            
+}}
             if !m.misconceptions.isEmpty {
                 Text("常见误解").font(.subheadline.bold())
                 ForEach(m.misconceptions, id: \.self) { MathText(text: "• " + $0, size: 14) }
@@ -410,7 +415,8 @@ struct DSMasteryCard: View {
             if let a = added { Text(a).font(.footnote).foregroundStyle(.secondary) }
         }
         .padding(.vertical, 4)
-    }
+    
+}}
 
     private func practise() {
         let lib = Library.shared
@@ -474,7 +480,7 @@ struct DSPlanSection: View {
     @State private var pending: DSAdjust?
     @State private var showLog = false
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let diag = store.history(exam.id.uuidString, "diag")
         let state = store.plan(exam.id)
         Section {
@@ -487,9 +493,10 @@ struct DSPlanSection: View {
                     }
                     if d.points.isEmpty { Text("没有发现明显弱点。").font(.footnote).foregroundStyle(.secondary) }
                 }
-                ForEach(Array(d.points.enumerated()), id: \.offset) { i, p in
+                ForEach(Array(d.points.enumerated()), id: \.offset) { i, p in WithPerceptionTracking {
                     DSDiagRow(exam: exam, point: p, recordID: r.id + "-\(i)")
-                }
+                
+}}
             }
             Button { diagnose() } label: {
                 HStack { Label(diag.isEmpty ? "错题诊断" : "重新诊断错题", systemImage: "stethoscope"); Spacer(); if busy && pending == nil { ProgressView() } }
@@ -497,8 +504,7 @@ struct DSPlanSection: View {
             .disabled(busy)
 
             VStack(alignment: .leading, spacing: 8) {
-                TextField("一句话调计划，例如：周一要交CSD，这两天少排点", text: $text, axis: .vertical)
-                    .lineLimit(1...3)
+                CWExpandingField("一句话调计划，例如：周一要交CSD，这两天少排点", text: $text, lines: 1...3)
                 HStack {
                     Spacer()
                     Button("生成调整") { adjust() }.glassButton().controlSize(.small)
@@ -509,12 +515,14 @@ struct DSPlanSection: View {
             if !state.caps.isEmpty || !state.priority.isEmpty || !state.extras.isEmpty {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("已生效的调整").font(.footnote.bold())
-                    ForEach(state.caps.sorted { $0.key < $1.key }, id: \.key) { k, v in
+                    ForEach(state.caps.sorted { $0.key < $1.key }, id: \.key) { k, v in WithPerceptionTracking {
                         Text("\(k)：\(v == 0 ? "休息" : "最多 \(v) 分钟")").font(.caption).foregroundStyle(.secondary)
-                    }
-                    ForEach(state.priority.sorted { $0.key < $1.key }, id: \.key) { k, v in
+                    
+}}
+                    ForEach(state.priority.sorted { $0.key < $1.key }, id: \.key) { k, v in WithPerceptionTracking {
                         Text("\(DSStudy.chapterTitle(k))：\(v > 0 ? "多排" : "少排")").font(.caption).foregroundStyle(.secondary)
-                    }
+                    
+}}
                     if !state.extras.isEmpty { Text("额外任务 \(state.extras.count) 个（✦）").font(.caption).foregroundStyle(.secondary) }
                     HStack {
                         Button("清除时间调整") { var p = state; p.caps = [:]; p.priority = [:]; store.setPlan(exam.id, p) }
@@ -527,20 +535,22 @@ struct DSPlanSection: View {
             let log = store.history(exam.id.uuidString).filter { $0.kind == "adjust" || $0.kind == "diag" }
             if !log.isEmpty {
                 DisclosureGroup("历史（\(log.count)）", isExpanded: $showLog) {
-                    ForEach(log) { r in
+                    ForEach(log) { r in WithPerceptionTracking {
                         VStack(alignment: .leading, spacing: 2) {
                             Text((r.kind == "diag" ? "错题诊断 · " : "调计划 · ") + r.date.formatted(date: .abbreviated, time: .shortened)).font(.caption.bold())
                             Text(r.kind == "diag" ? (DSDiag.parse(r.body)?.points.map(\.title).joined(separator: "；") ?? "") : r.title)
                                 .font(.caption).foregroundStyle(.secondary)
                         }
-                    }
+                    
+}}
                 }
             }
         } header: { Text("DeepSeek") } footer: {
             Text("排期仍按规则计算；DeepSeek 只找弱点和把你的话变成限制条件，应用前会先给你看改动。")
         }
         .listRowBackground(Color.cardBackground)
-    }
+    
+}}
 
     private func preview(_ a: DSAdjust) -> some View {
         var next = store.plan(exam.id)
@@ -559,7 +569,7 @@ struct DSPlanSection: View {
         return VStack(alignment: .leading, spacing: 6) {
             Text("预览改动").font(.subheadline.bold())
             if !a.summary.isEmpty { Text(a.summary).font(.footnote) }
-            ForEach(days, id: \.self) { d in
+            ForEach(days, id: \.self) { d in WithPerceptionTracking {
                 HStack {
                     Text(d.formatted(.dateTime.month().day().weekday(.abbreviated)))
                     Spacer()
@@ -567,10 +577,12 @@ struct DSPlanSection: View {
                         .foregroundStyle((f[d] ?? 0) < (b[d] ?? 0) ? Color.green : Color.orange)
                 }
                 .font(.caption)
-            }
-            ForEach(a.priority.sorted { $0.key < $1.key }, id: \.key) { k, v in
+            
+}}
+            ForEach(a.priority.sorted { $0.key < $1.key }, id: \.key) { k, v in WithPerceptionTracking {
                 Text("\(DSStudy.chapterTitle(k))：\(v > 0 ? "提高优先级" : "降低优先级")").font(.caption)
-            }
+            
+}}
             if days.isEmpty && a.priority.isEmpty { Text("这个调整不会改变排期。").font(.caption).foregroundStyle(.secondary) }
             HStack {
                 Button("应用") {
@@ -666,7 +678,7 @@ struct DSDiagRow: View {
     let point: DSDiag.Point
     let recordID: String
     @State private var store = DSStore.shared
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let added = store.plan(exam.id).notes.contains(recordID)
         VStack(alignment: .leading, spacing: 4) {
             MathText(text: point.title, size: 15, weight: .semibold)
@@ -683,7 +695,8 @@ struct DSDiagRow: View {
                 .glassButton().controlSize(.small).disabled(added || point.chapter.isEmpty)
             }
         }
-    }
+    
+}}
 }
 
 // MARK: - History in the panel
@@ -694,21 +707,23 @@ struct DSHistoryView: View {
     @State private var selecting = false
     @State private var picked = Set<String>()
     @State private var confirmDel = false
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let grades = store.history(scope, "grade")
         let chats = store.chats.sorted { $0.value.t > $1.value.t }
         List {
             if !grades.isEmpty {
                 Section("这题的批改") {
-                    ForEach(grades) { r in
+                    ForEach(grades) { r in WithPerceptionTracking {
                         if let g = DSGradeResult.parse(r.body, max: 0) {
-                            NavigationLink {
+                            NavigationLink { WithPerceptionTracking {
                                 ScrollView { DSGradeCard(result: g, spec: nil).padding() }.navigationTitle(r.date.formatted(date: .abbreviated, time: .shortened))
-                            } label: {
+                            
+}} label: {
                                 HStack { Text(r.date.formatted(date: .abbreviated, time: .shortened)); Spacer(); Text("\(g.score)/\(g.max)").monospacedDigit() }
                             }
                         }
-                    }
+                    
+}}
                 }
             }
             Section("所有对话") {
@@ -732,7 +747,7 @@ struct DSHistoryView: View {
                         .navigationTitle(c.title)
                     } label: {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(c.title).lineLimit(1).fontWeight(k == scope ? .bold : .regular)
+                            Text(c.title).fontWeight(k == scope ? .bold : .regular).lineLimit(1)
                             Text(Date(timeIntervalSince1970: c.t).formatted(date: .abbreviated, time: .shortened) + " · \(c.msgs.count) 条")
                                 .font(.caption).foregroundStyle(.secondary)
                         }
@@ -745,7 +760,7 @@ struct DSHistoryView: View {
         .navigationTitle(selecting ? "已选 \(picked.count)" : "历史")
         .onAppear { store.prune() }
         .toolbar {
-            ToolbarItemGroup(placement: .topBarTrailing) {
+            ToolbarItemGroup(placement: .navigationBarTrailing) {
                 if selecting {
                     Button(picked.count == chats.count && !chats.isEmpty ? "全不选" : "全选") {
                         picked = picked.count == chats.count ? [] : Set(chats.map(\.key))
@@ -758,7 +773,8 @@ struct DSHistoryView: View {
         .confirmationDialog("删除 \(picked.count) 个对话？", isPresented: $confirmDel, titleVisibility: .visible) {
             Button("删除", role: .destructive) { for k in picked { store.chats[k] = nil }; picked = []; selecting = false }
         }
-    }
+    
+}}
 }
 
 // MARK: - Scratch snapshots kept at 完成 (local only, never synced)
@@ -793,8 +809,8 @@ struct DSChapterID: Identifiable { let id: String }
 struct DSAnalysisSheet: View {
     let chapterID: String
     var close: () -> Void
-    var body: some View {
-        NavigationStack {
+    var body: some View { WithPerceptionTracking {
+        CWNavigationStack {
             List { DSMasterySection(chapterID: chapterID, autoRun: true) }
                 .listStyle(.insetGrouped)
                 .appList()
@@ -802,13 +818,14 @@ struct DSAnalysisSheet: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { ToolbarItem(placement: .confirmationAction) { Button("完成") { close() } } }
         }
-    }
+    
+}}
 }
 
 struct DSOffer: ViewModifier {
     @Binding var chapter: String?
     @State private var sheet: DSChapterID?
-    func body(content: Content) -> some View {
+    func body(content: Content) -> some View { WithPerceptionTracking {
         content
             .overlay(alignment: .bottom) {
                 if let c = chapter {
@@ -826,8 +843,10 @@ struct DSOffer: ViewModifier {
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
             }
-            .sheet(item: $sheet) { x in DSAnalysisSheet(chapterID: x.id) { sheet = nil } }
-    }
+            .sheet(item: $sheet) { x in WithPerceptionTracking { DSAnalysisSheet(chapterID: x.id) { sheet = nil } 
+}}
+    
+}}
 }
 
 extension View {
@@ -838,19 +857,22 @@ extension View {
 struct DSAnalyseChapters: View {
     let chapters: [String]
     @State private var sheet: DSChapterID?
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if !chapters.isEmpty {
             Section {
-                ForEach(chapters, id: \.self) { c in
+                ForEach(chapters, id: \.self) { c in WithPerceptionTracking {
                     Button { sheet = DSChapterID(id: c) } label: {
                         Label(DSStudy.chapterTitle(c), systemImage: "sparkles")
                     }
-                }
+                
+}}
             } header: { Text("用 DeepSeek 分析掌握程度") } footer: { Text("点了才会发送。") }
             .listRowBackground(Color.cardBackground)
-            .sheet(item: $sheet) { x in DSAnalysisSheet(chapterID: x.id) { sheet = nil } }
+            .sheet(item: $sheet) { x in WithPerceptionTracking { DSAnalysisSheet(chapterID: x.id) { sheet = nil } 
+}}
         }
-    }
+    
+}}
 }
 
 // MARK: - Contexts for result / past-paper screens

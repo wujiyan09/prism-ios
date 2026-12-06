@@ -1,4 +1,5 @@
 import SwiftUI
+import Perception
 
 // Revision plans for Chinese 範文 (content lives in MathLibrary with subject "zh").
 
@@ -105,7 +106,7 @@ struct ZhExamSections: View {
         })) { Text(c.isZh ? c.t : c.label) }
     }
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let subj = exam.subject == "math" || exam.subject == "chem" ? exam.subject : "zh"
         let books = lib.books(subj)
         Section {
@@ -114,10 +115,12 @@ struct ZhExamSections: View {
             }
             ForEach(books) { b in
                 if subj == "zh" {
-                    ForEach(b.chs) { c in toggle(c) }
+                    ForEach(b.chs) { c in WithPerceptionTracking { toggle(c) 
+}}
                 } else {
                     DisclosureGroup {
-                        ForEach(b.chs) { c in toggle(c) }
+                        ForEach(b.chs) { c in WithPerceptionTracking { toggle(c) 
+}}
                     } label: {
                         let n = b.chs.filter { exam.chapters.contains($0.id) }.count
                         HStack {
@@ -151,7 +154,8 @@ struct ZhExamSections: View {
             }
             .listRowBackground(Color.cardBackground)
         }
-    }
+    
+}}
 
     private func label(_ v: Int) -> String {
         switch v {

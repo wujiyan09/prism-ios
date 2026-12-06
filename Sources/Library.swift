@@ -1,8 +1,8 @@
+import Perception
 import Foundation
-import Observation
 
 /// All study content. Loaded from the bundled copy, then refreshed from the ict-portal GitHub repo.
-@Observable
+@Perceptible
 final class Library {
     static let shared = Library()
 

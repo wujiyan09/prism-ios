@@ -1,4 +1,5 @@
 import SwiftUI
+import Perception
 
 /// ‹ 3/20 › cluster, used by every paged screen. Native buttons; one glass capsule on iOS 26.
 struct PageCluster<Extra: View>: View {
@@ -16,7 +17,7 @@ struct PageCluster<Extra: View>: View {
         h.prev = prev; h.next = next
     }
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let row = HStack(spacing: 2) {
             Button { prev?() } label: { Image(systemName: "chevron.left").frame(width: 36, height: 36) }
                 .disabled(prev == nil)
@@ -31,8 +32,8 @@ struct PageCluster<Extra: View>: View {
         .buttonStyle(.borderless)
         .padding(.horizontal, 6)
         .onAppear { claim() }
-        .onChange(of: index) { _, _ in claim() }
-        .onChange(of: count) { _, _ in claim() }
+        .cwOnChange(of: index) { _, _ in claim() }
+        .cwOnChange(of: count) { _, _ in claim() }
         // Only clear if no newer cluster took over (split/layout changes re-create the bar).
         .onDisappear { if PadHub.shared.navOwner == owner { PadHub.shared.prev = nil; PadHub.shared.next = nil } }
         if #available(iOS 26.0, *) {
@@ -40,7 +41,8 @@ struct PageCluster<Extra: View>: View {
         } else {
             row.glassBackground(Capsule())
         }
-    }
+    
+}}
 }
 
 extension PageCluster where Extra == Text {
@@ -65,7 +67,7 @@ struct MarkControl: View {
     let key: String
     @Environment(\.tr) private var T
     private var prog: ProgressStore { ProgressStore.shared }
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let m = prog.mark(key)
         HStack(spacing: 10) {
             Text(T("Mark", "自评")).font(.subheadline).foregroundStyle(.secondary)
@@ -79,8 +81,9 @@ struct MarkControl: View {
             .glassButton().tint(m == false ? .red : nil)
         }
         .glassGroup()
-        .sensoryFeedback(.selection, trigger: m)
-    }
+        .cwSelectionFeedback(trigger: m)
+    
+}}
 }
 
 /// Collapsed answer with a 显示答案 button; resets per question via .id().
@@ -89,7 +92,7 @@ struct AnswerReveal<C: View>: View {
     @ViewBuilder let content: () -> C
     @State private var open = false
     @Environment(\.tr) private var T
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if open {
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
@@ -106,12 +109,13 @@ struct AnswerReveal<C: View>: View {
             .glassButton()
             .controlSize(.large)
         }
-    }
+    
+}}
 }
 
 /// Written-question sets that were handed in (交卷) but not yet finished self-marking (完成).
 /// Their scratch sheet is kept until 完成, even across app launches.
-@Observable
+@Perceptible
 final class ReviewStore {
     static let shared = ReviewStore()
     struct Pending: Codable, Hashable { var title: String; var route: String; var t: Double }
@@ -154,14 +158,16 @@ struct PendingReviewRows: View {
     @Environment(\.tr) private var T
     let section: AppSection
     private var store: ReviewStore { ReviewStore.shared }
-    var body: some View {
-        ForEach(store.pending.sorted { $0.value.t > $1.value.t }, id: \.key) { k, p in
+    var body: some View { WithPerceptionTracking {
+        ForEach(store.pending.sorted { $0.value.t > $1.value.t }, id: \.key) { k, p in WithPerceptionTracking {
             row(k, p)
                 .swipeActions { Button(T("Done", "已完成")) { store.finish(k) }.tint(.green) }
                 .contextMenu { Button { store.finish(k) } label: { Label(T("Mark as done", "标记为已完成"), systemImage: "checkmark") } }
-        }
+        
+}}
         .task { store.prune() }
-    }
+    
+}}
     @ViewBuilder private func row(_ k: String, _ p: ReviewStore.Pending) -> some View {
             Button {
                 let r: Route? = p.route.hasPrefix("item:") ? .mathItem(String(p.route.dropFirst(5)))
@@ -224,7 +230,8 @@ extension View {
 struct MCLetter: View {
     let l: String
     var color: Color = .accentColor
-    var body: some View { Text(l).font(Reading.font(18, weight: .bold)).foregroundStyle(color).frame(minWidth: 20, alignment: .leading) }
+    var body: some View { WithPerceptionTracking { Text(l).font(Reading.font(18, weight: .bold)).foregroundStyle(color).frame(minWidth: 20, alignment: .leading) 
+}}
 }
 
 extension View {
@@ -233,10 +240,11 @@ extension View {
 }
 struct ScratchKeepPrompt: ViewModifier {
     @State private var store = ReviewStore.shared
-    func body(content: Content) -> some View {
+    func body(content: Content) -> some View { WithPerceptionTracking {
         content.confirmationDialog("草稿纸要保留吗？", isPresented: Binding(get: { store.askKeep != nil }, set: { if !$0 { store.askKeep = nil } }), titleVisibility: .visible) {
             Button("保留草稿纸") { if let k = store.askKeep { ScratchStore.shared.keep(k) }; store.askKeep = nil }
             Button("删除", role: .destructive) { if let k = store.askKeep { ScratchStore.shared.clear(k, force: true) }; store.askKeep = nil }
         }
-    }
+    
+}}
 }

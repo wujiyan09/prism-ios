@@ -1,11 +1,12 @@
 import SwiftUI
+import Perception
 
 /// 设置 → 账号
 struct AccountView: View {
     @State private var sync = SyncManager.shared
     @Environment(\.tr) private var T
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Form {
             if sync.signedIn {
                 Section {
@@ -48,5 +49,6 @@ struct AccountView: View {
         }
         .navigationTitle(T("Account", "账号"))
         .task { await sync.checkConfigured() }
-    }
+    
+}}
 }

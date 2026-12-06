@@ -1,4 +1,5 @@
 import SwiftUI
+import Perception
 import WebKit
 
 // MARK: - Step player shared by all animated demos
@@ -10,7 +11,7 @@ struct StepPlayer<Content: View>: View {
     @Environment(\.tr) private var T
     @State private var playing = false
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         VStack(alignment: .leading, spacing: 12) {
             content(min(step, max(count - 1, 0)))
                 .animation(.easeInOut(duration: 0.35), value: step)
@@ -36,12 +37,13 @@ struct StepPlayer<Content: View>: View {
         }
         .task(id: playing) {
             while playing {
-                try? await Task.sleep(for: .seconds(1.1))
+                try? await Task.sleep(nanoseconds: UInt64(1.1 * 1_000_000_000))
                 if !playing { break }
                 if step < count - 1 { step += 1 } else { playing = false }
             }
         }
-    }
+    
+}}
 }
 
 struct DemoView: View {
@@ -49,7 +51,7 @@ struct DemoView: View {
     @Environment(\.tr) private var T
     @State private var step = 0
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         VStack(alignment: .leading, spacing: 10) {
             Label(title, systemImage: "play.rectangle").font(.headline)
             switch demo.type {
@@ -71,7 +73,8 @@ struct DemoView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.accentColor.opacity(0.08), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Color.accentColor.opacity(0.3)))
-    }
+    
+}}
 
     private var title: String {
         switch demo.type {
@@ -95,22 +98,24 @@ private struct Cell: View {
     let text: String
     var color: Color? = nil
     var bold = false
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Text(text)
             .font(.system(.body, design: .monospaced).weight(bold ? .bold : .regular))
             .frame(minWidth: 28, minHeight: 32)
             .padding(.horizontal, 4)
             .background((color ?? Color(uiColor: .tertiarySystemFill)).opacity(color == nil ? 1 : 0.3),
                         in: RoundedRectangle(cornerRadius: 6, style: .continuous))
-    }
+    
+}}
 }
 
 struct Caption: View {
     let text: String
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Text(text).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            .contentTransition(.opacity)
-    }
+            .cwContentTransitionOpacity()
+    
+}}
 }
 
 // MARK: base_convert
@@ -122,7 +127,7 @@ struct BaseConvertDemo: View {
 
     struct Row: Hashable { let a: String; let b: String; let c: String }
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let digits = "0123456789ABCDEF"
         let v = Int(d.value.uppercased(), radix: d.from) ?? 0
         let src = d.value.uppercased()
@@ -157,20 +162,22 @@ struct BaseConvertDemo: View {
             VStack(alignment: .leading, spacing: 8) {
                 if !rows.isEmpty {
                     Text(hdr1).font(.subheadline.bold())
-                    ForEach(Array(rows.prefix(min(s + 1, rows.count)).enumerated()), id: \.offset) { _, r in
+                    ForEach(Array(rows.prefix(min(s + 1, rows.count)).enumerated()), id: \.offset) { _, r in WithPerceptionTracking {
                         Text(r.0).font(.body.monospaced())
-                    }
+                    
+}}
                 }
                 if !divRows.isEmpty && s >= rows.count {
                     Text(T("Divide by \(d.to), keep the remainders", "不断除以 \(d.to)，记下余数")).font(.subheadline.bold())
                     Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 4) {
                         GridRow { Text(T("Division", "除法")); Text(T("Quotient", "商")); Text(T("Remainder", "余数")) }
                             .font(.caption).foregroundStyle(.secondary)
-                        ForEach(Array(divRows.prefix(min(s - rows.count + 1, divRows.count)).enumerated()), id: \.offset) { _, r in
+                        ForEach(Array(divRows.prefix(min(s - rows.count + 1, divRows.count)).enumerated()), id: \.offset) { _, r in WithPerceptionTracking {
                             GridRow { Text(r.a); Text(r.b); Text(r.c).bold().foregroundStyle(Color.accentColor) }
                                 .font(.body.monospaced())
                                 .transition(.move(edge: .top).combined(with: .opacity))
-                        }
+                        
+}}
                     }
                 }
                 if s == total - 1 {
@@ -182,7 +189,8 @@ struct BaseConvertDemo: View {
                 }
             }
         }
-    }
+    
+}}
     private func sub(_ b: Int) -> String {
         let m: [Character: Character] = ["0": "₀", "1": "₁", "2": "₂", "6": "₆", "8": "₈"]
         return String(String(b).map { m[$0] ?? $0 })
@@ -196,7 +204,7 @@ struct TwosDemo: View {
     @Binding var step: Int
     @Environment(\.tr) private var T
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let v = Int(d.value) ?? 0
         let n = max(2, min(32, d.bits))
         let lo = -(1 << (n - 1)), hi = (1 << (n - 1)) - 1
@@ -221,25 +229,28 @@ struct TwosDemo: View {
                     Label(T("Overflow: \(v) is outside \(lo)…\(hi) for \(n) bits.", "溢出：\(v) 超出 \(n) 位范围 \(lo)…\(hi)。"),
                           systemImage: "exclamationmark.triangle.fill").foregroundStyle(Color.bad)
                 } else {
-                    ForEach(0...s, id: \.self) { i in
+                    ForEach(0...s, id: \.self) { i in WithPerceptionTracking {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(frames[i].0).font(.subheadline)
                             HStack(spacing: 3) {
-                                ForEach(Array(frames[i].1.enumerated()), id: \.offset) { j, ch in
+                                ForEach(Array(frames[i].1.enumerated()), id: \.offset) { j, ch in WithPerceptionTracking {
                                     let changed = i > 0 && j < frames[i - 1].1.count && Array(frames[i - 1].1)[j] != ch
                                     Cell(text: String(ch), color: changed ? .accentColor : (j == 0 && i == frames.count - 1 ? .orange : nil), bold: i == s)
-                                }
+                                
+}}
                             }
                         }
                         .transition(.opacity)
-                    }
+                    
+}}
                     if s == frames.count - 1 {
                         Caption(text: T("The first bit is the sign bit: 1 means negative. Range for \(n) bits: \(lo) to \(hi).", "最高位是符号位：1 表示负数。\(n) 位的范围是 \(lo) 到 \(hi)。"))
                     }
                 }
             }
         }
-    }
+    
+}}
 }
 
 // MARK: binary_add
@@ -249,7 +260,7 @@ struct BinaryAddDemo: View {
     @Binding var step: Int
     @Environment(\.tr) private var T
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let n = max(d.bits, max(d.a.count, d.b.count))
         let A = Array(String(repeating: "0", count: max(0, n - d.a.count)) + d.a).map { $0 == "1" ? 1 : 0 }
         let B = Array(String(repeating: "0", count: max(0, n - d.b.count)) + d.b).map { $0 == "1" ? 1 : 0 }
@@ -272,15 +283,19 @@ struct BinaryAddDemo: View {
                 Grid(horizontalSpacing: 3, verticalSpacing: 3) {
                     GridRow {
                         Text(T("carry", "进位")).font(.caption).foregroundStyle(.secondary)
-                        ForEach(0..<n, id: \.self) { i in
+                        ForEach(0..<n, id: \.self) { i in WithPerceptionTracking {
                             Text(st.carry[i] == 1 && i < n - 1 && n - 1 - i <= s ? "1" : " ").font(.caption.monospaced()).foregroundStyle(.orange)
-                        }
+                        
+}}
                     }
-                    GridRow { Text("A").font(.caption); ForEach(0..<n, id: \.self) { i in Cell(text: "\(A[i])", color: i == st.col && s < states.count ? .accentColor : nil) } }
-                    GridRow { Text("+ B").font(.caption); ForEach(0..<n, id: \.self) { i in Cell(text: "\(B[i])", color: i == st.col && s < states.count ? .accentColor : nil) } }
+                    GridRow { Text("A").font(.caption); ForEach(0..<n, id: \.self) { i in WithPerceptionTracking { Cell(text: "\(A[i])", color: i == st.col && s < states.count ? .accentColor : nil) 
+}} }
+                    GridRow { Text("+ B").font(.caption); ForEach(0..<n, id: \.self) { i in WithPerceptionTracking { Cell(text: "\(B[i])", color: i == st.col && s < states.count ? .accentColor : nil) 
+}} }
                     GridRow {
                         Text("=").font(.caption)
-                        ForEach(0..<n, id: \.self) { i in Cell(text: st.sum[i] < 0 ? " " : "\(st.sum[i])", color: st.sum[i] < 0 ? nil : .good, bold: true) }
+                        ForEach(0..<n, id: \.self) { i in WithPerceptionTracking { Cell(text: st.sum[i] < 0 ? " " : "\(st.sum[i])", color: st.sum[i] < 0 ? nil : .good, bold: true) 
+}}
                     }
                 }
                 if s < states.count {
@@ -297,7 +312,8 @@ struct BinaryAddDemo: View {
                 }
             }
         }
-    }
+    
+}}
 }
 
 // MARK: sort
@@ -386,10 +402,10 @@ struct Bars: View {
     let hl: Set<Int>
     let done: Set<Int>
     var dim: Set<Int> = []
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let mx = max(1, a.map { abs($0) }.max() ?? 1)
         HStack(alignment: .bottom, spacing: 6) {
-            ForEach(Array(a.enumerated()), id: \.offset) { i, v in
+            ForEach(Array(a.enumerated()), id: \.offset) { i, v in WithPerceptionTracking {
                 VStack(spacing: 4) {
                     RoundedRectangle(cornerRadius: 5, style: .continuous)
                         .fill(hl.contains(i) ? Color.orange : (done.contains(i) ? Color.good : Color.accentColor))
@@ -398,19 +414,21 @@ struct Bars: View {
                     Text("\(v)").font(.caption.monospacedDigit())
                 }
                 .frame(maxWidth: 44)
-            }
+            
+}}
         }
         .frame(maxWidth: .infinity, minHeight: 140, alignment: .bottom)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(a.map(String.init).joined(separator: ", "))
-    }
+    
+}}
 }
 
 struct SortDemo: View {
     let d: Demo
     @Binding var step: Int
     @Environment(\.tr) private var T
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let states = SortTrace.run(d.algo.lowercased(), d.data.compactMap { Int($0) ?? Double($0).map { Int($0) } }, T)
         StepPlayer(count: states.count, step: $step) { s in
             VStack(alignment: .leading, spacing: 8) {
@@ -418,7 +436,8 @@ struct SortDemo: View {
                 Caption(text: states[s].note)
             }
         }
-    }
+    
+}}
 }
 
 // MARK: search
@@ -427,7 +446,7 @@ struct SearchDemo: View {
     let d: Demo
     @Binding var step: Int
     @Environment(\.tr) private var T
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let binary = d.algo.lowercased().hasPrefix("bin")
         var a = d.data.compactMap { Int($0) ?? Double($0).map { Int($0) } }
         if binary { a.sort() }
@@ -461,7 +480,8 @@ struct SearchDemo: View {
                 Caption(text: frames[s].note)
             }
         }
-    }
+    
+}}
 }
 
 // MARK: sql
@@ -475,14 +495,15 @@ struct SQLDemo: View {
     @State private var error = ""
     @State private var query = ""
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         StepPlayer(count: 2, step: $step) { s in
             VStack(alignment: .leading, spacing: 10) {
                 if s == 0 {
-                    ForEach(tables, id: \.0) { name, rs in
+                    ForEach(tables, id: \.0) { name, rs in WithPerceptionTracking {
                         Text(name).font(.subheadline.bold())
                         ResultTables(sets: [rs])
-                    }
+                    
+}}
                 } else {
                     CodeEditor(text: $query, minHeight: 70)
                     Button(T("Run", "运行")) { run() }.glassButton()
@@ -501,7 +522,8 @@ struct SQLDemo: View {
             tables = names.compactMap { n in ((try? db.exec("SELECT * FROM \"\(n)\"")) ?? []).first.map { (n, $0) } }
             run()
         }
-    }
+    
+}}
 
     private func run() {
         let db = SQLDatabase()
@@ -539,7 +561,7 @@ struct LiveHTMLDemo: View {
     @State private var tab = 0
     @State private var loaded = false
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         VStack(alignment: .leading, spacing: 8) {
             Picker("", selection: $tab) {
                 Text("HTML").tag(0)
@@ -555,7 +577,8 @@ struct LiveHTMLDemo: View {
             Button(T("Reset", "重置")) { html = d.html; css = d.css; js = d.js }.glassButton().controlSize(.small)
         }
         .onAppear { if !loaded { html = d.html; css = d.css; js = d.js; loaded = true } }
-    }
+    
+}}
 }
 
 // MARK: run (Try it)
@@ -570,7 +593,7 @@ struct RunDemo: View {
     @State private var error = ""
     @State private var running = false
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         VStack(alignment: .leading, spacing: 8) {
             CodeEditor(text: Binding(get: { code ?? src }, set: { code = $0 }), minHeight: 100)
             HStack {
@@ -586,7 +609,8 @@ struct RunDemo: View {
                 if !error.isEmpty { Text(error).font(.callout.monospaced()).foregroundStyle(Color.bad).textSelection(.enabled) }
             }
         }
-    }
+    
+}}
 
     private func run() async {
         running = true
@@ -602,13 +626,13 @@ struct TraceDemo: View {
     let d: Demo
     @Binding var step: Int
     @Environment(\.tr) private var T
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let lines = d.src.components(separatedBy: "\n")
         StepPlayer(count: max(1, d.rows.count), step: $step) { s in
             let row = d.rows.isEmpty ? nil : d.rows[s]
             VStack(alignment: .leading, spacing: 10) {
                 VStack(alignment: .leading, spacing: 1) {
-                    ForEach(Array(lines.enumerated()), id: \.offset) { i, l in
+                    ForEach(Array(lines.enumerated()), id: \.offset) { i, l in WithPerceptionTracking {
                         HStack(spacing: 8) {
                             Text("\(i + 1)").foregroundStyle(.tertiary).frame(width: 22, alignment: .trailing)
                             Text(Highlighter.highlight(l, lang: Highlighter.guess("", d.src)))
@@ -617,7 +641,8 @@ struct TraceDemo: View {
                         .font(.callout.monospaced())
                         .padding(.vertical, 1)
                         .background(row?.line == i + 1 ? Color.orange.opacity(0.25) : .clear)
-                    }
+                    
+}}
                 }
                 .padding(8)
                 .background(Color(uiColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
@@ -629,25 +654,27 @@ struct TraceDemo: View {
                             Text(T("Output", "输出"))
                         }
                         .font(.caption.bold()).foregroundStyle(.secondary)
-                        ForEach(Array(d.rows.prefix(s + 1).enumerated()), id: \.offset) { i, r in
+                        ForEach(Array(d.rows.prefix(s + 1).enumerated()), id: \.offset) { i, r in WithPerceptionTracking {
                             GridRow {
                                 Text("\(r.line)")
-                                ForEach(d.vars, id: \.self) { v in
+                                ForEach(d.vars, id: \.self) { v in WithPerceptionTracking {
                                     let changed = i == 0 || d.rows[i - 1].vals[v] != r.vals[v]
                                     Text(r.vals[v] ?? "").foregroundStyle(changed ? Color.primary : Color.secondary)
-                                }
+                                
+}}
                                 Text(r.out)
                             }
-                            .font(.callout.monospaced())
-                            .fontWeight(i == s ? .bold : .regular)
-                        }
+                            .font(i == s ? .callout.monospaced().bold() : .callout.monospaced())
+                        
+}}
                     }
                 }
                 let outs = d.rows.prefix(s + 1).map(\.out).filter { !$0.isEmpty }
                 if !outs.isEmpty { Caption(text: T("Output so far: ", "目前输出：") + outs.joined(separator: " ")) }
             }
         }
-    }
+    
+}}
 }
 
 // MARK: caesar
@@ -656,7 +683,7 @@ struct CaesarDemo: View {
     let d: Demo
     @Binding var step: Int
     @Environment(\.tr) private var T
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let text = Array(d.text.uppercased())
         let k = ((d.shift % 26) + 26) % 26
         func enc(_ c: Character) -> Character {
@@ -668,24 +695,29 @@ struct CaesarDemo: View {
             VStack(alignment: .leading, spacing: 10) {
                 ScrollView(.horizontal, showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 2) {
-                        HStack(spacing: 2) { ForEach(alpha, id: \.self) { c in Cell(text: String(c), color: s < text.count && text[s] == c ? .orange : nil) } }
-                        HStack(spacing: 2) { ForEach(alpha, id: \.self) { c in Cell(text: String(enc(c)), color: s < text.count && enc(text[s]) == enc(c) && text[s] == c ? .good : nil) } }
+                        HStack(spacing: 2) { ForEach(alpha, id: \.self) { c in WithPerceptionTracking { Cell(text: String(c), color: s < text.count && text[s] == c ? .orange : nil) 
+}} }
+                        HStack(spacing: 2) { ForEach(alpha, id: \.self) { c in WithPerceptionTracking { Cell(text: String(enc(c)), color: s < text.count && enc(text[s]) == enc(c) && text[s] == c ? .good : nil) 
+}} }
                     }
                 }
                 HStack(spacing: 3) {
                     Text(T("Plain", "明文")).font(.caption).frame(width: 44, alignment: .leading)
-                    ForEach(Array(text.enumerated()), id: \.offset) { i, c in Cell(text: String(c), color: i == s ? .orange : nil) }
+                    ForEach(Array(text.enumerated()), id: \.offset) { i, c in WithPerceptionTracking { Cell(text: String(c), color: i == s ? .orange : nil) 
+}}
                 }
                 HStack(spacing: 3) {
                     Text(T("Cipher", "密文")).font(.caption).frame(width: 44, alignment: .leading)
-                    ForEach(Array(text.enumerated()), id: \.offset) { i, c in Cell(text: i < s || s == text.count ? String(enc(c)) : " ", color: i == s - 1 ? .good : nil, bold: true) }
+                    ForEach(Array(text.enumerated()), id: \.offset) { i, c in WithPerceptionTracking { Cell(text: i < s || s == text.count ? String(enc(c)) : " ", color: i == s - 1 ? .good : nil, bold: true) 
+}}
                 }
                 Caption(text: s < text.count
                         ? T("\(text[s]) shifts \(k) places → \(enc(text[s]))", "\(text[s]) 向后移 \(k) 位 → \(enc(text[s]))")
                         : T("Key = \(k). The same key decrypts (shift back), so this is symmetric encryption.", "密钥 = \(k)。用同一个密钥往回移就能解密，所以这是对称加密。"))
             }
         }
-    }
+    
+}}
 }
 
 // MARK: steps (generic diagram)
@@ -694,7 +726,7 @@ struct StepsDemo: View {
     let d: Demo
     @Binding var step: Int
     @Environment(\.tr) private var T
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         StepPlayer(count: max(1, d.frames.count), step: $step) { s in
             if d.frames.isEmpty { EmptyView() } else {
                 let f = d.frames[s]
@@ -710,17 +742,18 @@ struct StepsDemo: View {
                 }
             }
         }
-    }
+    
+}}
 }
 
 struct DiagramView: View {
     let diagram: Diagram
     let highlight: Set<String>
-    var body: some View {
-        GeometryReader { geo in
+    var body: some View { WithPerceptionTracking {
+        GeometryReader { geo in WithPerceptionTracking {
             let pos = layout(geo.size)
             ZStack {
-                ForEach(Array(diagram.edges.enumerated()), id: \.offset) { _, e in
+                ForEach(Array(diagram.edges.enumerated()), id: \.offset) { _, e in WithPerceptionTracking {
                     if e.count >= 2, let a = pos[e[0]], let b = pos[e[1]] {
                         let on = diagram.active.contains(e[0]) && diagram.active.contains(e[1])
                         Path { p in p.move(to: a); p.addLine(to: b) }
@@ -731,8 +764,9 @@ struct DiagramView: View {
                                 .position(x: (a.x + b.x) / 2, y: (a.y + b.y) / 2)
                         }
                     }
-                }
-                ForEach(diagram.nodes, id: \.id) { n in
+                
+}}
+                ForEach(diagram.nodes, id: \.id) { n in WithPerceptionTracking {
                     let on = diagram.active.contains(n.id) || highlight.contains(n.label)
                     Text(n.label)
                         .font(.caption.bold())
@@ -744,12 +778,15 @@ struct DiagramView: View {
                         .shadow(color: on ? Color.accentColor.opacity(0.7) : .clear, radius: on ? 10 : 0)
                         .scaleEffect(on ? 1.06 : 1)
                         .position(pos[n.id] ?? .zero)
-                }
+                
+}}
             }
-        }
+        
+}}
         .frame(height: diagram.nodes.count > 4 ? 240 : 170)
         .accessibilityElement(children: .combine)
-    }
+    
+}}
 
     /// Nodes in a row when few, otherwise on an ellipse.
     private func layout(_ size: CGSize) -> [String: CGPoint] {
@@ -778,20 +815,21 @@ struct CodeSnippetView: View {
     @State private var tryIt = false
     @State private var showNotes = true
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         VStack(alignment: .leading, spacing: 10) {
             CodeBlock(text: snip.src, lang: snip.lang)
             if !snip.notes.isEmpty {
                 DisclosureGroup(isExpanded: $showNotes) {
                     VStack(alignment: .leading, spacing: 6) {
-                        ForEach(Array(snip.notes.enumerated()), id: \.offset) { _, n in
+                        ForEach(Array(snip.notes.enumerated()), id: \.offset) { _, n in WithPerceptionTracking {
                             HStack(alignment: .firstTextBaseline, spacing: 8) {
                                 Text("\(n.l)").font(.caption.monospacedDigit().bold())
                                     .frame(minWidth: 22, minHeight: 20)
                                     .background(Color.accentColor.opacity(0.2), in: RoundedRectangle(cornerRadius: 5))
                                 RichText(html: T.en ? n.t : (n.tz ?? n.t))
                             }
-                        }
+                        
+}}
                     }
                     .padding(.top, 6)
                 } label: {
@@ -809,10 +847,12 @@ struct CodeSnippetView: View {
             if snip.run, ["python", "js", "javascript", "sql", "html"].contains(snip.lang.lowercased()) {
                 Button { tryIt = true } label: { Label(T("Try it", "动手试试"), systemImage: "play.circle") }
                     .glassButton()
-                    .sheet(isPresented: $tryIt) { TrySheet(snip: snip).environment(\.tr, T) }
+                    .sheet(isPresented: $tryIt) { WithPerceptionTracking { TrySheet(snip: snip).environment(\.tr, T) 
+}}
             }
         }
-    }
+    
+}}
 
     @ViewBuilder private func io(_ lines: [String], _ errLast: Bool) -> some View {
         if !snip.input.isEmpty {
@@ -827,10 +867,11 @@ struct CodeSnippetView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(T("Output", "输出")).font(.caption).foregroundStyle(.secondary)
             VStack(alignment: .leading, spacing: 0) {
-                ForEach(Array(lines.enumerated()), id: \.offset) { i, l in
+                ForEach(Array(lines.enumerated()), id: \.offset) { i, l in WithPerceptionTracking {
                     Text(l.isEmpty ? " " : l).font(.callout.monospaced())
                         .foregroundStyle(errLast && i == lines.count - 1 ? Color.bad : Color.primary)
-                }
+                
+}}
             }
             .textSelection(.enabled)
             .padding(8).frame(maxWidth: .infinity, alignment: .leading)
@@ -843,8 +884,8 @@ struct TrySheet: View {
     let snip: CodeSnip
     @Environment(\.tr) private var T
     @Environment(\.dismiss) private var dismiss
-    var body: some View {
-        NavigationStack {
+    var body: some View { WithPerceptionTracking {
+        CWNavigationStack {
             ScrollView {
                 Group {
                     switch snip.lang.lowercased() {
@@ -863,7 +904,8 @@ struct TrySheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(T("Done", "完成")) { dismiss() } } }
         }
-    }
+    
+}}
 }
 
 extension Demo {

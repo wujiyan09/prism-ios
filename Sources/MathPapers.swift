@@ -1,4 +1,5 @@
 import SwiftUI
+import Perception
 import PDFKit
 
 // MARK: - Maths 真题: HKCEE by-topic sets (text + LaTeX), school UT/exam PDFs, DSE (when added)
@@ -38,7 +39,7 @@ struct MathPapersHome: View {
     @Environment(\.tr) private var T
     @State private var idx: PPIndex?
     @State private var failed = false
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         List {
             Section { ImportLibraryLink() }.listRowBackground(Color.cardBackground)
             if let idx {
@@ -63,15 +64,17 @@ struct MathPapersHome: View {
                     .listRowBackground(Color.cardBackground)
                 }
                 Section {
-                    ForEach(idx.ce) { s in
-                        NavigationLink { PPSetView(info: s) } label: {
+                    ForEach(idx.ce) { s in WithPerceptionTracking {
+                        NavigationLink { WithPerceptionTracking { PPSetView(info: s) 
+}} label: {
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(s.t).font(.headline)
                                 Text("\(s.yr) · " + (s.mc > 0 ? T("\(s.mc) MC ", "\(s.mc) 道选择 ") : "") + (s.lq > 0 ? T("\(s.lq) long", "\(s.lq) 道长题") : ""))
                                     .font(.caption).foregroundStyle(.secondary)
                             }
                         }
-                    }
+                    
+}}
                 } header: { Text(T("HKCEE by topic", "HKCEE 会考 · 按课题")) } footer: {
                     Text(T("Answers are worked out, not official.", "答案为推导答案，非官方。"))
                 }
@@ -100,22 +103,24 @@ struct MathPapersHome: View {
             idx = PP.index()
             if idx == nil { await MathContent.shared.ensure("meta"); idx = PP.index(); failed = idx == nil }
         }
-    }
+    
+}}
 }
 
 struct PPSchoolYear: View {
     let year: String
     let items: [PPIndex.School]
     @Environment(\.tr) private var T
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         List {
             ForEach(["S5", "S4"], id: \.self) { f in
                 ForEach(["MA", "M2", "CHEM"], id: \.self) { sj in
                     let xs = items.filter { $0.fm == f && $0.sj == sj }
                     if !xs.isEmpty {
                         Section(f + " " + (sj == "MA" ? T("Maths", "数学") : (sj == "CHEM" ? T("Chemistry", "化学") : "M2"))) {
-                            ForEach(xs) { s in
-                                NavigationLink { PPSchoolPaper(info: s) } label: {
+                            ForEach(xs) { s in WithPerceptionTracking {
+                                NavigationLink { WithPerceptionTracking { PPSchoolPaper(info: s) 
+}} label: {
                                     VStack(alignment: .leading, spacing: 3) {
                                         Text(s.ak + (s.pp.isEmpty ? "" : " " + s.pp)).font(.headline)
                                         if let t = s.tp, !t.isEmpty { Text(t).font(.caption).foregroundStyle(.secondary) }
@@ -123,7 +128,8 @@ struct PPSchoolYear: View {
                                         else if s.ms.isEmpty { Text(T("No marking scheme", "没有评分标准")).font(.caption).foregroundStyle(.orange) }
                                     }
                                 }
-                            }
+                            
+}}
                         }
                         .listRowBackground(Color.cardBackground)
                     }
@@ -133,7 +139,8 @@ struct PPSchoolYear: View {
         .listStyle(.insetGrouped)
         .appList()
         .navigationTitle(T("School papers ", "学校卷 ") + year)
-    }
+    
+}}
 }
 
 /// School paper PDF with the shared scratch sheet. 交卷 opens the marking scheme; 完成 deletes the sheet.
@@ -156,7 +163,7 @@ struct PPSchoolPaper: View {
     private var review: Bool { ReviewStore.shared.inReview(sheet) || info.p.isEmpty }
 
     @State private var vctl = ViewCtl()
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         WorkSplit(on: splitOn, sheetID: sheet, figs: [], ratio: 0.5) {
             Group {
                 if let d = (showMS && review) ? ms : paper ?? ms {
@@ -173,7 +180,7 @@ struct PPSchoolPaper: View {
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
         .deepSeek(pdfContext)
-        .onChange(of: inkOn) { _, v in ink.enabled = v }
+        .cwOnChange(of: inkOn) { _, v in ink.enabled = v }
         .toolbar {
             ToolbarItem(placement: .primaryAction) { InkToggle(on: $inkOn) }
             ToolbarItem(placement: .primaryAction) { PadButton() }
@@ -214,7 +221,8 @@ struct PPSchoolPaper: View {
             if !info.p.isEmpty { paper = MathContent.shared.local(folder + info.p).flatMap { PDFDocument(url: $0) } }
             if !info.ms.isEmpty { ms = MathContent.shared.local(folder + info.ms).flatMap { PDFDocument(url: $0) } }
         }
-    }
+    
+}}
 }
 
 extension PPSchoolPaper {
@@ -259,7 +267,7 @@ struct PPSetView: View {
     private var sheet: String { "pp-" + info.id }
     private var review: Bool { ReviewStore.shared.inReview(sheet) }
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Group {
             if let set, !set.qs.isEmpty {
                 let q = set.qs[min(index, set.qs.count - 1)]
@@ -315,9 +323,10 @@ struct PPSetView: View {
             ResumeStore.shared.touch(Activity(id: "pp:" + info.id, title: info.t, subject: "math", target: .ppSet(info.id),
                                               answered: picked.count, total: set?.qs.count ?? info.n, status: review ? 1 : 0))
         }
-        .onChange(of: index) { _, _ in ppPersist() }
-        .onChange(of: picked) { _, _ in ppPersist() }
-    }
+        .cwOnChange(of: index) { _, _ in ppPersist() }
+        .cwOnChange(of: picked) { _, _ in ppPersist() }
+    
+}}
     private struct PPSnap: Codable { var index: Int; var picked: [String: Int] }
     private func handInPP() {
                 ReviewStore.shared.handIn(sheet, title: T("Past paper · ", "真题 · ") + info.t, route: "ppset:" + info.id)
@@ -375,7 +384,7 @@ struct PPQuestionView: View {
     @Environment(\.tr) private var T
     private let L = ["A", "B", "C", "D", "E", "F"]
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(spacing: 8) {
@@ -387,7 +396,7 @@ struct PPQuestionView: View {
                 MathText(text: q.q, size: 18)
                 FigureStack(images: q.figImages)
                 if let o = q.o {
-                    ForEach(Array(o.enumerated()), id: \.offset) { i, t in
+                    ForEach(Array(o.enumerated()), id: \.offset) { i, t in WithPerceptionTracking {
                         let correct = review && L[min(i, 5)] == q.a.trimmingCharacters(in: .whitespaces)
                         Button { if !review { picked = i } } label: {
                             HStack(alignment: .firstTextBaseline, spacing: 12) {
@@ -402,7 +411,8 @@ struct PPQuestionView: View {
                             .mcGlass(review ? (correct ? .correct : (picked == i ? .wrong : .idle)) : (picked == i ? .selected : .idle))
                         }
                         .buttonStyle(.plain)
-                    }
+                    
+}}
                 }
                 if review {
                     VStack(alignment: .leading, spacing: 12) {
@@ -434,20 +444,22 @@ struct PPQuestionView: View {
             .readingMargin()
         }
         .softEdges()
-    }
+    
+}}
 }
 
 struct PPDSEYear: View {
     let year: String
     let items: [PPIndex.DSE]
     @Environment(\.tr) private var T
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         List {
-            ForEach(items) { d in
+            ForEach(items) { d in WithPerceptionTracking {
                 Section(d.pa == "M2" ? "M2" : (d.pa == "P1" ? T("Paper 1", "卷一") : T("Paper 2 (MC)", "卷二（选择题）"))) {
-                    NavigationLink {
+                    NavigationLink { WithPerceptionTracking {
                         PPSetView(info: PPIndex.CE(id: d.id, t: d.t, pa: d.pa, yr: d.yr, n: d.n, mc: d.mc, lq: d.lq, chs: []))
-                    } label: {
+                    
+}} label: {
                         VStack(alignment: .leading, spacing: 3) {
                             Text(T("Answer here", "做题")).font(.headline)
                             Text((d.mc > 0 ? T("\(d.mc) MC", "\(d.mc) 道选择") : T("\(d.lq) questions", "\(d.lq) 题")) + " · " + d.al)
@@ -455,18 +467,21 @@ struct PPDSEYear: View {
                         }
                     }
                     if let p = d.p, !p.isEmpty {
-                        NavigationLink {
+                        NavigationLink { WithPerceptionTracking {
                             PPSchoolPaper(info: PPIndex.School(id: d.id + "-pdf", yr: d.yr, fm: "DSE", sj: d.pa, ak: "", pp: "", p: p, ms: d.ms ?? "", tp: nil), folder: "papers/dse/", group: "pp-" + d.id + "-pdf")
-                        } label: {
+                        
+}} label: {
                             Label(T("Original paper (PDF)", "原卷 PDF") + ((d.ms ?? "").isEmpty ? "" : T(" + marking scheme", " + 评分标准")), systemImage: "doc.richtext")
                         }
                     }
                 }
                 .listRowBackground(Color.cardBackground)
-            }
+            
+}}
         }
         .listStyle(.insetGrouped)
         .appList()
         .navigationTitle("HKDSE " + year)
-    }
+    
+}}
 }

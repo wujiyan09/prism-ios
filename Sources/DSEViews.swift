@@ -1,4 +1,5 @@
 import SwiftUI
+import Perception
 
 struct DSEView: View {
     @Environment(Library.self) private var lib
@@ -6,7 +7,7 @@ struct DSEView: View {
     @Environment(SceneModel.self) private var scene
     @Environment(\.tr) private var T
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         List {
             Section {
                 Text(T("Verbatim HKDSE ICT Paper 1 questions with official answers and % correct, plus full Paper 2 elective papers.", "HKDSE ICT 卷一原题照录，附官方答案和当年答对率；卷二选修整卷可在 App 内看。"))
@@ -38,8 +39,8 @@ struct DSEView: View {
             }
             Paper2Section()
             Section(T("By year", "按年份")) {
-                ForEach(lib.years) { y in
-                    NavigationLink(value: Route.year(y.y)) {
+                ForEach(lib.years) { y in WithPerceptionTracking {
+                    CWLink(value: Route.year(y.y)) {
                         HStack {
                             Text(y.label)
                             Spacer()
@@ -51,27 +52,30 @@ struct DSEView: View {
                         }
                     }
                     .listRowBackground(Color.cardBackground)
-                }
+                
+}}
             }
         }
         .listStyle(.insetGrouped)
         .appList()
         .navigationTitle(T(Library.subject.name + " Past Papers", Library.subject.name + " 真题"))
         .sectionToolbar()
-    }
+    
+}}
 }
 
 struct TopicRow: View {
     let title: String
     let detail: String
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         HStack {
             Text(title).foregroundStyle(.primary).multilineTextAlignment(.leading)
             Spacer(minLength: 8)
             Text(detail).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
         }
         .contentShape(Rectangle())
-    }
+    
+}}
 }
 
 struct YearView: View {
@@ -82,7 +86,7 @@ struct YearView: View {
     @Environment(\.tr) private var T
     @State private var confirmClear = false
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if let Y = lib.year(y) {
             let st = prog.sheets[y] ?? SheetState()
             List {
@@ -97,13 +101,14 @@ struct YearView: View {
                             Label(T("Paper 1B long questions (\(Y.lq.count))", "卷一 B 长题（\(Y.lq.count) 题）"), systemImage: "square.and.pencil")
                         }
                     }
-                    if let p = Y.paper { NavigationLink(value: Route.pdf(p, Y.label + " ICT Paper 1")) { Label(T("Paper PDF", "试卷 PDF"), systemImage: "doc.richtext") } }
+                    if let p = Y.paper { CWLink(value: Route.pdf(p, Y.label + " ICT Paper 1")) { Label(T("Paper PDF", "试卷 PDF"), systemImage: "doc.richtext") } }
                     if let m = Y.ms { Link(destination: m) { Label("Marking scheme", systemImage: "checkmark.seal") } }
-                    ForEach(lib.paper2.filter { $0.year == y }) { p in
-                        NavigationLink(value: Route.pdf(p.paper, "DSE \(y) Paper 2\(p.code)")) {
+                    ForEach(lib.paper2.filter { $0.year == y }) { p in WithPerceptionTracking {
+                        CWLink(value: Route.pdf(p.paper, "DSE \(y) Paper 2\(p.code)")) {
                             Label(T("Paper 2\(p.code) · ", "卷二 \(p.code) · ") + String(Electives.name(p.code).dropFirst(3)), systemImage: "doc.text.magnifyingglass")
                         }
-                    }
+                    
+}}
                     if Y.paper == nil && Y.mc.isEmpty {
                         Text(T("No public paper found for this year. Use your own copy with the answer sheet below.", "这一年没有公开试卷，可以用自己的试卷配合下面的答题纸。"))
                             .font(.callout).foregroundStyle(.secondary)
@@ -143,7 +148,8 @@ struct YearView: View {
         } else {
             ContentUnavailableView(T("Not found", "找不到"), systemImage: "questionmark")
         }
-    }
+    
+}}
 
     private func submit(_ Y: PaperYear) {
         var st = prog.sheets[y] ?? SheetState()
@@ -160,14 +166,14 @@ struct AnswerSheet: View {
     @Environment(ProgressStore.self) private var prog
     @Environment(\.tr) private var T
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let st = prog.sheets[y] ?? SheetState()
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 250), spacing: 16, alignment: .leading)], alignment: .leading, spacing: 10) {
-            ForEach(Array(key.enumerated()), id: \.offset) { i, k in
+            ForEach(Array(key.enumerated()), id: \.offset) { i, k in WithPerceptionTracking {
                 let n = i + 1
                 HStack(spacing: 6) {
                     Text("\(n)").font(.callout.monospacedDigit().bold()).frame(width: 28, alignment: .trailing)
-                    ForEach(["A", "B", "C", "D"], id: \.self) { l in
+                    ForEach(["A", "B", "C", "D"], id: \.self) { l in WithPerceptionTracking {
                         let chosen = st.a[n] == l
                         let color: Color = {
                             if st.done && k != "*" {
@@ -191,16 +197,19 @@ struct AnswerSheet: View {
                         .buttonStyle(.plain)
                         .accessibilityLabel("\(n) \(l)")
                         .accessibilityAddTraits(chosen ? .isSelected : [])
-                    }
+                    
+}}
                     if st.done {
                         Text(k == "*" ? T("cancelled", "取消") : (i < pct.count && pct[i] != "-" ? pct[i] : ""))
                             .font(.caption2).foregroundStyle(.secondary)
                     }
                 }
-            }
+            
+}}
         }
         .padding(.vertical, 6)
-    }
+    
+}}
 }
 
 // MARK: - Paper 2 (electives)
@@ -208,15 +217,15 @@ struct AnswerSheet: View {
 struct Paper2Section: View {
     @Environment(Library.self) private var lib
     @Environment(\.tr) private var T
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Section {
             ForEach(Electives.codes, id: \.self) { c in
                 let n = lib.paper2.filter { $0.code == c }.count
-                NavigationLink(value: Route.paper2(c)) {
+                CWLink(value: Route.paper2(c)) {
                     HStack(spacing: 12) {
                         Text("2" + c).font(.subheadline.monospaced().bold()).foregroundStyle(.white)
                             .frame(width: 36, height: 30)
-                            .background(Color.purple.gradient, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+                            .background(Color.purple.cwGradient, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
                         VStack(alignment: .leading, spacing: 2) {
                             Text(String(Electives.name(c).dropFirst(3)))
                             if let b = Electives.book(c), let bk = lib.books.first(where: { $0.id == b }) {
@@ -236,7 +245,8 @@ struct Paper2Section: View {
         } footer: {
             Text(T("Full papers 2012–2023, opened inside the app. Marking schemes for 2012–2017.", "2012–2023 年完整试卷，在 App 内打开；2012–2017 年附评分标准。"))
         }
-    }
+    
+}}
 }
 
 struct Paper2View: View {
@@ -244,11 +254,11 @@ struct Paper2View: View {
     @Environment(SceneModel.self) private var scene
     @Environment(Library.self) private var lib
     @Environment(\.tr) private var T
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         List {
             Section {
-                ForEach(lib.paper2.filter { $0.code == code }) { p in
-                    NavigationLink(value: Route.pdf(p.paper, "DSE \(p.year) Paper 2\(code)")) {
+                ForEach(lib.paper2.filter { $0.code == code }) { p in WithPerceptionTracking {
+                    CWLink(value: Route.pdf(p.paper, "DSE \(p.year) Paper 2\(code)")) {
                         HStack {
                             Label("HKDSE \(p.year)", systemImage: "doc.richtext")
                             Spacer(minLength: 8)
@@ -277,7 +287,8 @@ struct Paper2View: View {
                         }
                     }
                     .listRowBackground(Color.cardBackground)
-                }
+                
+}}
             } footer: {
                 Text(T("2024–2026 Paper 2 aren't publicly available yet.", "2024–2026 年卷二暂时找不到公开版本。"))
             }
@@ -289,5 +300,6 @@ struct Paper2View: View {
                             page: "HKDSE ICT 卷二 " + Electives.name(code) + "。学生正在看这个选修的历年卷二列表。"))
         .noteRecent(.paper2(code), Electives.name(code), T("Paper 2", "卷二"))
         .navigationBarTitleDisplayMode(.inline)
-    }
+    
+}}
 }

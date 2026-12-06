@@ -1,4 +1,5 @@
 import SwiftUI
+import Perception
 import PDFKit
 
 // MARK: - PDF 出题: DeepSeek reads pages of an imported PDF / note and writes new practice questions.
@@ -24,13 +25,13 @@ struct PDFGenSheet: View {
     @State private var working: String?
     @State private var error: String?
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Form {
             Section("页数范围") {
                 Stepper("从第 \(from) 页", value: $from, in: 1...max(1, pageCount))
-                    .onChange(of: from) { _, v in if to < v { to = v }; if to - v > 9 { to = v + 9 } }
+                    .cwOnChange(of: from) { _, v in if to < v { to = v }; if to - v > 9 { to = v + 9 } }
                 Stepper("到第 \(to) 页", value: $to, in: 1...max(1, pageCount))
-                    .onChange(of: to) { _, v in if from > v { from = v }; if v - from > 9 { from = v - 9 } }
+                    .cwOnChange(of: to) { _, v in if from > v { from = v }; if v - from > 9 { from = v - 9 } }
             }
             Section {
                 Stepper("\(count) 题", value: $count, in: 3...20)
@@ -57,7 +58,8 @@ struct PDFGenSheet: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } } }
         .onAppear { from = min(max(1, startPage + 1), max(1, pageCount)); to = min(pageCount, from + 2) }
-    }
+    
+}}
 
     private func generate() async {
         error = nil

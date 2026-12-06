@@ -1,7 +1,7 @@
 import SwiftUI
+import Perception
 import PDFKit
 import UIKit
-import Observation
 
 // MARK: - Data (bundled: Resources/math/math.json, vis/*.png, pdf/*.pdf)
 
@@ -114,7 +114,7 @@ private struct MChapterBody: Codable { let cards: [MCard]; let items: [MItem]; l
 
 private struct MFile: Codable { let v: Int; let books: [MBook] }
 
-@Observable
+@Perceptible
 final class MathLibrary {
     static let shared = MathLibrary()
     var books: [MBook] = []
@@ -221,20 +221,22 @@ enum PDFRegions {
 struct RegionStack: View {
     let pdf: String
     let regions: [MRegion]
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         VStack(spacing: 0) {
-            ForEach(Array(regions.enumerated()), id: \.offset) { _, r in
+            ForEach(Array(regions.enumerated()), id: \.offset) { _, r in WithPerceptionTracking {
                 if let img = PDFRegions.image(pdf, r) {
                     Image(uiImage: img)
                         .resizable()
                         .interpolation(.high)
                         .aspectRatio(img.size, contentMode: .fit)
                 }
-            }
+            
+}}
         }
         .padding(10)
         .background(Color.white, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-    }
+    
+}}
 }
 
 // MARK: - Books / chapters
@@ -244,13 +246,13 @@ struct MathBookListView: View {
     @Environment(ProgressStore.self) private var prog
     @Environment(\.tr) private var T
     private let lib = MathLibrary.shared
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         List {
             MathContentBanner()
             RecentSection(section: .learn, subject: subj)
             Section {
                 ForEach(lib.books(subj)) { b in
-                    NavigationLink(value: Route.mathBook(b.id)) {
+                    CWLink(value: Route.mathBook(b.id)) {
                         VStack(alignment: .leading, spacing: 3) {
                             Text(T(b.name, b.nameZh)).font(.headline)
                             let n = b.chs.filter { prog.learned.contains($0.id) }.count
@@ -269,7 +271,8 @@ struct MathBookListView: View {
         .listStyle(.insetGrouped)
         .appList()
         .navigationTitle(MathLibrary.title(subj, T))
-    }
+    
+}}
 }
 
 struct MathBookView: View {
@@ -278,11 +281,11 @@ struct MathBookView: View {
     @Environment(\.tr) private var T
     @State private var selecting = false
     private let lib = MathLibrary.shared
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if let b = lib.books.first(where: { $0.id == bookID }) {
             List {
                 Section {
-                    ForEach(b.chs) { c in
+                    ForEach(b.chs) { c in WithPerceptionTracking {
                         let learned = prog.learned.contains(c.id)
                         Group {
                             if selecting {
@@ -296,14 +299,15 @@ struct MathBookView: View {
                                 }
                                 .buttonStyle(.plain)
                             } else {
-                                NavigationLink(value: Route.mathChapter(c.id)) {
+                                CWLink(value: Route.mathChapter(c.id)) {
                                     HStack { row(c); Spacer(); if learned { Image(systemName: "checkmark").font(.caption.bold()).foregroundStyle(.green) } }
                                 }
                                 .simultaneousGesture(LongPressGesture(minimumDuration: 0.45).onEnded { _ in withAnimation { selecting = true } })
                             }
                         }
                         .listRowBackground(Color.cardBackground)
-                    }
+                    
+}}
                 } footer: {
                     Text(selecting ? T("Tick the chapters you've learned, then tap Done.", "勾选已学的章节，然后点「完成」。")
                                    : T("Tap Select or long-press a chapter to mark chapters as learned.", "点「选择」或长按章节，可以标记已学。"))
@@ -323,7 +327,8 @@ struct MathBookView: View {
         } else {
             ContentUnavailableView(T("Not found", "找不到"), systemImage: "questionmark")
         }
-    }
+    
+}}
     private func row(_ c: MChapter) -> some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(c.label)
@@ -343,7 +348,7 @@ struct MathChapterView: View {
     @AppStorage("math.practice.wrongOnly") private var wrongOnly = false
     private let lib = MathLibrary.shared
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if let c = lib.chapter(chapterID) {
             List {
                 Section {
@@ -360,7 +365,8 @@ struct MathChapterView: View {
                     Section {
                         if c.isChem { ChemLongRows(chapterID: c.id) }
                         else {
-                            NavigationLink { ZhLongSetView(chapterID: c.id) } label: {
+                            NavigationLink { WithPerceptionTracking { ZhLongSetView(chapterID: c.id) 
+}} label: {
                                 Label(T("Long-answer questions", "長答題（短答 / 長答）"), systemImage: "text.alignleft")
                             }
                         }
@@ -388,14 +394,15 @@ struct MathChapterView: View {
         } else {
             ContentUnavailableView(T("Not found", "找不到"), systemImage: "questionmark")
         }
-    }
+    
+}}
 
     @ViewBuilder private func cards(_ c: MChapter) -> some View {
         let groups = sections(c.cards.map { ($0.sec ?? "", $0.st ?? "") })
         ForEach(groups, id: \.0) { g in
             Section {
-                ForEach(Array(c.cards.enumerated()).filter { ($0.element.sec ?? "") == g.0 }, id: \.element.id) { j, k in
-                    NavigationLink(value: Route.mathCards(c.id, j)) {
+                ForEach(Array(c.cards.enumerated()).filter { ($0.element.sec ?? "") == g.0 }, id: \.element.id) { j, k in WithPerceptionTracking {
+                    CWLink(value: Route.mathCards(c.id, j)) {
                         HStack(alignment: .firstTextBaseline) {
                             Text("\(j + 1)").font(.caption.monospacedDigit()).foregroundStyle(.secondary).frame(width: 26, alignment: .leading)
                             MathText(text: k.t ?? "", size: 16)
@@ -403,7 +410,8 @@ struct MathChapterView: View {
                         }
                     }
                     .listRowBackground(Color.cardBackground)
-                }
+                
+}}
             } header: { Text(g.1.isEmpty ? g.0 : "\(g.0) \(g.1)") }
         }
     }
@@ -425,8 +433,8 @@ struct MathChapterView: View {
         let groups = sections(shown.map { ($0.sec ?? "", $0.st ?? "") })
         ForEach(groups, id: \.0) { g in
             Section {
-                ForEach(shown.filter { ($0.sec ?? "") == g.0 }) { it in
-                    NavigationLink(value: Route.mathItem(it.id)) {
+                ForEach(shown.filter { ($0.sec ?? "") == g.0 }) { it in WithPerceptionTracking {
+                    CWLink(value: Route.mathItem(it.id)) {
                         HStack(spacing: 12) {
                             Image(systemName: it.isPractice ? (it.ty == "drill" ? "pencil.and.scribble" : "square.and.pencil") : "book")
                                 .foregroundStyle(it.isPractice ? Color.accentColor : .secondary).frame(width: 24)
@@ -442,7 +450,8 @@ struct MathChapterView: View {
                         }
                     }
                     .listRowBackground(Color.cardBackground)
-                }
+                
+}}
             } header: { Text(g.1.isEmpty ? g.0 : "\(g.0) \(g.1)") }
         }
     }
@@ -472,7 +481,7 @@ struct MathCardPager: View {
 
     @AppStorage("zh.notesMode") private var mode = "pdf"
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if let c = lib.chapter(chapterID), !c.notes.isEmpty {
             Group {
                 if mode == "pdf" { ZhNotesPDF(chapter: c) } else { cardsBody }
@@ -486,7 +495,8 @@ struct MathCardPager: View {
         } else {
             cardsBody
         }
-    }
+    
+}}
 
     @ViewBuilder private var cardsBody: some View {
         if let c = lib.chapter(chapterID), c.cards.isEmpty {
@@ -516,7 +526,7 @@ struct MathCardPager: View {
                             next: i < c.cards.count - 1 ? { index = i + 1 } : nil)
             }
             .onAppear { prog.seen.insert("\(c.id)-\(i)") }
-            .onChange(of: i) { _, n in prog.seen.insert("\(c.id)-\(n)") }
+            .cwOnChange(of: i) { _, n in prog.seen.insert("\(c.id)-\(n)") }
             .deepSeek(DSContext.mathCard(c, i))
             .task { await MathContent.shared.ensure(c.id) }
             .noteRecent(.mathCards(c.id, i), c.label, T("Card \(i + 1) of \(c.cards.count)", "第 \(i + 1)/\(c.cards.count) 张"))
@@ -551,7 +561,7 @@ struct MathCardContent: View {
         }
     }
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 6) {
@@ -564,7 +574,7 @@ struct MathCardContent: View {
                 if let i = idea { Text(i.t).font(.subheadline).foregroundStyle(.secondary) }
             }
             if let s = card.s, !s.isEmpty { MathText(text: s, size: 17) }
-            ForEach(Array((card.vis ?? []).enumerated()), id: \.offset) { _, v in
+            ForEach(Array((card.vis ?? []).enumerated()), id: \.offset) { _, v in WithPerceptionTracking {
                 if let f = v.img, let u = MathLibrary.resource(f, "vis"), let img = UIImage(contentsOfFile: u.path) {
                     Image(uiImage: img).resizable().aspectRatio(contentMode: .fit)
                         .frame(maxWidth: 560)
@@ -574,7 +584,8 @@ struct MathCardContent: View {
                 } else if let t = v.tab {
                     MathTable(rows: t.rows, head: t.head).frame(maxWidth: .infinity)
                 }
-            }
+            
+}}
             if let e = card.ex, !e.isEmpty { box(T("Example", "例子"), "lightbulb", .blue, e) }
             if let p = card.pos { box(T("Is", "是"), "checkmark.circle", .green, p.ex + (p.why.isEmpty ? "" : "\n\n" + p.why)) }
             if let n = card.neg { box(T("Is not", "不是"), "xmark.circle", .red, n.ex + (n.why.isEmpty ? "" : "\n\n" + n.why)) }
@@ -582,7 +593,8 @@ struct MathCardContent: View {
             if let w = card.wo, !w.isEmpty { box(T("Watch out", "注意"), "exclamationmark.triangle", .orange, w) }
         }
         .card()
-    }
+    
+}}
 
     private func box(_ title: String, _ icon: String, _ tint: Color, _ text: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -606,7 +618,7 @@ struct MathItemView: View {
     @State private var dsOffer: String?
     private let lib = MathLibrary.shared
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if let (c, it) = lib.item(current ?? itemID) {
             let wrong = c.items.filter { ProgressStore.shared.mark(MathItemKey.key(c, $0)) == false || $0.id == it.id }
             let list = wrongOnly ? wrong : c.items
@@ -649,7 +661,8 @@ struct MathItemView: View {
         } else {
             ContentUnavailableView(T("Not found", "找不到"), systemImage: "questionmark")
         }
-    }
+    
+}}
 
     private func figs(_ c: MChapter, _ it: MItem) -> [UIImage] {
         it.hasText ? it.figImages : (it.f ?? []).compactMap { PDFRegions.image(c.pdf, $0) }
@@ -687,7 +700,7 @@ struct ExampleView: View {
     var splitOn = false
     @Environment(\.tr) private var T
     @State private var show = true
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 header(item, T)
@@ -715,7 +728,8 @@ struct ExampleView: View {
             .frame(maxWidth: .infinity)
         }
         .softEdges()
-    }
+    
+}}
 }
 
 @ViewBuilder func header(_ it: MItem, _ T: Tr) -> some View {
@@ -733,7 +747,7 @@ struct SplitPractice: View {
     var splitOn = false
     @Environment(\.tr) private var T
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 header(item, T)
@@ -771,7 +785,8 @@ struct SplitPractice: View {
             .readingMargin()
         }
         .softEdges()
-    }
+    
+}}
 }
 
 // MARK: - Scratch drafts: autosaved; daily practice sheets can be kept until manually deleted
@@ -860,8 +875,8 @@ extension View {
                 .toolbarBackground(Color.appBackground, for: .navigationBar)
                 .toolbarBackground(.visible, for: .navigationBar)
         } else {
-            self.toolbarBackground(Color.appBackground, for: .navigationBar)
-                .toolbarBackground(.visible, for: .navigationBar)
+            self.cwToolbarBackground(Color.appBackground)
+                .cwToolbarBackgroundVisible()
         }
     }
 }
@@ -928,7 +943,7 @@ struct ScratchPane: View {
         }
     }
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         ZStack(alignment: .topTrailing) {
             CanvasRep(itemID: sheetID, paper: paper, tools: tools, placed: $placed, port: port, ctl: vctl, colorScheme: paperColorScheme)
                 .id(sheetID)
@@ -936,7 +951,7 @@ struct ScratchPane: View {
             let right = figs.filter { FigPlacement.shared.mode(FigPlacement.key($0)) == 2 }
             if !right.isEmpty {
                 VStack(alignment: .trailing, spacing: 8) {
-                    ForEach(Array(right.enumerated()), id: \.offset) { _, img in
+                    ForEach(Array(right.enumerated()), id: \.offset) { _, img in WithPerceptionTracking {
                         VStack(alignment: .trailing, spacing: 6) {
                             Image(uiImage: img).resizable().aspectRatio(contentMode: .fit).frame(maxWidth: 300, maxHeight: 260)
                                 .background(Color.white)
@@ -949,7 +964,8 @@ struct ScratchPane: View {
                         }
                         .padding(10)
                         .modifier(GlassCard())
-                    }
+                    
+}}
                 }
                 .padding(10)
                 .padding(.top, 50)
@@ -958,7 +974,7 @@ struct ScratchPane: View {
         .background(paperColorScheme == .dark ? Color.black : Color.white)
         .environment(\.colorScheme, paperColorScheme)
         .onAppear { autoPlace() }
-        .onChange(of: figKey) { autoPlace() }
+        .cwOnChange(of: figKey) { autoPlace() }
         .onReceive(NotificationCenter.default.publisher(for: .figToScratch)) { n in
             if let img = n.object as? UIImage { place(img) }
         }
@@ -979,7 +995,8 @@ struct ScratchPane: View {
                 }
             }
         }
-    }
+    
+}}
 
     /// Figures set to 添加到草稿纸 go onto this sheet once.
     private func autoPlace() {
@@ -1490,7 +1507,7 @@ struct WorkSplit<Q: View, B: View>: View {
     @ViewBuilder let question: () -> Q
     @ViewBuilder let bar: () -> B
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if on {
             SplitContainer(key: "math.split.ratio", defaultRatio: ratio) {
                 question().frame(maxHeight: .infinity).pageNav { bar() }.hardTopEdge()
@@ -1501,7 +1518,8 @@ struct WorkSplit<Q: View, B: View>: View {
         } else {
             question().pageNav { bar() }
         }
-    }
+    
+}}
 }
 
 // MARK: - Smooth split container
@@ -1525,14 +1543,13 @@ struct SplitContainer<A: View, B: View>: View {
 
     private static var snaps: [Double] { [1.0 / 3, 0.5, 2.0 / 3] }
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         GeometryReader { geo in
             let landscape = geo.size.width > geo.size.height
             let total = landscape ? geo.size.width : geo.size.height
             let committed = clamp(ratio, total) * total
             let current = clamp(live ?? ratio, total) * total
-            let layout = landscape ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
-            layout {
+            CWStackLayout(vertical: !landscape, spacing: 0) {
                 first()
                     .frame(width: landscape ? committed : nil, height: landscape ? nil : committed, alignment: .topLeading)
                     .frame(width: landscape ? current : nil, height: landscape ? nil : current, alignment: .topLeading)
@@ -1542,7 +1559,8 @@ struct SplitContainer<A: View, B: View>: View {
             }
             .transaction { if live != nil { $0.animation = nil } }
         }
-    }
+    
+}}
 
     private func clamp(_ r: Double, _ total: CGFloat) -> Double {
         let lo = max(0.2, 220 / max(total, 1)), hi = min(0.8, 1 - 220 / max(total, 1))
@@ -1578,11 +1596,13 @@ struct SplitContainer<A: View, B: View>: View {
 
 struct FigureStack: View {
     let images: [UIImage]
-    var body: some View {
-        ForEach(Array(images.enumerated()), id: \.offset) { _, img in
+    var body: some View { WithPerceptionTracking {
+        ForEach(Array(images.enumerated()), id: \.offset) { _, img in WithPerceptionTracking {
             FigureInline(img: img)
-        }
-    }
+        
+}}
+    
+}}
 }
 
 /// A question figure in the question column, with 只在题目栏显示 / 添加到草稿纸 / 显示在右边.
@@ -1590,7 +1610,7 @@ struct FigureInline: View {
     let img: UIImage
     var maxWidth: CGFloat = 560
     @State private var fp = FigPlacement.shared
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let key = FigPlacement.key(img)
         let mode = fp.mode(key)
         Image(uiImage: img).resizable().aspectRatio(contentMode: .fit)
@@ -1606,7 +1626,8 @@ struct FigureInline: View {
             }
             .contextMenu { items(key, mode) }
             .frame(maxWidth: .infinity)
-    }
+    
+}}
     @ViewBuilder private func items(_ key: String, _ mode: Int) -> some View {
         Button { fp.set(key, 0) } label: { Label("只在题目栏显示", systemImage: mode == 0 ? "checkmark" : "text.below.photo") }
         Button { fp.set(key, 1); NotificationCenter.default.post(name: .figToScratch, object: img) } label: {
@@ -1617,7 +1638,7 @@ struct FigureInline: View {
 }
 
 /// Where each question figure goes: 0 题目栏 (default), 1 草稿纸, 2 右边. Remembered per figure.
-@Observable
+@Perceptible
 final class FigPlacement {
     static let shared = FigPlacement()
     private var rev = 0
@@ -1643,18 +1664,19 @@ final class FigPlacement {
 extension Notification.Name { static let figToScratch = Notification.Name("figToScratch") }
 
 private struct GlassCard: ViewModifier {
-    func body(content: Content) -> some View {
+    func body(content: Content) -> some View { WithPerceptionTracking {
         if #available(iOS 26.0, *) {
             content.glassEffect(.regular, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         } else {
             content.glassBackground(RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
-    }
+    
+}}
 }
 
 struct DownloadOverlay: View {
     @Environment(\.tr) private var T
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         VStack(spacing: 10) {
             if case .downloading(let p) = MathContent.shared.state {
                 ProgressView(value: p).frame(width: 200)
@@ -1665,7 +1687,8 @@ struct DownloadOverlay: View {
         .padding(24)
         .glassBackground(RoundedRectangle(cornerRadius: 16, style: .continuous))
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-    }
+    
+}}
 }
 
 enum MathItemKey {

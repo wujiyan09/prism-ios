@@ -1,4 +1,5 @@
 import SwiftUI
+import Perception
 
 // A small HTML subset renderer (b, i, u, code, sup, sub, br, p, pre, ul/ol, table…)
 // that turns the course content into native SwiftUI text, code blocks, lists and grids.
@@ -338,21 +339,23 @@ struct RichText: View {
     let html: String
     var code: Bool = false
     @AppStorage(Reading.paraKey) private var para = Reading.paraDefault
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let blocks = HTML.blocks(html, code: code)
         VStack(alignment: .leading, spacing: para) {
-            ForEach(Array(blocks.enumerated()), id: \.offset) { _, b in
+            ForEach(Array(blocks.enumerated()), id: \.offset) { _, b in WithPerceptionTracking {
                 RichBlockView(block: b)
-            }
+            
+}}
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .readingText()
-    }
+    
+}}
 }
 
 struct RichBlockView: View {
     let block: RichBlock
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         switch block {
         case .para(let a):
             Text(a).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
@@ -362,19 +365,22 @@ struct RichBlockView: View {
             CodeBlock(text: s, lang: lang)
         case .list(let ordered, let items):
             VStack(alignment: .leading, spacing: 6) {
-                ForEach(Array(items.enumerated()), id: \.offset) { i, item in
+                ForEach(Array(items.enumerated()), id: \.offset) { i, item in WithPerceptionTracking {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Text(ordered ? "\(i + 1)." : "•").foregroundStyle(.secondary).monospacedDigit()
                         VStack(alignment: .leading, spacing: 6) {
-                            ForEach(Array(item.enumerated()), id: \.offset) { _, b in RichBlockView(block: b) }
+                            ForEach(Array(item.enumerated()), id: \.offset) { _, b in WithPerceptionTracking { RichBlockView(block: b) 
+}}
                         }
                     }
-                }
+                
+}}
             }
         case .table(let rows):
             TableBlock(rows: rows)
         }
-    }
+    
+}}
 }
 
 struct CodeBlock: View {
@@ -383,7 +389,7 @@ struct CodeBlock: View {
     var annotations: [Int: String] = [:]   // 1-based line → note
     @State private var copied = false
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let lines = text.components(separatedBy: "\n")
         VStack(alignment: .leading, spacing: 0) {
             HStack {
@@ -392,7 +398,7 @@ struct CodeBlock: View {
                 Button {
                     UIPasteboard.general.string = text
                     copied = true
-                    Task { try? await Task.sleep(for: .seconds(1.5)); copied = false }
+                    Task { try? await Task.sleep(nanoseconds: UInt64(1.5 * 1_000_000_000)); copied = false }
                 } label: {
                     Label(copied ? "Copied" : "Copy", systemImage: copied ? "checkmark" : "doc.on.doc")
                         .font(.caption)
@@ -402,10 +408,10 @@ struct CodeBlock: View {
             .padding(.horizontal, 12).padding(.top, 8)
             ScrollView(.horizontal, showsIndicators: true) {
                 Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 1) {
-                    ForEach(Array(lines.enumerated()), id: \.offset) { i, l in
+                    ForEach(Array(lines.enumerated()), id: \.offset) { i, l in WithPerceptionTracking {
                         GridRow {
                             if lines.count > 1 {
-                                Text("\(i + 1)").foregroundStyle(.tertiary).gridColumnAlignment(.trailing)
+                                Text("\(i + 1)").foregroundStyle(.tertiary).cwGridColumnAlignment(.trailing)
                             }
                             HStack(spacing: 12) {
                                 Text(Highlighter.highlight(l, lang: Highlighter.guess(lang, text)))
@@ -416,7 +422,8 @@ struct CodeBlock: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .background(annotations[i + 1] != nil ? Color.accentColor.opacity(0.12) : .clear)
                         }
-                    }
+                    
+}}
                 }
                 .font(.system(.callout, design: .monospaced))
                 .textSelection(.enabled)
@@ -426,7 +433,8 @@ struct CodeBlock: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(uiColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-    }
+    
+}}
 }
 
 /// Lightweight regex syntax highlighter for the course languages.
@@ -482,12 +490,12 @@ enum Highlighter {
 
 struct TableBlock: View {
     let rows: [[TableCell]]
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         ScrollView(.horizontal, showsIndicators: true) {
             Grid(alignment: .leading, horizontalSpacing: 0, verticalSpacing: 0) {
-                ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
+                ForEach(Array(rows.enumerated()), id: \.offset) { _, row in WithPerceptionTracking {
                     GridRow {
-                        ForEach(Array(row.enumerated()), id: \.offset) { _, cell in
+                        ForEach(Array(row.enumerated()), id: \.offset) { _, cell in WithPerceptionTracking {
                             Text(cell.text)
                                 .font(.callout)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -496,11 +504,14 @@ struct TableBlock: View {
                                 .frame(maxHeight: .infinity, alignment: .topLeading)
                                 .background(cell.header ? Color(uiColor: .tertiarySystemFill) : Color.clear)
                                 .overlay(Rectangle().stroke(Color(uiColor: .separator), lineWidth: 0.5))
-                        }
+                        
+}}
                     }
-                }
+                
+}}
             }
             .padding(1)
         }
-    }
+    
+}}
 }

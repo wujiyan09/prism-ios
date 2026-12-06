@@ -1,4 +1,5 @@
 import SwiftUI
+import Perception
 import UIKit
 import PencilKit   // read-only: only to import old PencilKit drawings
 
@@ -320,7 +321,7 @@ struct InkPreset: Codable, Identifiable, Equatable {
     var tool: InkTool { InkTool(kind: kind, color: color, width: CGFloat(width), presetID: id) }
 }
 
-@Observable
+@Perceptible
 final class InkPresets {
     static let shared = InkPresets()
     var presets: [InkPreset] { didSet { save() } }
@@ -588,9 +589,10 @@ struct InkPalette: View {
     @State private var quick: UUID?
     @State private var tick = 0
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if layout.hasPrefix("c") { discView } else { full }
-    }
+    
+}}
     /// Collapsed palette: a round disc showing the current tool and colour. Tap (or drag out of the corner) to expand.
     private var discView: some View {
         let t = sel
@@ -609,8 +611,7 @@ struct InkPalette: View {
     private var full: some View {
         let t = sel
         let vert = layout == "l" || layout == "r"
-        let L = vert ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
-        return L {
+        return CWStackLayout(vertical: vert, spacing: 8) {
             Image(systemName: vert ? "line.3.vertical" : "line.3.horizontal").foregroundStyle(.tertiary).accessibilityHidden(true)
             Button { canvas?.undo() } label: { Image(systemName: "arrow.uturn.backward") }.keyboardShortcut("z", modifiers: .command)
             Button { canvas?.redo() } label: { Image(systemName: "arrow.uturn.forward") }.keyboardShortcut("z", modifiers: [.command, .shift])
@@ -626,9 +627,10 @@ struct InkPalette: View {
                 }
                 .contextMenu { Button("编辑笔", systemImage: "slider.horizontal.3") { editing = true } }
                 .popover(isPresented: Binding(get: { quick == p.id }, set: { if !$0 { quick = nil } }),
-                         arrowEdge: layout == "l" ? .trailing : layout == "r" ? .leading : layout == "b" ? .bottom : .top) {
-                    QuickPen(id: p.id, picker: picker).presentationCompactAdaptation(.popover).presentationBackground(.regularMaterial)
-                }
+                         arrowEdge: layout == "l" ? .trailing : layout == "r" ? .leading : layout == "b" ? .bottom : .top) { WithPerceptionTracking {
+                    QuickPen(id: p.id, picker: picker).cwPresentationPopoverOnCompact().cwPresentationBackground(.regularMaterial)
+                
+}}
                 .accessibilityLabel("\(p.kind.title)")
             }
             Divider().frame(width: vert ? 32 : nil, height: vert ? nil : 32)
@@ -639,7 +641,8 @@ struct InkPalette: View {
         .buttonStyle(.borderless)
         .padding(vert ? .vertical : .horizontal, 16).frame(minWidth: vert ? 60 : nil, minHeight: vert ? nil : 60)
         .glassBackground(Capsule())
-        .sheet(isPresented: $editing) { InkPresetEditor(picker: picker) }
+        .sheet(isPresented: $editing) { WithPerceptionTracking { InkPresetEditor(picker: picker) 
+}}
     }
     private func tool(_ k: InkKind) -> some View {
         Button { picker.select(kind: k) } label: {
@@ -674,8 +677,8 @@ struct InkPresetEditor: View {
     let picker: InkToolPicker
     @State private var presets = InkPresets.shared
     @Environment(\.dismiss) private var dismiss
-    var body: some View {
-        NavigationStack {
+    var body: some View { WithPerceptionTracking {
+        CWNavigationStack {
             List {
                 Section("笔（可以有多支同类笔，不同颜色/粗细）") {
                     ForEach($presets.presets) { $p in
@@ -691,7 +694,7 @@ struct InkPresetEditor: View {
                                 Slider(value: $p.width, in: p.kind == .marker ? 4...40 : 0.3...20, step: p.width < 5 ? 0.1 : 0.5)
                             }
                         }
-                        .onChange(of: p) { _, n in if picker.selectedTool.presetID == n.id { picker.select(n) } }
+                        .cwOnChange(of: p) { _, n in if picker.selectedTool.presetID == n.id { picker.select(n) } }
                     }
                     .onDelete { presets.presets.remove(atOffsets: $0) }
                     .onMove { presets.presets.move(fromOffsets: $0, toOffset: $1) }
@@ -705,9 +708,10 @@ struct InkPresetEditor: View {
                 }
             }
             .navigationTitle("笔").navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .topBarLeading) { EditButton() }; ToolbarItem(placement: .topBarTrailing) { Button("完成") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .navigationBarLeading) { EditButton() }; ToolbarItem(placement: .navigationBarTrailing) { Button("完成") { dismiss() } } }
         }
-    }
+    
+}}
 }
 
 // MARK: - Canvas
@@ -757,7 +761,7 @@ final class InkDrawGesture: UIGestureRecognizer {
     override func reset() { touch = nil }
 }
 
-class InkCanvas: UIScrollView, InkToolPickerObserver, UIEditMenuInteractionDelegate, UIPencilInteractionDelegate {
+class InkCanvas: UIScrollView, InkToolPickerObserver, UIPencilInteractionDelegate {
     // MARK: Hover preview (this screen): a dot the size of the stroke at touchdown, grows with height.
     private let hoverLayer = CAShapeLayer()
     private var liftedAt: CFTimeInterval = 0
@@ -772,7 +776,7 @@ class InkCanvas: UIScrollView, InkToolPickerObserver, UIEditMenuInteractionDeleg
             let p = g.location(in: inkView)
             lastHover = g.location(in: self); InkCanvas.hoverCanvas = self; InkCanvas.hoverAt = CACurrentMediaTime()
             guard drawingGestureRecognizer.touch == nil, CACurrentMediaTime() - liftedAt > 0.28, tool.kind != .lasso else { hoverLayer.path = nil; return }
-            let z = g.zOffset
+            let z = g.cwZOffset
             let eraser = tool.kind == .eraser || tool.kind == .pixelEraser
             let base: CGFloat
             switch tool.kind {
@@ -931,7 +935,7 @@ class InkCanvas: UIScrollView, InkToolPickerObserver, UIEditMenuInteractionDeleg
         drawingGestureRecognizer.cancelsTouchesInView = false
         drawingGestureRecognizer.delaysTouchesBegan = false
         addGestureRecognizer(drawingGestureRecognizer)
-        addInteraction(menu)
+        if #available(iOS 16.0, *) { addInteraction(menu) }
         let pi = UIPencilInteraction(); pi.delegate = self; addInteraction(pi)
         addGestureRecognizer(UIHoverGestureRecognizer(target: self, action: #selector(hovered(_:))))
         hoverLayer.zPosition = 50
@@ -1331,25 +1335,39 @@ class InkCanvas: UIScrollView, InkToolPickerObserver, UIEditMenuInteractionDeleg
     }
 
     // Menu: 拷贝 / 删除 (+ 粘贴 when something was copied)
-    private lazy var menu = UIEditMenuInteraction(delegate: self)
+    private var menuStorage: AnyObject?
+    @available(iOS 16.0, *)
+    private var menu: UIEditMenuInteraction {
+        if let m = menuStorage as? UIEditMenuInteraction { return m }
+        let m = UIEditMenuInteraction(delegate: self); menuStorage = m; return m
+    }
     private static var clip: (strokes: [InkStroke], origin: CGPoint)?
     private var clipboard: (strokes: [InkStroke], origin: CGPoint)? { InkCanvas.clip }
     private var menuAt: CGPoint = .zero
     private func showMenu(at p: CGPoint) {
         menuAt = p
         let v = CGPoint(x: p.x * zoomScale, y: p.y * zoomScale)
-        menu.presentEditMenu(with: UIEditMenuConfiguration(identifier: nil, sourcePoint: v))
-    }
-    func editMenuInteraction(_ i: UIEditMenuInteraction, menuFor c: UIEditMenuConfiguration, suggestedActions: [UIMenuElement]) -> UIMenu? {
-        var a: [UIAction] = []
-        if !selection.isEmpty {
-            a.append(UIAction(title: "拷贝", image: UIImage(systemName: "doc.on.doc")) { [weak self] _ in self?.copySelection() })
-            a.append(UIAction(title: "删除", image: UIImage(systemName: "trash"), attributes: .destructive) { [weak self] _ in self?.deleteSelection() })
-        } else if clipboard != nil {
-            a.append(UIAction(title: "粘贴", image: UIImage(systemName: "doc.on.clipboard")) { [weak self] _ in self?.paste() })
+        if #available(iOS 16.0, *) {
+            menu.presentEditMenu(with: UIEditMenuConfiguration(identifier: nil, sourcePoint: v))
+        } else {
+            // iOS 15: UIMenuController with the same actions.
+            var items: [UIMenuItem] = []
+            if !selection.isEmpty {
+                items.append(UIMenuItem(title: "拷贝", action: #selector(legacyCopy)))
+                items.append(UIMenuItem(title: "删除", action: #selector(legacyDelete)))
+            } else if clipboard != nil {
+                items.append(UIMenuItem(title: "粘贴", action: #selector(legacyPaste)))
+            }
+            guard !items.isEmpty else { return }
+            _ = becomeFirstResponder()
+            let mc = UIMenuController.shared
+            mc.menuItems = items
+            mc.showMenu(from: self, rect: CGRect(x: v.x, y: v.y, width: 1, height: 1))
         }
-        return a.isEmpty ? nil : UIMenu(children: a)
     }
+    @objc private func legacyCopy() { copySelection() }
+    @objc private func legacyDelete() { deleteSelection() }
+    @objc private func legacyPaste() { paste() }
     func copySelection() {
         let ss = drawing.strokes.filter { selection.contains($0.id) }
         guard !ss.isEmpty else { return }
@@ -1570,7 +1588,7 @@ struct InkRadialView: View {
         if let picker { f(picker) } else if let c = canvas { let p = InkToolPicker(); f(p); c.tool = p.selectedTool }
         tick += 1
     }
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         let _ = tick
         let its = items, n = max(1, its.count), r = Self.radius
         ZStack {
@@ -1593,7 +1611,8 @@ struct InkRadialView: View {
             Circle().fill(Color.accentColor.opacity(0.9)).frame(width: 10, height: 10)
         }
         .frame(width: Self.side, height: Self.side)
-    }
+    
+}}
     /// Radius big enough that ~12 buttons fit on a half circle without overlapping.
     static let radius: CGFloat = 190
     static let side: CGFloat = 2 * radius + 70
@@ -1614,7 +1633,7 @@ struct QuickPen: View {
     let picker: InkToolPicker
     @State private var presets = InkPresets.shared
     private let swatches: [UIColor] = [.black, .darkGray, .systemBlue, .systemRed, .systemGreen, .systemOrange, .systemPurple, .systemYellow, .systemPink, .systemTeal]
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if let i = presets.presets.firstIndex(where: { $0.id == id }) {
             let p = presets.presets[i]
             VStack(alignment: .leading, spacing: 12) {
@@ -1645,7 +1664,8 @@ struct QuickPen: View {
             .padding(16)
             .frame(width: 260)
         }
-    }
+    
+}}
     private func set(_ f: (inout InkPreset) -> Void) {
         guard let i = presets.presets.firstIndex(where: { $0.id == id }) else { return }
         f(&presets.presets[i])
@@ -1653,3 +1673,18 @@ struct QuickPen: View {
     }
 }
 
+
+
+@available(iOS 16.0, *)
+extension InkCanvas: UIEditMenuInteractionDelegate {
+    func editMenuInteraction(_ i: UIEditMenuInteraction, menuFor c: UIEditMenuConfiguration, suggestedActions: [UIMenuElement]) -> UIMenu? {
+        var a: [UIAction] = []
+        if !selection.isEmpty {
+            a.append(UIAction(title: "拷贝", image: UIImage(systemName: "doc.on.doc")) { [weak self] _ in self?.copySelection() })
+            a.append(UIAction(title: "删除", image: UIImage(systemName: "trash"), attributes: .destructive) { [weak self] _ in self?.deleteSelection() })
+        } else if clipboard != nil {
+            a.append(UIAction(title: "粘贴", image: UIImage(systemName: "doc.on.clipboard")) { [weak self] _ in self?.paste() })
+        }
+        return a.isEmpty ? nil : UIMenu(children: a)
+    }
+}

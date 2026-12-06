@@ -1,4 +1,5 @@
 import SwiftUI
+import Perception
 import PDFKit
 
 /// Downloads a PDF once, caches it, and shows it natively with PDFKit.
@@ -35,7 +36,7 @@ struct PDFPage: View {
         return d.appendingPathComponent(String(name.suffix(120)) + ".pdf")
     }
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Group {
             if let doc {
                 PDFKitView(doc: doc, onPage: { pageIndex = $0 }, ink: ink, inkKey: inkID ?? ("pdf:" + url.absoluteString), inkTitle: title, ctl: vctl).ignoresSafeArea(edges: .bottom)
@@ -64,11 +65,13 @@ struct PDFPage: View {
                 }
             }
         }
-        .sheet(item: $share) { s in RangeShareSheet(url: s.url, current: pageIndex) }
+        .sheet(item: $share) { s in WithPerceptionTracking { RangeShareSheet(url: s.url, current: pageIndex) 
+}}
         .deepSeek(doc.map { DSContext.pdfPage($0, pageIndex, title: title, url: url, subject: subject) })
-        .onChange(of: inkOn) { _, v in ink.enabled = v }
+        .cwOnChange(of: inkOn) { _, v in ink.enabled = v }
         .task { await load() }
-    }
+    
+}}
 
     private func load() async {
         failed = false
@@ -416,7 +419,7 @@ struct ZhNotesPDF: View {
     let chapter: MChapter
     @State private var url: URL?
     @State private var failed = false
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         Group {
             if let url {
                 PDFPage(url: url, title: chapter.t + " 筆記", inkID: "zhnotes:" + chapter.id, subject: "zh")
@@ -431,7 +434,8 @@ struct ZhNotesPDF: View {
             }
         }
         .task { await load() }
-    }
+    
+}}
     private func load() async {
         failed = false
         if let u = MathContent.shared.local(chapter.notes), FileManager.default.fileExists(atPath: u.path) { url = u; return }

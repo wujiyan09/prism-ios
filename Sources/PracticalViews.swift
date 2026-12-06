@@ -1,25 +1,27 @@
 import SwiftUI
+import Perception
 
 struct CodeEditor: View {
     @Binding var text: String
     var minHeight: CGFloat = 180
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         TextEditor(text: $text)
             .font(.system(.callout, design: .monospaced))
-            .autocorrectionDisabled()
+            .disableAutocorrection(true)
             .textInputAutocapitalization(.never)
-            .scrollContentBackground(.hidden)
+            .cwScrollContentBackgroundHidden()
             .frame(minHeight: minHeight)
             .padding(8)
             .background(Color(uiColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             .accessibilityLabel("Code")
-    }
+    
+}}
 }
 
 struct ResultTables: View {
     let sets: [ResultSet]
     @Environment(\.tr) private var T
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if sets.isEmpty {
             Text(T("(no rows)", "（没有返回行）")).font(.callout).foregroundStyle(.secondary)
         } else {
@@ -30,13 +32,14 @@ struct ResultTables: View {
                 }
             }
         }
-    }
+    
+}}
 }
 
 struct OutcomeView: View {
     let outcome: RunOutcome
     @Environment(\.tr) private var T
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         VStack(alignment: .leading, spacing: 10) {
             Label(outcome.pass ? T("Passed", "通过") : T("Not yet", "未通过"),
                   systemImage: outcome.pass ? "checkmark.circle.fill" : "xmark.circle.fill")
@@ -47,13 +50,14 @@ struct OutcomeView: View {
             if !outcome.error.isEmpty {
                 Text(outcome.error).font(.system(.callout, design: .monospaced)).foregroundStyle(Color.bad).textSelection(.enabled)
             }
-            ForEach(outcome.lines) { l in
+            ForEach(outcome.lines) { l in WithPerceptionTracking {
                 Label {
                     Text(l.text).font(.system(.callout, design: .monospaced))
                 } icon: {
                     Image(systemName: l.ok ? "checkmark" : "xmark").foregroundStyle(l.ok ? Color.good : Color.bad)
                 }
-            }
+            
+}}
             if let e = outcome.expectedOutput {
                 Text(T("Expected output", "应输出")).font(.caption).foregroundStyle(.secondary)
                 CodeBlock(text: e)
@@ -62,7 +66,8 @@ struct OutcomeView: View {
                 DisclosureGroup(T("Expected result", "应有结果")) { ResultTables(sets: e).padding(.top, 6) }
             }
         }
-    }
+    
+}}
 }
 
 /// Task + editor + run/check. Used in sessions and on its own page.
@@ -77,7 +82,7 @@ struct PracticalEditor: View {
     @State private var running = false
     @State private var showModel = false
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .firstTextBaseline) {
                 Text(T(practical.t, practical.tz ?? practical.t)).font(.title3.bold())
@@ -107,7 +112,8 @@ struct PracticalEditor: View {
                 if let outcome { OutcomeView(outcome: outcome) }
             }
         }
-    }
+    
+}}
 
     @ViewBuilder private var buttons: some View {
         Button {
@@ -150,7 +156,7 @@ struct PracticalPage: View {
     @Environment(\.tr) private var T
     @State private var code: String?
 
-    var body: some View {
+    var body: some View { WithPerceptionTracking {
         if let it = lib.items[key], let p = it.practical, let c = it.chapterID.flatMap({ lib.chapter($0) }) {
             let idx = c.pr.firstIndex(of: key) ?? 0
             ScrollView {
@@ -163,7 +169,7 @@ struct PracticalPage: View {
                 .padding()
                 .frame(maxWidth: .infinity)
             }
-            .scrollDismissesKeyboard(.interactively)
+            .cwScrollDismissesKeyboardInteractively()
             .softEdges()
             .appScreen()
             .navigationTitle(c.name)
@@ -172,18 +178,19 @@ struct PracticalPage: View {
             .toolbar {
                 ToolbarItemGroup(placement: .bottomBar) {
                     if idx > 0 {
-                        NavigationLink(value: Route.practical(c.pr[idx - 1])) { Label(T("Previous", "上一题"), systemImage: "chevron.left") }
+                        CWLink(value: Route.practical(c.pr[idx - 1])) { Label(T("Previous", "上一题"), systemImage: "chevron.left") }
                     }
                     Spacer()
                     Text("\(idx + 1) / \(c.pr.count)").monospacedDigit().foregroundStyle(.secondary)
                     Spacer()
                     if idx < c.pr.count - 1 {
-                        NavigationLink(value: Route.practical(c.pr[idx + 1])) { Label(T("Next", "下一题"), systemImage: "chevron.right") }
+                        CWLink(value: Route.practical(c.pr[idx + 1])) { Label(T("Next", "下一题"), systemImage: "chevron.right") }
                     }
                 }
             }
         } else {
             ContentUnavailableView(T("Not found", "找不到"), systemImage: "questionmark")
         }
-    }
+    
+}}
 }
