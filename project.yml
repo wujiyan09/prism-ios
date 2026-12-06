@@ -6,7 +6,7 @@ options:
       buildPhase: resources
   bundleIdPrefix: com.wujiyan09
   deploymentTarget:
-    iOS: "17.0"
+    iOS: "15.0"
 settings:
   base:
     SWIFT_VERSION: "5.0"
@@ -18,12 +18,17 @@ packages:
   SwiftMath:
     url: https://github.com/mgriebling/SwiftMath
     exactVersion: 1.7.3
+  Perception:
+    url: https://github.com/pointfreeco/swift-perception
+    from: 2.0.12
 targets:
   ICT:
     type: application
     platform: iOS
     dependencies:
       - package: SwiftMath
+      - package: Perception
+        product: Perception
     sources:
       - path: Sources
       - path: Resources
@@ -53,6 +58,8 @@ targets:
     platform: iOS
     dependencies:
       - package: SwiftMath
+      - package: Perception
+        product: Perception
     sources:
       - path: Sources
       - path: Resources
