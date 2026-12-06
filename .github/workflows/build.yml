@@ -43,7 +43,7 @@ jobs:
               -project ICT.xcodeproj -scheme $S \
               -archivePath build/$S.xcarchive \
               -destination 'generic/platform=iOS' \
-              -configuration Release \
+              -configuration Release -skipMacroValidation -skipPackagePluginValidation \
               CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO > build/log-$S.txt 2>&1 || true
             grep -E "error:|BUILD|ARCHIVE" build/log-$S.txt | grep -v "Secrets.swift" || true
             test -d build/$S.xcarchive/Products/Applications/$S.app

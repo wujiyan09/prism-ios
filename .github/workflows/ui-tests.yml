@@ -54,7 +54,7 @@ jobs:
         run: |
           mkdir -p "$TEST_RUNNER_SHOT_DIR"
           set +e
-          xcodebuild test -project ICT.xcodeproj -scheme ICT \
+          xcodebuild test -project ICT.xcodeproj -scheme ICT -skipMacroValidation -skipPackagePluginValidation \
             -destination "id=${{ steps.sim.outputs.id }}" \
             -resultBundlePath "${{ runner.temp }}/r.xcresult" \
             CODE_SIGNING_ALLOWED=NO > "${{ runner.temp }}/test.log" 2>&1
