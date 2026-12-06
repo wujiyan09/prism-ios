@@ -531,7 +531,7 @@ struct ExamEditor: View {
                             HStack(spacing: 12) {
                                 Text(bk.id).font(.subheadline.monospaced().bold()).foregroundStyle(.white)
                                     .frame(width: 36, height: 30)
-                                    .background((bk.elective ? Color.purple : Color.blue).gradient, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+                                    .background((bk.elective ? Color.purple : Color.blue).cwGradient, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
                                 VStack(alignment: .leading, spacing: 1) {
                                     Text(bk.name)
                                     Text(bk.elective ? T("Elective", "选修") : T("Compulsory", "必修")).font(.caption).foregroundStyle(.secondary)

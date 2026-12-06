@@ -123,7 +123,7 @@ struct ReminderSettingsSection: View {
             switch r.status {
             case .denied:
                 Button(T("Notifications are off. Open Settings", "通知已关闭，去系统设置打开")) {
-                    if let u = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(u) }
+                    if let u = URL(string: { if #available(iOS 16.0, *) { return UIApplication.openNotificationSettingsURLString } else { return UIApplication.openSettingsURLString } }()) { openURL(u) }
                 }
             case .notDetermined:
                 Button(T("Allow study reminders", "允许复习提醒")) { Task { await r.requestPermission() } }

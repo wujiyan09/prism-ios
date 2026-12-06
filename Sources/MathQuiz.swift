@@ -127,7 +127,7 @@ struct MathQuizHome: View {
                 Toggle(T("Include challenge sets", "包括挑战题"), isOn: $challenge).listRowBackground(Color.cardBackground)
                 Toggle(T("Only marked wrong", "只看标错的"), isOn: $wrongOnly).listRowBackground(Color.cardBackground)
                 CWLink(value: Route.mathQuiz(.custom(pickedHere, n, challenge))) {
-                    Label(T("Start", "开始"), systemImage: "play.fill").bold()
+                    Label(T("Start", "开始"), systemImage: "play.fill").cwBold()
                 }
                 .disabled(pickedHere.isEmpty)
                 .listRowBackground(Color.cardBackground)
@@ -309,14 +309,13 @@ struct MathQuizRunner: View {
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if !isZh {
-            ToolbarItem(placement: .primaryAction) {
+            ToolbarItem(placement: .primaryAction) { if !isZh {
                 Button { withAnimation { splitOn.toggle() } } label: {
                     Image(systemName: splitOn ? "rectangle.split.2x1.fill" : "rectangle.split.2x1")
                 }
                 .accessibilityLabel(T("Split", "分屏"))
-            }
-            }
+            } }
+            
         }
         .deepSeek(dsContext)
         .task {

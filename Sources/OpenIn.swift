@@ -62,7 +62,7 @@ struct OpenInSheet: View {
                             let n = NoteStore.shared.createFrom(title: title, pdf: doc)
                             NoteStore.shared.update(n.id) { $0.folder = folder }
                             finish(folder.isEmpty ? "已存到「笔记」" : "已存到「\(NoteStore.leaf(folder))」")
-                        } label: { Label("导入", systemImage: "square.and.arrow.down") }.bold()
+                        } label: { Label("导入", systemImage: "square.and.arrow.down") }.cwBold()
                     }
                 } else {
                 Section("导入到") {

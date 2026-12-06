@@ -60,7 +60,7 @@ struct ZhSetsView: View {
                             }
                         }
                         CWLink(value: Route.mathQuiz(.custom(["\(chapterID):\(code)"], max(1, min(n, total)), true))) {
-                            Label("開始 \(ZhSec.name(code)) 測驗", systemImage: "play.fill").bold()
+                            Label("開始 \(ZhSec.name(code)) 測驗", systemImage: "play.fill").cwBold()
                         }
                     } header: {
                         Text("\(ZhSec.name(code)) · \(total) 題")
@@ -147,7 +147,7 @@ struct ZhCustomSection: View {
             }
             .listRowBackground(Color.cardBackground)
             CWLink(value: Route.mathQuiz(.custom(entries, max(1, min(n, max(available, 1))), true))) {
-                Label("開始", systemImage: "play.fill").bold()
+                Label("開始", systemImage: "play.fill").cwBold()
             }
             .disabled(entries.isEmpty)
             .listRowBackground(Color.cardBackground)

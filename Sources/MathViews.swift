@@ -318,11 +318,8 @@ struct MathBookView: View {
             .navigationTitle(T(b.name, b.nameZh))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                if selecting {
-                    ToolbarItem(placement: .confirmationAction) { Button(T("Done", "完成")) { withAnimation { selecting = false } }.bold() }
-                } else {
-                    ToolbarItem(placement: .primaryAction) { Button(T("Select", "选择")) { withAnimation { selecting = true } } }
-                }
+                ToolbarItem(placement: .confirmationAction) { if selecting { Button(T("Done", "完成")) { withAnimation { selecting = false } }.cwBold() } }
+                ToolbarItem(placement: .primaryAction) { if !selecting { Button(T("Select", "选择")) { withAnimation { selecting = true } } } }
             }
         } else {
             ContentUnavailableView(T("Not found", "找不到"), systemImage: "questionmark")
@@ -642,13 +639,13 @@ struct MathItemView: View {
             .navigationTitle(it.l)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                if !c.isZh {
                 ToolbarItem(placement: .primaryAction) {
+                    if !c.isZh {
                     Button { withAnimation { splitOn.toggle() } } label: {
                         Image(systemName: splitOn ? "rectangle.split.2x1.fill" : "rectangle.split.2x1")
                     }
                     .accessibilityLabel(T("Split", "分屏"))
-                }
+                    }
                 }
             }
             .deepSeek(dsContext(c, it, split: split))

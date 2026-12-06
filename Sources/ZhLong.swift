@@ -110,7 +110,7 @@ struct ZhLongSetView: View {
                 Button { withAnimation { splitOn.toggle() } } label: { Image(systemName: splitOn ? "rectangle.split.2x1.fill" : "rectangle.split.2x1") }
             }
             ToolbarItem(placement: .confirmationAction) {
-                if review { Button(T("Done", "結算")) { confirmDone = true }.bold() }
+                if review { Button(T("Done", "結算")) { confirmDone = true }.cwBold() }
                 else { Button(T("Submit", "交卷")) { confirmHandIn = true } }
             }
         }

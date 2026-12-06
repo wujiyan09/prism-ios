@@ -401,14 +401,12 @@ struct DailyRunner: View {
         .navigationTitle(navTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if let d = store.loaded[date] {
-                if d.scratch ?? false {
-                    ToolbarItem(placement: .primaryAction) {
+            ToolbarItem(placement: .primaryAction) {
+                if let d = store.loaded[date], d.scratch ?? false {
                         Button { withAnimation { splitOn.toggle() } } label: {
                             Image(systemName: splitOn ? "rectangle.split.2x1.fill" : "rectangle.split.2x1")
                         }
                         .accessibilityLabel(T("Split", "分屏"))
-                    }
                 }
             }
         }

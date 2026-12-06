@@ -763,3 +763,11 @@ struct ViewThatFits<Wide: View, Compact: View>: View {
         }
     }
 }
+
+extension ToolbarItemPlacement {
+    /// .secondaryAction（iOS 16）；iOS 15 放在导航栏右侧。
+    static var cwSecondaryAction: ToolbarItemPlacement {
+        if #available(iOS 16.0, *) { return .secondaryAction }
+        return .navigationBarTrailing
+    }
+}

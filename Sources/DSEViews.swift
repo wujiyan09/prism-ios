@@ -131,7 +131,7 @@ struct YearView: View {
                     if st.done {
                         Button(T("Clear answers", "清空答案"), role: .destructive) { confirmClear = true }
                     } else {
-                        Button(T("Submit answer sheet", "提交答题纸")) { submit(Y) }.bold()
+                        Button(T("Submit answer sheet", "提交答题纸")) { submit(Y) }.cwBold()
                     }
                 }
                 .listRowBackground(Color.cardBackground)

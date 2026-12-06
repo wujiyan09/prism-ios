@@ -57,13 +57,11 @@ struct PDFPage: View {
         .noteRecent(.pdf(url.absoluteString, title), title, "PDF")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if doc != nil {
-                ToolbarItem(placement: .primaryAction) { InkToggle(on: $inkOn) }
-                ToolbarItem(placement: .primaryAction) { PadButton() }
+                ToolbarItem(placement: .primaryAction) { if doc != nil { InkToggle(on: $inkOn) } }
+                ToolbarItem(placement: .primaryAction) { if doc != nil { PadButton() } }
                 ToolbarItem(placement: .primaryAction) {
-                    Button { share = ShareItem(url: file) } label: { Label(T("Share", "分享"), systemImage: "square.and.arrow.up") }
+                    if doc != nil { Button { share = ShareItem(url: file) } label: { Label(T("Share", "分享"), systemImage: "square.and.arrow.up") } }
                 }
-            }
         }
         .sheet(item: $share) { s in WithPerceptionTracking { RangeShareSheet(url: s.url, current: pageIndex) 
 }}
@@ -286,8 +284,10 @@ struct PDFKitView: UIViewRepresentable {
             ink.noteKeys = noteKeys
             ink.reset(key: inkKey, title: inkTitle)
             context.coordinator.inkTitle = inkTitle
-            v.pageOverlayViewProvider = ink
-            v.isInMarkupMode = true
+            if #available(iOS 16.0, *) {
+                v.pageOverlayViewProvider = ink
+                v.isInMarkupMode = true
+            }
             let co = context.coordinator
             co.inkKey = inkKey; co.channels = noteKeys; co.owner = "note-" + nid; co.inkRef = ink
             co.vpObs = NotificationCenter.default.addObserver(forName: .padViewport, object: nil, queue: .main) { [weak co] n in
@@ -349,8 +349,10 @@ struct PDFKitView: UIViewRepresentable {
                 mb.leadingAnchor.constraint(equalTo: v.safeAreaLayoutGuide.leadingAnchor, constant: 16),
                 mb.bottomAnchor.constraint(equalTo: v.safeAreaLayoutGuide.bottomAnchor, constant: -16)
             ])
-            v.pageOverlayViewProvider = ink
-            v.isInMarkupMode = true
+            if #available(iOS 16.0, *) {
+                v.pageOverlayViewProvider = ink
+                v.isInMarkupMode = true
+            }
             let src = PadSources.pdf(doc, key: inkKey, title: inkTitle)
             context.coordinator.owner = src.owner
             let co = context.coordinator
@@ -398,7 +400,7 @@ struct PDFKitView: UIViewRepresentable {
         return v
     }
     static func dismantleUIView(_ v: PDFView, coordinator: Coord) {
-        (v.pageOverlayViewProvider as? InkProvider)?.flushAll()   // closing: write only pages that changed, off-main
+        if #available(iOS 16.0, *) { (v.pageOverlayViewProvider as? InkProvider)?.flushAll() }   // closing: write only pages that changed, off-main
         if !coordinator.owner.isEmpty { PadHub.shared.deactivate(coordinator.owner) }
     }
     func updateUIView(_ v: PDFView, context: Context) {

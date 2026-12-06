@@ -142,7 +142,7 @@ struct BookRow: View {
                 .font(.headline.monospaced())
                 .foregroundStyle(.white)
                 .frame(width: 44, height: 44)
-                .background((book.elective ? Color.purple : Color.blue).gradient, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .background((book.elective ? Color.purple : Color.blue).cwGradient, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             VStack(alignment: .leading, spacing: 4) {
                 Text(book.name).font(.body)
                 Text(T("\(n)/\(book.chapters.count) chapters learned", "已学 \(n)/\(book.chapters.count) 章")).font(.caption).foregroundStyle(.secondary)
@@ -202,15 +202,11 @@ struct BookChaptersView: View {
             .navigationTitle("\(b.id) · \(b.name)")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                if selecting {
-                    ToolbarItem(placement: .confirmationAction) { Button(T("Done", "完成")) { withAnimation { selecting = false } }.bold() }
-                } else {
-                    ToolbarItem(placement: .primaryAction) { Button(T("Select", "选择")) { withAnimation { selecting = true } } }
-                }
-                if !selecting {
-                    ToolbarItem(placement: .primaryAction) { FilterMenu(part: $part, status: $status, showPart: false) }
-                } else {
+                ToolbarItem(placement: .confirmationAction) { if selecting { Button(T("Done", "完成")) { withAnimation { selecting = false } }.cwBold() } }
+                ToolbarItem(placement: .primaryAction) { if !selecting { Button(T("Select", "选择")) { withAnimation { selecting = true } } } }
+                    ToolbarItem(placement: .primaryAction) { if !selecting { FilterMenu(part: $part, status: $status, showPart: false) } }
                     ToolbarItemGroup(placement: .bottomBar) {
+                        if selecting {
                         let all = b.chapters.allSatisfy { prog.learned.contains($0.id) }
                         Button(all ? T("Unmark all", "全部取消") : T("Mark all learned", "全部标为已学")) {
                             for c in b.chapters { if all { prog.learned.remove(c.id) } else { prog.learned.insert(c.id) } }
@@ -218,8 +214,8 @@ struct BookChaptersView: View {
                         Spacer()
                         Text(T("\(b.chapters.filter { prog.learned.contains($0.id) }.count) learned", "已学 \(b.chapters.filter { prog.learned.contains($0.id) }.count) 章"))
                             .font(.footnote).foregroundStyle(.secondary)
+                        }
                     }
-                }
             }
         } else {
             ContentUnavailableView(T("Not found", "找不到"), systemImage: "questionmark")

@@ -221,16 +221,16 @@ struct SessionView: View {
                     }
                     .keyboardShortcut(.cancelAction)
                 }
-                if !session.submitted {
-                    ToolbarItem(placement: .primaryAction) {
+
+                    ToolbarItem(placement: .primaryAction) { if !session.submitted {
                         Button { withAnimation { splitOn.toggle() } } label: { Image(systemName: splitOn ? "rectangle.split.2x1.fill" : "rectangle.split.2x1") }
                             .accessibilityLabel(T("Scratch paper", "草稿纸"))
-                    }
-                    ToolbarItem(placement: .principal) { jumpMenu }
-                    ToolbarItem(placement: .confirmationAction) {
+                    } }
+                    ToolbarItem(placement: .principal) { if !session.submitted { jumpMenu } }
+                    ToolbarItem(placement: .confirmationAction) { if !session.submitted {
                         Button(T("Submit", "交卷")) { trySubmit() }
-                    }
-                }
+                    } }
+                
             }
             .confirmationDialog(T("Quit without submitting?", "不交卷直接退出？"), isPresented: $confirmQuit, titleVisibility: .visible) {
                 Button(T("Quit", "退出"), role: .destructive) { scene.session = nil }
@@ -245,8 +245,8 @@ struct SessionView: View {
         .keyPager(actions)
         .padMC("ict-\(session.index)", count: padMCCount, selected: session.submitted ? nil : session.mc[session.index], pick: { j in actions.choose?(j) })
         .hardTopEdge()
-        .cwOnArrowKey(.left) { guard !typing, !session.submitted else { return .ignored }; go(-1); return .handled }
-        .cwOnArrowKey(.right) { guard !typing, !session.submitted else { return .ignored }; go(1); return .handled }
+        .cwOnArrowKey(.left) { guard !typing, !session.submitted else { return false }; go(-1); return true }
+        .cwOnArrowKey(.right) { guard !typing, !session.submitted else { return false }; go(1); return true }
     
 }}
 
@@ -362,7 +362,7 @@ struct OptionRow: View {
                 Image(systemName: mark ? "checkmark.circle.fill" : "xmark.circle.fill")
                     .foregroundStyle(mark ? Color.good : Color.bad)
             } else if selected {
-                Image(systemName: "checkmark").bold().foregroundStyle(Color.accentColor)
+                Image(systemName: "checkmark").cwBold().foregroundStyle(Color.accentColor)
             }
         }
         .padding(.horizontal, 14).padding(.vertical, 12)
@@ -588,8 +588,8 @@ struct ZoomImage: View {
                     .frame(width: 700 * scale * pinch)
             }
             .softEdges()
-            .gesture(MagnifyGesture().updating($pinch) { v, s, _ in s = v.magnification }
-                .onEnded { v in scale = min(4, max(0.5, scale * v.magnification)) })
+            .gesture(MagnificationGesture().updating($pinch) { v, s, _ in s = v }
+                .onEnded { v in scale = min(4, max(0.5, scale * v)) })
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("OK") { dismiss() } } }
         }
     

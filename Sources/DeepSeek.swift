@@ -1290,6 +1290,7 @@ struct DSInput: UIViewRepresentable {
         (v.viewWithTag(77))?.isHidden = !v.text.isEmpty
         if focused && !v.isFirstResponder && v.window != nil { DispatchQueue.main.async { DSInput.holding = true; v.becomeFirstResponder() } }
     }
+    @available(iOS 16.0, *)
     func sizeThatFits(_ p: ProposedViewSize, uiView v: UITextView, context: Context) -> CGSize? {
         let w = p.width ?? 300
         let h = v.sizeThatFits(CGSize(width: w, height: .greatestFiniteMagnitude)).height

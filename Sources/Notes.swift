@@ -545,15 +545,10 @@ struct NotesLibraryView: View {
         ToolbarItem(placement: .primaryAction) {
             FileViewOptions(mode: $viewMode, sort: $sortKey, grouped: $grouped, sorts: [("date", "修改日期"), ("created", "创建日期"), ("name", "名称"), ("size", "大小（页数）")])
         }
-        if edit == .active {
-            ToolbarItem(placement: .confirmationAction) { Button("完成") { withAnimation { edit = .inactive; selection = [] } }.bold() }
-        } else {
-            ToolbarItem(placement: .primaryAction) { Button { field = ""; newFolder = true } label: { Label("新建文件夹", systemImage: "folder.badge.plus") } }
-            ToolbarItem(placement: .primaryAction) { Button("选择") { withAnimation { edit = .active; selection = [] } }.foregroundStyle(.primary) }
-        }
-        if edit == .active && !selection.isEmpty {
-            ToolbarItem(placement: .bottomBar) { Button("删除 \(selection.count) 份", role: .destructive) { confirm = Array(selection) } }
-        }
+        ToolbarItem(placement: .confirmationAction) { if edit == .active { Button("完成") { withAnimation { edit = .inactive; selection = [] } }.cwBold() } }
+        ToolbarItem(placement: .primaryAction) { if edit != .active { Button { field = ""; newFolder = true } label: { Label("新建文件夹", systemImage: "folder.badge.plus") } } }
+        ToolbarItem(placement: .primaryAction) { if edit != .active { Button("选择") { withAnimation { edit = .active; selection = [] } }.foregroundStyle(.primary) } }
+        ToolbarItem(placement: .bottomBar) { if edit == .active && !selection.isEmpty { Button("删除 \(selection.count) 份", role: .destructive) { confirm = Array(selection) } } }
     }
 
     private var core: some View {
@@ -663,7 +658,7 @@ struct NoteNewSheet: View {
                 Button("新建") {
                     let n = NoteStore.shared.createBlank(title: title.isEmpty ? "笔记" : title, style: style, size: letter ? [612, 792] : [595, 842], pages: pages)
                     done(n.id)
-                }.bold()
+                }.cwBold()
             }
         }
     
@@ -1265,7 +1260,7 @@ struct NoteTextEditor: View {
                         for p in d.pages.indices { if let i = d.pages[p].items.firstIndex(where: { $0.id == item.id }) { d.pages[p].items[i].text = text } }
                     }
                     dismiss()
-                }.bold()
+                }.cwBold()
             }
         }
         .onAppear { text = item.text ?? "" }

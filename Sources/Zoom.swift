@@ -26,7 +26,7 @@ struct ZoomScroll<Content: View>: UIViewRepresentable {
         sv.delegate = context.coordinator
         let host = UIHostingController(rootView: content())
         host.view.backgroundColor = .clear
-        host.safeAreaRegions = []
+        if #available(iOS 16.4, *) { host.safeAreaRegions = [] }
         host.view.frame = CGRect(origin: .zero, size: size)
         sv.addSubview(host.view)
         sv.contentSize = size

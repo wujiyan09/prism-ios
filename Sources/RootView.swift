@@ -158,11 +158,10 @@ struct RootView: View {
             .environment(\.editMode, $sidebarEditing)
             .transition(.opacity)
             .toolbar {
-                if sidebarEditing.isEditing {
-                    ToolbarItem(placement: .confirmationAction) {
+                    ToolbarItem(placement: .confirmationAction) { if sidebarEditing.isEditing {
                         Button(T("Done", "完成")) { withAnimation { sidebarEditing = .inactive } }
-                    }
-                }
+                    } }
+                
             }
             }
           }

@@ -184,26 +184,26 @@ struct PPSchoolPaper: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) { InkToggle(on: $inkOn) }
             ToolbarItem(placement: .primaryAction) { PadButton() }
-            if review, !info.ms.isEmpty, !info.p.isEmpty {
-                ToolbarItem(placement: .principal) {
+
+                ToolbarItem(placement: .principal) { if review, !info.ms.isEmpty, !info.p.isEmpty {
                     Picker("", selection: $showMS) {
                         Text(T("Paper", "试卷")).tag(false)
                         Text(T("Marking scheme", "评分标准")).tag(true)
                     }.pickerStyle(.segmented).frame(width: 220)
-                }
-            }
+                } }
+            
             ToolbarItem(placement: .primaryAction) {
                 Button { withAnimation { splitOn.toggle() } } label: { Image(systemName: splitOn ? "rectangle.split.2x1.fill" : "rectangle.split.2x1") }
             }
-            if !info.p.isEmpty {
-                ToolbarItem(placement: .confirmationAction) {
+
+                ToolbarItem(placement: .confirmationAction) { if !info.p.isEmpty {
                     if ReviewStore.shared.inReview(sheet) {
-                        Button(T("Done", "完成")) { confirmDone = true }.bold()
+                        Button(T("Done", "完成")) { confirmDone = true }.cwBold()
                     } else {
                         Button(T("Submit", "交卷")) { confirmHandIn = true }
                     }
-                }
-            }
+                } }
+            
         }
         .noteRecent(.mathPaper(info.id), title, "学校卷")
         .padSubmit(!info.p.isEmpty && !ReviewStore.shared.inReview(sheet)) { ReviewStore.shared.handIn(sheet, title: T("School paper · ", "学校卷 · ") + title, route: "paper:" + info.id); showMS = true }
@@ -299,7 +299,7 @@ struct PPSetView: View {
                 Button { withAnimation { splitOn.toggle() } } label: { Image(systemName: splitOn ? "rectangle.split.2x1.fill" : "rectangle.split.2x1") }
             }
             ToolbarItem(placement: .confirmationAction) {
-                if review { Button(T("Done", "完成")) { confirmDone = true }.bold() }
+                if review { Button(T("Done", "完成")) { confirmDone = true }.cwBold() }
                 else { Button(T("Submit", "交卷")) { confirmHandIn = true } }
             }
         }

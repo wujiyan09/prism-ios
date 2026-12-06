@@ -299,16 +299,16 @@ struct ImportLibraryView: View {
                     }
                 } label: { Image(systemName: "plus") }
             }
-            if edit == .active {
-                ToolbarItem(placement: .confirmationAction) { Button("完成") { withAnimation { edit = .inactive; selection = [] } }.bold() }
-            } else {
-                ToolbarItem(placement: .primaryAction) { Button("选择") { withAnimation { edit = .active; selection = [] } }.foregroundStyle(.primary) }
-            }
-            if edit == .active && !selection.isEmpty {
-                ToolbarItem(placement: .bottomBar) {
+
+                ToolbarItem(placement: .confirmationAction) { if edit == .active { Button("完成") { withAnimation { edit = .inactive; selection = [] } }.cwBold() } }
+            
+                ToolbarItem(placement: .primaryAction) { if !(edit == .active) { Button("选择") { withAnimation { edit = .active; selection = [] } }.foregroundStyle(.primary) } }
+            
+
+                ToolbarItem(placement: .bottomBar) { if edit == .active && !selection.isEmpty {
                     Button("删除 \(selection.count) 份", role: .destructive) { confirm = Array(selection) }
-                }
-            }
+                } }
+            
         }
         .confirmationDialog("删除 \(confirm.count) 份试卷？试卷、评分标准、手写和答题记录都会从这台设备删除。", isPresented: Binding(get: { !confirm.isEmpty }, set: { if !$0 { confirm = [] } }), titleVisibility: .visible) {
             Button("删除", role: .destructive) { confirm.forEach { store.delete($0) }; confirm = []; selection = [] }
@@ -607,7 +607,7 @@ struct ImportNewSheet: View {
         .toolbar {
             ToolbarItem(placement: .cancellationAction) { Button("取消") { close() } }
             ToolbarItem(placement: .confirmationAction) {
-                Button("导入") { _ = ImportStore.shared.create(name: name.isEmpty ? "导入的试卷" : name, subject: subject, chapters: chapters, pdf: doc); close() }.bold()
+                Button("导入") { _ = ImportStore.shared.create(name: name.isEmpty ? "导入的试卷" : name, subject: subject, chapters: chapters, pdf: doc); close() }.cwBold()
             }
         }
     
@@ -849,15 +849,17 @@ struct ImportPaperView: View {
     // MARK: toolbar
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
-        if let p {
             ToolbarItem(placement: .principal) {
+                if let p {
                 Picker("", selection: Binding(get: { p.mode }, set: { v in update { $0.mode = v } })) {
                     Text("直接做在上面").tag("ink")
                     Text("AI 答题卡").tag("cards")
                 }
                 .pickerStyle(.segmented).frame(width: 240)
+                }
             }
             ToolbarItemGroup(placement: .primaryAction) {
+                if let p {
                 if p.mode == "ink" {
                     InkToggle(on: $inkOn)
                     PadButton()
@@ -888,13 +890,15 @@ struct ImportPaperView: View {
                         Button { share = ImpExport.bundle(id).map { ShareItem(url: $0) } } label: { Label("完整导出包（可再导入）", systemImage: "shippingbox") }
                     }
                 } label: { Image(systemName: "ellipsis.circle") }
+                }
             }
             ToolbarItem(placement: .confirmationAction) {
+                if let p {
                 if !p.submitted { Button("交卷") { confirmSubmit = true } }
-                else if p.mode == "ink" && p.qs.isEmpty { Button("评分") { showMark = true }.bold() }
-                else { Button(p.settled ? "重新结算" : "结算") { confirmSettle = true }.bold() }
+                else if p.mode == "ink" && p.qs.isEmpty { Button("评分") { showMark = true }.cwBold() }
+                else { Button(p.settled ? "重新结算" : "结算") { confirmSettle = true }.cwBold() }
+                }
             }
-        }
     }
 
     private var settleSummary: String {
@@ -1230,7 +1234,7 @@ struct ImportEditSheet: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) { EditButton().tint(.primary).foregroundStyle(.primary) }
-            ToolbarItem(placement: .confirmationAction) { Button("完成") { dismiss() }.bold() }
+            ToolbarItem(placement: .confirmationAction) { Button("完成") { dismiss() }.cwBold() }
             ToolbarItem(placement: .bottomBar) {
                 Button { mutate { $0.qs.append(ImpQ(page: $0.qs.last?.page ?? 0, n: "\($0.qs.count + 1)", text: "")) } } label: { Label("加一题", systemImage: "plus") }
             }
@@ -1325,7 +1329,7 @@ struct ImportInkMarkSheet: View {
                     mutate { $0.score = $0.manualScore; $0.total = $0.manualTotal; $0.settled = $0.manualScore != nil }
                     Task { await SyncManager.shared.sync() }
                     dismiss()
-                }.bold().disabled(p?.manualScore == nil)
+                }.cwBold().disabled(p?.manualScore == nil)
             }
             .listRowBackground(Color.cardBackground)
         }

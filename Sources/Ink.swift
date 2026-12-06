@@ -126,7 +126,7 @@ enum PDFInk {
     static func deleteAll() { try? FileManager.default.removeItem(at: root) }
 }
 
-final class InkProvider: NSObject, PDFPageOverlayViewProvider, InkCanvasDelegate {
+final class InkProvider: NSObject, InkCanvasDelegate {
     var key = ""
     /// Notes shown as a PDF: page i's ink lives under its own note key (page 0), pad channel "note:<key>".
     /// The display PDF's pages are NoteRender.logicalWidth wide, so ink coordinates are the same as before.
@@ -371,3 +371,6 @@ enum DataMigration {
         } catch { NSLog("DataMigration backup failed: \(error)") }   // not marked done: retried next launch
     }
 }
+
+@available(iOS 16.0, *)
+extension InkProvider: PDFPageOverlayViewProvider {}

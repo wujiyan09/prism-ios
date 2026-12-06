@@ -72,7 +72,7 @@ struct QuizBuilderView: View {
             Section {
                 Button { build() } label: {
                     Label(T("Generate", "生成测验"), systemImage: "sparkles.rectangle.stack")
-                        .frame(maxWidth: .infinity).bold()
+                        .frame(maxWidth: .infinity).cwBold()
                 }
                 .keyboardShortcut(.return, modifiers: .command)
                 let wrong = prog.wrongMC(in: lib)
@@ -203,7 +203,7 @@ struct ChapterPickerView: View {
                                             .accessibilityLabel(T("Learned", "已学"))
                                     }
                                     Spacer()
-                                    if prog.quiz.scope.contains(v) { Image(systemName: "checkmark").foregroundStyle(Color.accentColor).bold() }
+                                    if prog.quiz.scope.contains(v) { Image(systemName: "checkmark").foregroundStyle(Color.accentColor).cwBold() }
                                 }
                             }
                             .accessibilityAddTraits(prog.quiz.scope.contains(v) ? .isSelected : [])
@@ -233,7 +233,7 @@ struct ChapterPickerView: View {
         .navigationTitle(T("Chapters", "章节"))
         .toolbar {
             ToolbarItem(placement: .primaryAction) { FilterMenu(part: $part, status: $status) }
-            ToolbarItem(placement: .secondaryAction) {
+            ToolbarItem(placement: .cwSecondaryAction) {
                 Button(T("Clear", "清除")) { prog.quiz.scope.removeAll { $0.hasPrefix("c:") } }
             }
         }
