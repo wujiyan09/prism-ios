@@ -514,8 +514,8 @@ struct CardPagerView: View {
             .cwFocusable()
             .cwFocusEffectDisabled()
             .focused($focused)
-            .cwOnArrowKey(.left) { if i > 0 { index = i - 1 }; return .handled }
-            .cwOnArrowKey(.right) { if i < c.cards.count - 1 { index = i + 1 }; return .handled }
+            .cwOnArrowKey(.left) { if i > 0 { index = i - 1 }; return true }
+            .cwOnArrowKey(.right) { if i < c.cards.count - 1 { index = i + 1 }; return true }
             .focusedSceneValue(\.pager, PagerActions(prev: i > 0 ? { index = i - 1 } : nil,
                                                        next: i < c.cards.count - 1 ? { index = i + 1 } : nil))
             .keyPager(PagerActions(prev: i > 0 ? { index = i - 1 } : nil,
