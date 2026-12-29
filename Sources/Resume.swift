@@ -241,6 +241,7 @@ struct RecentActivityView: View {
         case "ict": return "desktopcomputer"
         case "math": return "function"
         case "chem": return "flask"
+        case "phy": return "atom"
         case "zh": return "character.book.closed"
         case "daily": return "pencil.and.list.clipboard"
         case "notes": return "note.text"
@@ -252,6 +253,7 @@ struct RecentActivityView: View {
         case "ict": return .blue
         case "math": return .indigo
         case "chem": return .green
+        case "phy": return .orange
         case "zh": return .red
         case "daily": return .pink
         case "notes": return .yellow

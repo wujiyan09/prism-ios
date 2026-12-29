@@ -24,7 +24,9 @@ struct Subject: Identifiable, Hashable {
 
     static let chem = Subject(id: "chem", name: "Chemistry", nameZh: "化学", icon: "flask", base: "", cacheName: "math", bundled: true)
 
-    static let all: [Subject] = [.ict, .math, .zh, .chem]
+    static let phy = Subject(id: "phy", name: "Physics", nameZh: "物理", icon: "atom", base: "", cacheName: "math", bundled: true)
+
+    static let all: [Subject] = [.ict, .math, .zh, .chem, .phy]
     static func find(_ id: String) -> Subject { all.first { $0.id == id } ?? .ict }
 
     /// Subjects in the order Sam chose (Settings / Edit on the subject list).

@@ -58,7 +58,7 @@ final class RecentStore {
     /// Which subject a target belongs to (nil = not subject-specific).
     static func subject(of t: RecentTarget) -> String? {
         func m(_ chapterID: String) -> String {
-            MathLibrary.shared.chapter(chapterID)?.subjectID ?? (chapterID.hasPrefix("z-") ? "zh" : (chapterID.hasPrefix("c-") ? "chem" : "math"))
+            MathLibrary.shared.chapter(chapterID)?.subjectID ?? (chapterID.hasPrefix("z-") ? "zh" : (chapterID.hasPrefix("c-") ? "chem" : (chapterID.hasPrefix("p-") ? "phy" : "math")))
         }
         switch t {
         case .cards, .chapter, .practical, .year, .paper2: return "ict"

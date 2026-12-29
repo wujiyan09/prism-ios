@@ -94,8 +94,10 @@ struct MChapter: Codable, Hashable, Identifiable {
     /// Chinese 範文 chapters have no chapter number in their title.
     var isZh: Bool { id.hasPrefix("z-") }
     var isChem: Bool { id.hasPrefix("c-") }
-    /// Subject id for DeepSeek / recents ("math", "zh", "chem").
-    var subjectID: String { isZh ? "zh" : (isChem ? "chem" : "math") }
+    /// Physics chapters ship inside the app (Resources/physics/p-*.json).
+    var isPhy: Bool { id.hasPrefix("p-") }
+    /// Subject id for DeepSeek / recents ("math", "zh", "chem", "phy").
+    var subjectID: String { isZh ? "zh" : (isChem ? "chem" : (isPhy ? "phy" : "math")) }
     var label: String { isZh ? t : "Ch\(n) \(t)" }
     var examples: [MItem] { items.filter { !$0.isPractice } }
     var practice: [MItem] { items.filter { $0.isPractice } }
@@ -121,6 +123,7 @@ final class MathLibrary {
     private var loaded: Set<String> = []
     init() { reload() }
     func reload() {
+        let phy = Self.physicsBooks()
         if let u = MathContent.shared.local("math.json"), let d = try? Data(contentsOf: u), let f = try? JSONDecoder().decode(MFile.self, from: d) {
             var all = f.books
             // Chinese 範文 share the same content pipeline (zh.json + ch/z-*.json + mc/z-*.json).
@@ -131,13 +134,26 @@ final class MathLibrary {
             if let cu = MathContent.shared.local("chem.json"), let cd = try? Data(contentsOf: cu), let cf = try? JSONDecoder().decode(MFile.self, from: cd) {
                 all += cf.books.map { var b = $0; b.subj = "chem"; return b }
             }
-            books = all
+            books = all + phy
             let l = loaded; loaded = []
             for g in l { reloadChapter(g) }
+        } else if !phy.isEmpty {
+            books = phy
         }
+    }
+    /// Physics (Book 3 Wave Motion): one bundled JSON per chapter, cards and items inline.
+    static func physicsBooks() -> [MBook] {
+        let chs: [MChapter] = (1...40).compactMap { n in
+            guard let u = Bundle.main.url(forResource: "p-\(n)", withExtension: "json", subdirectory: "physics")
+                    ?? Bundle.main.url(forResource: "p-\(n)", withExtension: "json"),
+                  let d = try? Data(contentsOf: u) else { return nil }
+            return try? JSONDecoder().decode(MChapter.self, from: d)
+        }
+        return chs.isEmpty ? [] : [MBook(id: "phy-b3", name: "Book 3 Wave Motion", nameZh: "Book 3 波动", chs: chs, subj: "phy")]
     }
     func isLoaded(_ id: String) -> Bool { loaded.contains(id) }
     func reloadChapter(_ id: String) {
+        if id.hasPrefix("p-") { loaded.insert(id); return }
         guard let u = MathContent.shared.local("ch/\(id).json"), let d = try? Data(contentsOf: u),
               let body = try? JSONDecoder().decode(MChapterBody.self, from: d) else { return }
         for bi in books.indices {
@@ -150,6 +166,7 @@ final class MathLibrary {
         loaded.insert(id)
     }
     func unloadChapter(_ id: String) {
+        if id.hasPrefix("p-") { return }
         for bi in books.indices {
             if let ci = books[bi].chs.firstIndex(where: { $0.id == id }) {
                 books[bi].chs[ci].cards = []; books[bi].chs[ci].items = []; books[bi].chs[ci].ki = []
@@ -162,6 +179,7 @@ final class MathLibrary {
         switch subj {
         case "zh": return T("Chinese", "中文")
         case "chem": return T("Chemistry", "化学")
+        case "phy": return T("Physics", "物理")
         default: return T("Maths", "数学")
         }
     }

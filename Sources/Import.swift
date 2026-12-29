@@ -566,6 +566,7 @@ struct ImportNewSheet: View {
         case "math": return MathLibrary.shared.chapters("math").map { ($0.id, $0.label) }
         case "zh": return MathLibrary.shared.chapters("zh").map { ($0.id, $0.t) }
         case "chem": return MathLibrary.shared.chapters("chem").map { ($0.id, $0.label) }
+        case "phy": return MathLibrary.shared.chapters("phy").map { ($0.id, $0.label) }
         default: return []
         }
     }

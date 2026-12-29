@@ -126,6 +126,7 @@ struct RootView: View {
                         Text("ICT · \(lib.chapters.count) \(T("chapters", "章"))" + (dl < lib.chapters.count ? T(" · \(dl) downloaded", " · 已下载 \(dl)") : " · \(t.cards) \(T("cards", "卡")) · \(t.mc) MC") + " · \(lib.dseMC.count) DSE")
                         Text("\(T("Maths", "数学")) · \(m.chapters("math").count) \(T("chapters", "章")) · \(m.chapters("math").reduce(0) { $0 + $1.nCards }) \(T("cards", "卡")) · \(mmc) MC")
                         if !m.chapters("zh").isEmpty { Text("中文 · \(m.chapters("zh").count) 篇範文 · \(m.chapters("zh").reduce(0) { $0 + $1.sets.reduce(0) { $0 + $1.n } }) MC") }
+                        if !m.chapters("phy").isEmpty { Text("\(T("Physics", "物理")) · \(m.chapters("phy").count) \(T("chapters", "章")) · \(m.chapters("phy").reduce(0) { $0 + $1.nCards }) \(T("cards", "卡")) · \(m.chapters("phy").reduce(0) { $0 + $1.nPractice }) \(T("practice", "练习"))") }
                         if !m.chapters("chem").isEmpty { Text("\(T("Chemistry", "化学")) · \(m.chapters("chem").count) \(T("chapters", "章")) · \(m.chapters("chem").reduce(0) { $0 + $1.nCards }) \(T("cards", "卡")) · \(m.chapters("chem").reduce(0) { $0 + $1.sets.reduce(0) { $0 + $1.n } }) MC") }
                     }
                     }
@@ -221,6 +222,7 @@ struct RouteView: View {
         case .subject(.quiz, "chem"): MathQuizHome(subj: "chem")
         case .subject(.progress, "chem"): MathStatsView(subj: "chem")
         case .subject(.dse, "chem"): ChemPapersHome()
+        case .subject(.learn, "phy"): MathBookListView(subj: "phy")
         case .subject(let sec, _):
             switch sec {
             case .learn: BookListView()
@@ -261,7 +263,7 @@ struct SubjectListView: View {
     @State private var editing: EditMode = .inactive
     private var subjects: [Subject] {
         _ = orderRaw
-        return Subject.ordered.filter { section == .learn || section == .quiz || section == .progress || !$0.bundled || $0.id == "math" || $0.id == "chem" }
+        return Subject.ordered.filter { $0.id != "phy" || section == .learn }.filter { section == .learn || section == .quiz || section == .progress || !$0.bundled || $0.id == "math" || $0.id == "chem" }
     }
     var body: some View {
         List {
@@ -328,6 +330,10 @@ struct SubjectListView: View {
             if chs.isEmpty { return "範文未下载" }
             let n = chs.filter { prog.learned.contains($0.id) }.count
             return "\(chs.count) 篇範文 · 已學 \(n) 篇"
+        }
+        if sub.id == "phy" {
+            let chs = MathLibrary.shared.chapters("phy")
+            return T("\(chs.count) chapters · \(chs.reduce(0) { $0 + $1.nCards }) cards", "\(chs.count) 章 · \(chs.reduce(0) { $0 + $1.nCards }) 张卡")
         }
         if sub.id == "chem" {
             let chs = MathLibrary.shared.chapters("chem")

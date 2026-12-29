@@ -71,6 +71,7 @@ final class MathContent {
         return out
     }
     func isDownloaded(_ g: String) -> Bool {
+        if g.hasPrefix("p-") { return true }
         _ = revision
         guard let r = remote ?? localIndex else { return false }
         let files = r.files.filter { $0.value.g == g }
@@ -110,11 +111,12 @@ final class MathContent {
     }
 
     var hasMeta: Bool { local("math.json") != nil }
-    func isOnDisk(_ g: String) -> Bool { (remote ?? localIndex)?.files.contains { $0.value.g == g && local($0.key) != nil } ?? false }
+    func isOnDisk(_ g: String) -> Bool { g.hasPrefix("p-") || (remote ?? localIndex)?.files.contains { $0.value.g == g && local($0.key) != nil } ?? false }
 
     /// Make sure a chapter's files are on disk (downloads on first open).
     @MainActor
     func ensure(_ g: String) async {
+        if g.hasPrefix("p-") { return }   // physics ships inside the app
         used[g] = Date().timeIntervalSince1970
         if isDownloaded(g) && MathLibrary.shared.isLoaded(g) { return }
         // Already on disk (maybe an older version): show it right away, never a download screen; refresh quietly.
