@@ -523,7 +523,7 @@ struct DeepSeekEntry: ViewModifier {
                                 })
                                 .accessibilityLabel("调整宽度")
                         }
-                        .padding(8)
+                        .padding(.vertical, 8).padding(.trailing, 8).padding(.leading, 4)
                         .transition(.move(edge: .trailing).combined(with: .opacity))
                 }
             }
@@ -688,35 +688,21 @@ struct DeepSeekPanel: View {
         } label: { Label("选项", systemImage: "ellipsis.circle") }
     }
 
-    /// Toolbar buttons grouped in a single Liquid Glass capsule, like the system sidebar's toolbar.
-    @ViewBuilder private var dsToolbarCapsule: some View {
-        let row = HStack(spacing: 0) {
-            menu.labelStyle(.iconOnly).frame(width: 44, height: 44)
-            Button { close() } label: { Label("收起", systemImage: "sidebar.trailing").labelStyle(.iconOnly).frame(width: 44, height: 44) }
-        }
-        .font(.body.weight(.medium))
-        .buttonStyle(.borderless)
-        .padding(.horizontal, 2)
-        if #available(iOS 26.0, *) {
-            GlassEffectContainer { row.glassEffect(.regular.interactive(), in: .capsule) }
-        } else {
-            row.glassBackground(Capsule())
-        }
-    }
-
     var body: some View {
         Group {
             if embedded {
                 // Pinned column: no NavigationStack (it sits inside the screen's own stack).
-                // Same look as the left sidebar: toolbar buttons in one glass capsule, then a large title, no divider.
-                VStack(alignment: .leading, spacing: 0) {
-                    HStack(spacing: 0) {
+                VStack(spacing: 0) {
+                    HStack(spacing: 12) {
+                        Label("DeepSeek", systemImage: "sparkles").font(.headline).labelStyle(.titleAndIcon)
                         Spacer()
-                        dsToolbarCapsule
+                        menu.labelStyle(.iconOnly)
+                        Button { close() } label: { Label("收起", systemImage: "sidebar.trailing") }
+                            .labelStyle(.iconOnly)
                     }
-                    .padding(.horizontal, 12).padding(.top, 6)
-                    Text("DeepSeek").font(.largeTitle.bold()).lineLimit(1)
-                        .padding(.horizontal, 20).padding(.top, 2).padding(.bottom, 6)
+                    .glassButton().buttonBorderShape(.circle)
+                    .padding(.horizontal, 14).padding(.vertical, 8)
+                    Divider()
                     content
                 }
                 .sheet(isPresented: $showSettings) { NavigationStack { DeepSeekSettingsView() } }
