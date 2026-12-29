@@ -1,0 +1,750 @@
+{
+ "id": "p-18",
+ "n": 18,
+ "t": "Refraction of Light",
+ "book": "phy-b3",
+ "pdf": "",
+ "ki": [],
+ "sets": [],
+ "cards": [
+  {
+   "id": "p18-c001",
+   "sec": "18.1",
+   "st": "Refraction",
+   "k": "definition",
+   "t": "Refraction (折射)",
+   "s": "光从一种 medium 斜射入另一种 medium 时，传播方向在界面处改变，叫 refraction。同时通常还有一部分光被反射。",
+   "ex": "光照到玻璃窗：一部分反射（看到倒影），一部分穿过去。",
+   "rem": "原因：光在不同 medium 中速度不同。"
+  },
+  {
+   "id": "p18-c002",
+   "sec": "18.1",
+   "st": "Refraction",
+   "k": "definition",
+   "t": "Medium, refracted ray, angle of refraction (介质、折射线、折射角)",
+   "s": "光传播经过的物质叫 medium。进入第二种 medium 的光线是 refracted ray；它与 normal（法线）的夹角叫 angle of refraction。",
+   "rem": "入射角、折射角都从 normal 量起。"
+  },
+  {
+   "id": "p18-c003",
+   "sec": "18.1",
+   "st": "Refraction",
+   "k": "property",
+   "t": "Bending towards / away from the normal",
+   "s": "光**变慢** → 偏向 normal（折射角 < 入射角）；光**变快** → 偏离 normal（折射角 > 入射角）。",
+   "ex": "空气→玻璃：变慢，偏向 normal；玻璃→空气：变快，偏离 normal。",
+   "rem": "$v\\downarrow$ ⇒ towards normal；$v\\uparrow$ ⇒ away from normal"
+  },
+  {
+   "id": "p18-c004",
+   "sec": "18.1",
+   "st": "Refraction",
+   "k": "condition",
+   "t": "Normal incidence (垂直入射)",
+   "s": "光沿 normal 方向（入射角 0°）射到界面时，方向不变，但**速度仍然改变**。",
+   "wo": "“方向不变所以速度不变”是错的：速度照样变，只是不偏折。"
+  },
+  {
+   "id": "p18-c005",
+   "sec": "18.1",
+   "st": "Refraction",
+   "k": "property",
+   "t": "Degree of bending",
+   "s": "速度改变越大，偏折越厉害。光在 vacuum 中最快，在空气中只慢一点点，在其他任何 medium 中都更慢。",
+   "rem": "同一入射角下，折射角越小 ⇒ 该 medium 中光速越慢。"
+  },
+  {
+   "id": "p18-c006",
+   "sec": "18.1",
+   "st": "Refraction",
+   "k": "method-idea",
+   "t": "Memory aids: car on grass / lifeguard",
+   "s": "记方向的类比：车轮斜着从水泥地开进草地，先进草地的轮子先变慢，车头就转向 normal。救生员跑得比游得快，最省时路线是沙滩上多跑、水里少游——跟光的路径一样。"
+  },
+  {
+   "id": "p18-c007",
+   "sec": "18.1",
+   "st": "Refraction",
+   "k": "explanation",
+   "t": "Experiment: refraction phenomena",
+   "s": "实验：(A) 透过玻璃砖看书上的字，字好像被抬高；(B) 碗里的硬币刚好看不见，倒水后又能看见；(C) 筷子插进水里看起来折弯。结论：refraction 会改变物体的表观位置和形状，看到的是 virtual image（光线并非真的从像点发出）。"
+  },
+  {
+   "id": "p18-c008",
+   "sec": "18.1",
+   "st": "Refraction",
+   "k": "explanation",
+   "t": "Apparent depth (视深)",
+   "s": "水底物体发出的光在水→空气界面偏离 normal，眼睛沿折射光反向延长，看到的像比物体高。所以水池看起来比实际浅：real depth > apparent depth。",
+   "ex": "从正上方看时，像在物体正上方。",
+   "wo": "画光路时，进入眼睛的折射光要反向延长（虚线）到像点。"
+  },
+  {
+   "id": "p18-c009",
+   "sec": "18.1",
+   "st": "Refraction",
+   "k": "property",
+   "t": "Viewing from under water",
+   "s": "水下的人看水面以上的物体，物体看起来比实际**更远（更高）**。",
+   "ex": "在水下看站在池边的人，上半身显得更长。"
+  },
+  {
+   "id": "p18-c010",
+   "sec": "18.1",
+   "st": "Refraction",
+   "k": "explanation",
+   "t": "Distorted images: bent stick",
+   "s": "斜插入水的直棒看起来在水面处折弯，因为水下每一点的像都比实际位置高。水面不平静时，像会更扭曲。"
+  },
+  {
+   "id": "p18-c011",
+   "sec": "18.1",
+   "st": "Refraction",
+   "k": "explanation",
+   "t": "Sunset & archer fish",
+   "s": "日落时太阳看起来被压扁：下缘的光穿过更厚的大气，偏折更多，上下距离看起来变小。射水鱼要修正折射才能射中水面上的昆虫，所以常游到昆虫正下方瞄准。"
+  },
+  {
+   "id": "p18-c012",
+   "sec": "18.1",
+   "st": "Refraction",
+   "k": "definition",
+   "t": "Dispersion (色散)",
+   "s": "白光折射时分成各种颜色，叫 dispersion。原因：白光是多种色光的混合，它们进入 medium 后减速程度不同，偏折程度也不同。",
+   "rem": "violet 偏折最多（在玻璃中最慢），red 偏折最少（最快）。"
+  },
+  {
+   "id": "p18-c013",
+   "sec": "18.1",
+   "st": "Refraction",
+   "k": "common-mistake",
+   "t": "Colours in a vacuum",
+   "s": "不同色光在 vacuum 中速度**相同**（$c$），只在 medium 中不同。色散时各色光的 frequency 不变，变的是速度和 wavelength。",
+   "wo": "“red 在真空中比 violet 快”是错的。"
+  },
+  {
+   "id": "p18-c014",
+   "sec": "18.1",
+   "st": "Refraction",
+   "k": "link",
+   "t": "Rainbow (彩虹)",
+   "s": "彩虹是自然的 dispersion：阳光被水滴折射、反射再折射。每颗水滴只有一种颜色进入眼睛，不同方向来的颜色不同，形成彩色圆弧。副虹（较暗）是光在水滴内反射两次形成的。"
+  },
+  {
+   "id": "p18-c015",
+   "sec": "18.2",
+   "st": "Laws of refraction",
+   "k": "definition",
+   "t": "Refractive index n (折射率)",
+   "s": "某 medium 的 refractive index 等于光在 vacuum 中的速度与在该 medium 中速度之比。",
+   "ex": "水 $n\\approx1.33$，Perspex 1.50，钻石 2.42，空气 ≈ 1.0003（当 1）。",
+   "rem": "$$n=\\frac{c}{v},\\quad c=3\\times10^8\\ \\mathrm{m\\,s^{-1}}$$"
+  },
+  {
+   "id": "p18-c016",
+   "sec": "18.2",
+   "st": "Laws of refraction",
+   "k": "property",
+   "t": "n and light speed",
+   "s": "$n$ 与 $v$ 成反比：$n$ 越大，光在其中越慢。常见 $n$ 介于 1 到 2，$n\\ge1$（vacuum 为 1）。",
+   "wo": "$n$ 没有单位；$n<1$ 的普通材料不存在。"
+  },
+  {
+   "id": "p18-c017",
+   "sec": "18.2",
+   "st": "Laws of refraction",
+   "k": "definition",
+   "t": "Optically denser / less dense medium (光密 / 光疏介质)",
+   "s": "$n$ 较大（光较慢）的叫 optically denser medium；$n$ 较小（光较快）的叫 optically less dense medium。这是相对说法，与质量密度无关。",
+   "ex": "水相对空气是光密；水相对玻璃是光疏。"
+  },
+  {
+   "id": "p18-c018",
+   "sec": "18.2",
+   "st": "Laws of refraction",
+   "k": "link",
+   "t": "Testing edible oil",
+   "s": "食用油 $n$ 约 1.447–1.482，变质后 $n$ 会变。测 $n$ 是一种比闻味更客观的品质检测方法。"
+  },
+  {
+   "id": "p18-c019",
+   "sec": "18.2",
+   "st": "Laws of refraction",
+   "k": "property",
+   "t": "Laws of refraction (折射定律)",
+   "s": "1. 入射线、折射线和 normal 在同一平面上。\n2. $\\dfrac{\\sin\\theta_1}{\\sin\\theta_2}$ 为常数（Snell's law）。",
+   "rem": "空气/真空→medium：$\\dfrac{\\sin\\theta_1}{\\sin\\theta_2}=\\dfrac{c}{v}=n$，$\\theta_1$ 是空气中的角。"
+  },
+  {
+   "id": "p18-c020",
+   "sec": "18.2",
+   "st": "Laws of refraction",
+   "k": "method-idea",
+   "t": "Using Snell's law from air",
+   "s": "光从空气射入 medium：$\\sin\\theta_{air}=n\\sin\\theta$。同一入射角下，折射角越小 ⇒ $n$ 越大 ⇒ 光越慢。",
+   "wo": "代入时 $\\theta_1$ 必须是**空气中**那一侧的角。"
+  },
+  {
+   "id": "p18-c021",
+   "sec": "18.2",
+   "st": "Laws of refraction",
+   "k": "explanation",
+   "t": "Experiment: examining the laws of refraction",
+   "s": "把光线射向半圆玻璃砖**直边的圆心**，用量角器量 $\\theta_1$、$\\theta_2$，改变入射角重复，画 $\\sin\\theta_1$ 对 $\\sin\\theta_2$ 图。得一条过原点的直线 ⇒ $\\sin\\theta_1\\propto\\sin\\theta_2$，斜率 $=n$。",
+   "rem": "射向圆心：光沿半径出弧面，在弧面垂直入射不再偏折，只量一次折射。小角度时相对误差大，结果不准。"
+  },
+  {
+   "id": "p18-c022",
+   "sec": "18.2",
+   "st": "Laws of refraction",
+   "k": "graph-feature",
+   "t": "sin θ₁ – sin θ₂ graph",
+   "s": "$\\sin\\theta_1$（y）对 $\\sin\\theta_2$（x）：过原点直线，斜率 $=n$。$n$ 较小的 medium，斜率较小但仍过原点。若画 $\\theta_1$ 对 $\\theta_2$ 则**不是**直线。",
+   "wo": "画图要点：坐标轴标示、合适比例、用 × 标点、画 best-fit line，不要逐点连线。"
+  },
+  {
+   "id": "p18-c023",
+   "sec": "18.2",
+   "st": "Laws of refraction",
+   "k": "explanation",
+   "t": "Lateral displacement (侧移)",
+   "s": "光穿过平行玻璃砖：出射线与入射线**平行**，但横向错开一段距离 $d$。$d=\\dfrac{t}{\\cos\\alpha}\\sin(\\theta_1-\\alpha)$（$t$ 砖厚，$\\alpha$ 砖内折射角）。",
+   "rem": "$n$ 越大或砖越厚 ⇒ $d$ 越大。"
+  },
+  {
+   "id": "p18-c024",
+   "sec": "18.2",
+   "st": "Laws of refraction",
+   "k": "property",
+   "t": "General form of Snell's law",
+   "s": "$$n_1\\sin\\theta_1=n_2\\sin\\theta_2$$适用于任何两 medium 之间（不一定有空气）。",
+   "ex": "水 (1.33) → 玻璃 (1.50)：$1.33\\sin\\theta_1=1.50\\sin\\theta_2$。"
+  },
+  {
+   "id": "p18-c025",
+   "sec": "18.2",
+   "st": "Laws of refraction",
+   "k": "method-idea",
+   "t": "Parallel boundaries trick",
+   "s": "多层平行界面时，$n\\sin\\theta$ 在每层保持不变：$n_X\\sin\\theta_X=n_Y\\sin\\theta_Y=n_Z\\sin\\theta_Z$。最后一层的角只取决于第一层和最后一层，与中间层的 $n$ 无关。"
+  },
+  {
+   "id": "p18-c026",
+   "sec": "18.2",
+   "st": "Laws of refraction",
+   "k": "common-mistake",
+   "t": "Measure angles from the normal",
+   "s": "入射角、折射角都是与 **normal** 的夹角，不是与界面的夹角。题目给“与界面成 40°”，入射角是 50°。"
+  },
+  {
+   "id": "p18-c027",
+   "sec": "18.3",
+   "st": "Total internal reflection",
+   "k": "definition",
+   "t": "Critical angle θc (临界角)",
+   "s": "光从 medium 射向空气时，使折射角刚好为 90°（折射光贴着界面）的入射角，叫 critical angle。",
+   "rem": "$$\\sin\\theta_c=\\frac1n$$一般：$n_1\\sin\\theta_c=n_2$（$n_1>n_2$）"
+  },
+  {
+   "id": "p18-c028",
+   "sec": "18.3",
+   "st": "Total internal reflection",
+   "k": "property",
+   "t": "n and critical angle",
+   "s": "$n$ 越大，$\\theta_c$ 越小。",
+   "ex": "冰 1.31 → $\\theta_c\\approx49.8^\\circ$；水 1.33 → 48.8°；玻璃 1.5 → 41.8°；钻石 2.42 → 24.4°。"
+  },
+  {
+   "id": "p18-c029",
+   "sec": "18.3",
+   "st": "Total internal reflection",
+   "k": "explanation",
+   "t": "Experiment: total internal reflection",
+   "s": "光从半圆玻璃砖**弧面**射向直边圆心，逐渐增大入射角：小角度时有反射光（弱）和折射光（强）；角度增大，折射光越来越偏离 normal、越来越暗，反射光越来越亮；到 $\\theta_c$ 折射光贴界面；超过 $\\theta_c$，折射光消失，全部反射。",
+   "rem": "接近 $\\theta_c$ 会看到色散，用单色光（如红色激光）可避免。"
+  },
+  {
+   "id": "p18-c030",
+   "sec": "18.3",
+   "st": "Total internal reflection",
+   "k": "definition",
+   "t": "Total internal reflection (全内反射)",
+   "s": "入射角大于 critical angle 时没有折射光，光全部反射回原 medium，叫 total internal reflection (TIR)。"
+  },
+  {
+   "id": "p18-c031",
+   "sec": "18.3",
+   "st": "Total internal reflection",
+   "k": "condition",
+   "t": "Conditions for TIR",
+   "s": "1. 光从 optically denser medium 射向 optically less dense medium（$n_1>n_2$）；\n2. 入射角 > critical angle。\n两个条件都要满足。",
+   "wo": "光从空气射入玻璃（光疏→光密）**永远不会**发生 TIR。"
+  },
+  {
+   "id": "p18-c032",
+   "sec": "18.3",
+   "st": "Total internal reflection",
+   "k": "link",
+   "t": "Invisible crystals",
+   "s": "若晶体与水的 $n$ 相同，光在交界处既不反射也不折射，直穿而过，就看不到界面——晶体“隐形”。"
+  },
+  {
+   "id": "p18-c033",
+   "sec": "18.3",
+   "st": "Total internal reflection",
+   "k": "method-idea",
+   "t": "Will the ray escape? (check TIR)",
+   "s": "步骤：① 由已知角求 $n$；② 求 $\\theta_c=\\sin^{-1}(1/n)$；③ 用几何求光在下一个面的入射角；④ 比较：入射角 > $\\theta_c$ ⇒ TIR，不能射出。"
+  },
+  {
+   "id": "p18-c034",
+   "sec": "18.3",
+   "st": "Total internal reflection",
+   "k": "explanation",
+   "t": "Prisms deflect light",
+   "s": "45°–90°–45° 玻璃棱镜（玻璃 $\\theta_c\\approx42^\\circ<45^\\circ$）：光垂直射入短边，在斜边入射角 45° > $\\theta_c$ ⇒ TIR。可使光偏转 90°、180°，或平移光线（倒像）。",
+   "rem": "要求棱镜 $n>\\sqrt2\\approx1.41$（使 $\\theta_c<45^\\circ$）。"
+  },
+  {
+   "id": "p18-c035",
+   "sec": "18.3",
+   "st": "Total internal reflection",
+   "k": "explanation",
+   "t": "Prism vs plane mirror",
+   "s": "镀银背面的平面镜会产生多个像（玻璃前表面和金属面多次反射），棱镜 TIR 是 100% 反射，只成一个清晰的像，也不会褪色。所以 periscope、binoculars、相机用棱镜代替镜子。"
+  },
+  {
+   "id": "p18-c036",
+   "sec": "18.3",
+   "st": "Total internal reflection",
+   "k": "link",
+   "t": "Diamonds & road studs",
+   "s": "钻石 $n=2.42$，$\\theta_c$ 很小；切工好时，从顶面进入的光多次 TIR 后又从顶面射出，加上色散，所以闪亮。切太浅或太深光会从底部漏出。路面反光道钉和车尾反光器是棱镜，用 TIR 把车灯光反射回司机。"
+  },
+  {
+   "id": "p18-c037",
+   "sec": "18.4",
+   "st": "More phenomena and applications",
+   "k": "explanation",
+   "t": "Underwater scene (水下景象)",
+   "s": "从水下向上看水面：水面内侧像镜子一样，因 TIR 反射水下景物；同时水面以上的整个景象被折射压缩进一个圆形窗口内，叫 fisheye view（魚眼視野）。"
+  },
+  {
+   "id": "p18-c038",
+   "sec": "18.4",
+   "st": "More phenomena and applications",
+   "k": "method-idea",
+   "t": "Size of the circular window",
+   "s": "水面上掠射（入射角近 90°）的光进入水中，折射角 = $\\theta_c$。深 $h$ 处看到的圆半径：$$r=h\\tan\\theta_c$$",
+   "rem": "越深，圆越大（$\\theta_c$ 不变，$r\\propto h$）。",
+   "wo": "圆变大是因为深度变大，不是因为 $\\theta_c$ 变了。"
+  },
+  {
+   "id": "p18-c039",
+   "sec": "18.4",
+   "st": "More phenomena and applications",
+   "k": "definition",
+   "t": "Mirage (海市蜃楼)",
+   "s": "非均匀 medium 中光走曲线。热天路面附近空气较热、$n$ 较小（光疏），远处物体的光一路向下折射、偏离 normal，接近地面时发生 TIR 后向上弯进眼睛，看起来像地面上有物体的倒像——像一摊水。",
+   "rem": "hotter air ⇒ lower $n$。"
+  },
+  {
+   "id": "p18-c040",
+   "sec": "18.4",
+   "st": "More phenomena and applications",
+   "k": "definition",
+   "t": "Optical fibre (光纤)",
+   "s": "Optical fibre 由玻璃 core（纤芯）和外层玻璃 cladding（包层）组成，$n_{core}>n_{cladding}$。光在 core–cladding 界面不断发生 TIR，被引导到另一端，不会从侧面漏出。",
+   "wo": "若 $n_{core}\\le n_{cladding}$ 则不可能 TIR，不是合格设计。"
+  },
+  {
+   "id": "p18-c041",
+   "sec": "18.4",
+   "st": "More phenomena and applications",
+   "k": "method-idea",
+   "t": "Fibre: maximum entry angle",
+   "s": "在 core–cladding 界面求 $\\theta_c$：$\\sin\\theta_c=n_2/n_1$。端面折射角 $=90^\\circ-\\theta_Q$，所以入射角最大满足 $\\sin\\theta_{P,max}=n_1\\sin(90^\\circ-\\theta_c)=n_1\\cos\\theta_c$。入射角再大，在侧面入射角就小于 $\\theta_c$，光会漏出。"
+  },
+  {
+   "id": "p18-c042",
+   "sec": "18.4",
+   "st": "More phenomena and applications",
+   "k": "method-idea",
+   "t": "Fibre: longest travel time",
+   "s": "锯齿路径总长 $s=\\dfrac{L}{\\sin\\theta_Q}$，$\\theta_Q$ 最小取 $\\theta_c$ ⇒ 最长路径 $s=\\dfrac{L n_1}{n_2}$。core 中光速 $v=c/n_1$，最长时间 $$t=\\frac{L n_1^2}{n_2 c}$$",
+   "rem": "最短时间：沿轴直线，$t=Ln_1/c$。两者差决定脉冲间隔的最小值。"
+  },
+  {
+   "id": "p18-c043",
+   "sec": "18.4",
+   "st": "More phenomena and applications",
+   "k": "link",
+   "t": "Applications of optical fibres",
+   "s": "用光脉冲传送数据（电信光缆）和传送影像（医用 endoscope 内窥镜）。高锟（Charles Kao）提出用合适材料可长距离传输数据的理论，获 2009 年诺贝尔物理学奖。"
+  },
+  {
+   "id": "p18-c044",
+   "sec": "18.4",
+   "st": "More phenomena and applications",
+   "k": "common-mistake",
+   "t": "TIR direction",
+   "s": "TIR 必须由大 $n$ 射向小 $n$。看图判断时，先确认光是从哪一侧射向哪一侧，再比较两侧 $n$。"
+  }
+ ],
+ "items": [
+  {
+   "id": "p18-e01",
+   "ty": "example",
+   "l": "Example 1",
+   "sec": "18.1",
+   "st": "Refraction",
+   "sk": "apparent depth",
+   "lvl": "2",
+   "qt": "一条鱼静止在清澈池塘水底。岸上的人斜着看它，用鱼叉对准“看到的鱼”刺下去，却刺不中。(a) 应该瞄向看到的鱼的上方还是下方？(b) 解释原因。",
+   "stx": "(a) 应瞄向看到的鱼的**下方**。\n(b) 鱼反射的光从水射入空气时变快，**偏离 normal**。眼睛把进入眼睛的光线反向延长，像点在实际位置的**上方**（apparent depth < real depth）。所以真正的鱼比看到的位置更深，要往下瞄。"
+  },
+  {
+   "id": "p18-d01",
+   "ty": "drill",
+   "l": "Practice 1",
+   "sec": "18.1",
+   "st": "Refraction",
+   "sk": "bending direction",
+   "lvl": "1",
+   "qt": "光从 medium A 斜射入 medium B，折射角比入射角大。(a) 光在哪个 medium 中较快？(b) 若改为沿 normal 射入，光的方向和速度会怎样？",
+   "at": "(a) B 较快 (b) 方向不变，速度仍改变（变快）",
+   "sx": "(a) 折射角 > 入射角 ⇒ 光偏离 normal ⇒ 进入 B 后变快，B 中光速较大。\n(b) 沿 normal 入射，方向不变；但光进入 B 后速度依然变大，只是不偏折。"
+  },
+  {
+   "id": "p18-d02",
+   "ty": "drill",
+   "l": "Practice 2",
+   "sec": "18.1",
+   "st": "Refraction",
+   "sk": "speed ordering",
+   "lvl": "2",
+   "qt": "同一入射角 50°，光由空气分别射入 P、Q、R，折射角分别为 35°、28°、31°。把三种 medium 中的光速由小到大排列。",
+   "at": "Q < R < P",
+   "sx": "同一入射角下，折射角越小 ⇒ 偏折越大 ⇒ 光速变化越大 ⇒ 光越慢。折射角 28°(Q) < 31°(R) < 35°(P)，所以光速 Q < R < P。"
+  },
+  {
+   "id": "p18-d03",
+   "ty": "drill",
+   "l": "Practice 3",
+   "sec": "18.1",
+   "st": "Refraction",
+   "sk": "dispersion",
+   "lvl": "2",
+   "qt": "一束白光斜射入玻璃三棱镜后分成彩色光谱。下列哪项**错误**？\nA. 各色光在玻璃中的速度不同\nB. 各色光的 frequency 在折射时改变\nC. violet 光偏折最多\nD. 各色光在 vacuum 中速度相同",
+   "at": "B",
+   "sx": "折射时 frequency 由光源决定，不会改变；改变的是速度和 wavelength。violet 在玻璃中最慢，偏折最多；在 vacuum 中所有色光速度都是 $c$。所以 B 错。"
+  },
+  {
+   "id": "p18-d04",
+   "ty": "drill",
+   "l": "Practice 4",
+   "sec": "18.1",
+   "st": "Refraction",
+   "sk": "viewing from under water",
+   "lvl": "3",
+   "qt": "潜水员在泳池底仰望站在跳台上的教练。(a) 教练看起来比实际高还是矮？(b) 用光线方向简要说明。(c) 教练看到的潜水员身体（在水中部分）会显得长还是短？",
+   "at": "(a) 更高 (b) 见解答 (c) 更短",
+   "sx": "(a) 更高（更远）。\n(b) 教练头顶的光从空气射入水中变慢，偏向 normal；潜水员沿折射光反向延长，像点在实际头顶的上方。\n(c) 水中物体的光射出水面时偏离 normal，像比实际位置高，所以水中的身体看起来被压短。"
+  },
+  {
+   "id": "p18-e02",
+   "ty": "example",
+   "l": "Example 2",
+   "sec": "18.2",
+   "st": "Laws of refraction",
+   "sk": "n = c/v",
+   "lvl": "1",
+   "qt": "某透明塑料的折射率为 1.40。(a) 求光在其中的速度。(b) 另一材料 Y 中光速为 $2.5\\times10^8\\ \\mathrm{m\\,s^{-1}}$，哪一个是 optically denser？",
+   "stx": "(a) $v=\\dfrac{c}{n}=\\dfrac{3\\times10^8}{1.40}=2.14\\times10^8\\ \\mathrm{m\\,s^{-1}}$\n(b) $n_Y=\\dfrac{3\\times10^8}{2.5\\times10^8}=1.20<1.40$。塑料 $n$ 较大（光较慢），所以**塑料**是 optically denser。"
+  },
+  {
+   "id": "p18-e03",
+   "ty": "example",
+   "l": "Example 3",
+   "sec": "18.2",
+   "st": "Laws of refraction",
+   "sk": "Snell's law",
+   "lvl": "2",
+   "qt": "光从空气以 50° 入射角射入某液体，折射角为 31°。求该液体的折射率及其中的光速。",
+   "stx": "$n=\\dfrac{\\sin50^\\circ}{\\sin31^\\circ}=\\dfrac{0.7660}{0.5150}=1.49$\n$v=\\dfrac{c}{n}=\\dfrac{3\\times10^8}{1.487}=2.02\\times10^8\\ \\mathrm{m\\,s^{-1}}$"
+  },
+  {
+   "id": "p18-e04",
+   "ty": "example",
+   "l": "Example 4",
+   "sec": "18.2",
+   "st": "Laws of refraction",
+   "sk": "sin θ₁–sin θ₂ graph",
+   "lvl": "3",
+   "qt": "用半圆玻璃砖做实验，得到：\n| $\\theta_1$ | 20° | 40° | 60° | 80° |\n| $\\theta_2$ | 14° | 26° | 37° | 43° |\n(a) 列出 $\\sin\\theta_1$、$\\sin\\theta_2$ 并说明两者的关系。(b) 求玻璃的折射率。(c) 为何光要射向直边的圆心？",
+   "stx": "(a)\n| $\\sin\\theta_1$ | 0.34 | 0.64 | 0.87 | 0.98 |\n| $\\sin\\theta_2$ | 0.24 | 0.44 | 0.60 | 0.68 |\n各比值约 1.44–1.47；以 $\\sin\\theta_1$ 对 $\\sin\\theta_2$ 作图得过原点直线 ⇒ $\\sin\\theta_1\\propto\\sin\\theta_2$。\n(b) $n$ = 斜率 ≈ $\\dfrac{0.98-0}{0.68-0}\\approx1.44$（best-fit line 约 1.44–1.45）。\n(c) 射向圆心，折射后光沿半径射到弧面，垂直入射不再偏折，只需考虑直边上的一次折射。"
+  },
+  {
+   "id": "p18-e05",
+   "ty": "example",
+   "l": "Example 5",
+   "sec": "18.2",
+   "st": "Laws of refraction",
+   "sk": "lateral displacement",
+   "lvl": "4",
+   "qt": "光以 50° 入射角射到厚 6.0 cm 的平行玻璃砖（$n=1.60$）上，从另一面射出。(a) 求砖内折射角 $\\alpha$ 及出射角。(b) 求侧移 $d$。",
+   "stx": "(a) $\\sin50^\\circ=1.60\\sin\\alpha$ ⇒ $\\sin\\alpha=0.4788$ ⇒ $\\alpha=28.6^\\circ$。\n两面平行，第二面入射角 $=\\alpha$，由 $1.60\\sin\\alpha=\\sin\\gamma$ ⇒ $\\gamma=50^\\circ$（出射线与入射线平行）。\n(b) 砖内路径 $AB=\\dfrac{6.0}{\\cos28.6^\\circ}=6.83\\ \\mathrm{cm}$\n$d=AB\\sin(50^\\circ-28.6^\\circ)=6.83\\times\\sin21.4^\\circ=2.49\\ \\mathrm{cm}$"
+  },
+  {
+   "id": "p18-e06",
+   "ty": "example",
+   "l": "Example 6",
+   "sec": "18.2",
+   "st": "Laws of refraction",
+   "sk": "general Snell's law",
+   "lvl": "3",
+   "qt": "水（$n=1.33$）下有一块平放的玻璃板（$n=1.50$），板下是空气。光在水中以 35° 入射角射到玻璃上。(a) 求玻璃中的折射角。(b) 求光最后射入空气时的折射角。(c) 若换成 $n=1.60$ 的玻璃，(b) 的答案会变吗？",
+   "stx": "(a) $1.33\\sin35^\\circ=1.50\\sin\\theta_g$ ⇒ $\\sin\\theta_g=0.5086$ ⇒ $\\theta_g=30.6^\\circ$\n(b) 平行界面，$n\\sin\\theta$ 不变：$\\sin\\theta_{air}=1.33\\sin35^\\circ=0.7629$ ⇒ $\\theta_{air}=49.7^\\circ$\n(c) 不变。只要光能射入空气，最终角度只由 $n_{水}\\sin35^\\circ$ 决定，与玻璃的 $n$ 无关。"
+  },
+  {
+   "id": "p18-d05",
+   "ty": "drill",
+   "l": "Practice 5",
+   "sec": "18.2",
+   "st": "Laws of refraction",
+   "sk": "n = c/v",
+   "lvl": "1",
+   "qt": "钻石的折射率是 2.42。求光在钻石中的速度。（$c=3\\times10^8\\ \\mathrm{m\\,s^{-1}}$）",
+   "at": "$1.24\\times10^8\\ \\mathrm{m\\,s^{-1}}$",
+   "sx": "$v=\\dfrac{c}{n}=\\dfrac{3\\times10^8}{2.42}=1.24\\times10^8\\ \\mathrm{m\\,s^{-1}}$"
+  },
+  {
+   "id": "p18-d06",
+   "ty": "drill",
+   "l": "Practice 6",
+   "sec": "18.2",
+   "st": "Laws of refraction",
+   "sk": "Snell's law",
+   "lvl": "2",
+   "qt": "光从空气射入 $n=1.36$ 的酒精，光线与水平液面成 50°。求折射角。",
+   "at": "28.2°",
+   "sx": "入射角从 normal 量：$90^\\circ-50^\\circ=40^\\circ$。\n$\\sin\\theta_2=\\dfrac{\\sin40^\\circ}{1.36}=0.4726$ ⇒ $\\theta_2=28.2^\\circ$"
+  },
+  {
+   "id": "p18-d07",
+   "ty": "drill",
+   "l": "Practice 7",
+   "sec": "18.2",
+   "st": "Laws of refraction",
+   "sk": "speed ratio",
+   "lvl": "2",
+   "qt": "水和某玻璃的折射率分别为 1.33 和 1.52。(a) 求光在水中与在玻璃中的速度比。(b) 光由水以 40° 入射角射入该玻璃，求折射角。",
+   "at": "(a) 1.14 : 1 (b) 34.2°",
+   "sx": "(a) $\\dfrac{v_w}{v_g}=\\dfrac{c/1.33}{c/1.52}=\\dfrac{1.52}{1.33}=1.14$\n(b) $1.33\\sin40^\\circ=1.52\\sin\\theta$ ⇒ $\\sin\\theta=0.5625$ ⇒ $\\theta=34.2^\\circ$"
+  },
+  {
+   "id": "p18-d08",
+   "ty": "drill",
+   "l": "Practice 8",
+   "sec": "18.2",
+   "st": "Laws of refraction",
+   "sk": "general Snell's law",
+   "lvl": "3",
+   "qt": "光从玻璃（$n=1.50$）以 40° 入射角射入水（$n=1.33$）。求折射角，并说明光是偏向还是偏离 normal。",
+   "at": "46.5°，偏离 normal",
+   "sx": "$1.50\\sin40^\\circ=1.33\\sin\\theta$ ⇒ $\\sin\\theta=\\dfrac{0.9642}{1.33}=0.7250$ ⇒ $\\theta=46.5^\\circ$。\n由光密到光疏，光变快，偏离 normal（46.5° > 40°）。"
+  },
+  {
+   "id": "p18-d09",
+   "ty": "drill",
+   "l": "Practice 9",
+   "sec": "18.2",
+   "st": "Laws of refraction",
+   "sk": "graph interpretation",
+   "lvl": "3",
+   "qt": "光由空气射入 P 和 Q，$\\sin\\theta_1$ 对 $\\sin\\theta_2$ 图都是过原点直线，P 的斜率为 1.8，Q 为 1.2。(a) 哪种材料中光较慢？(b) 光由 P 射入 Q 时偏向还是偏离 normal？(c) 光在 P 中与在 Q 中的速度比是多少？",
+   "at": "(a) P (b) 偏离 normal (c) 2 : 3",
+   "sx": "(a) 斜率 $=n$，$n_P=1.8>n_Q=1.2$，P 中较慢。\n(b) 由大 $n$ 到小 $n$，光变快，偏离 normal。\n(c) $v_P:v_Q=\\dfrac1{1.8}:\\dfrac1{1.2}=1.2:1.8=2:3$"
+  },
+  {
+   "id": "p18-d10",
+   "ty": "drill",
+   "l": "Practice 10",
+   "sec": "18.2",
+   "st": "Laws of refraction",
+   "sk": "semicircular block timing",
+   "lvl": "4",
+   "qt": "光从空气以 45° 入射角射向半圆玻璃砖直边的圆心 O，折射角 28°。砖的半径为 10 cm。(a) 求玻璃的 $n$。(b) 求光在砖内传播的时间。",
+   "at": "(a) 1.51 (b) $5.0\\times10^{-10}\\ \\mathrm{s}$",
+   "sx": "(a) $n=\\dfrac{\\sin45^\\circ}{\\sin28^\\circ}=\\dfrac{0.7071}{0.4695}=1.51$\n(b) 在砖内光由 O 沿半径到弧面，路程 0.10 m。$v=\\dfrac{3\\times10^8}{1.506}=1.99\\times10^8\\ \\mathrm{m\\,s^{-1}}$，$t=\\dfrac{0.10}{1.99\\times10^8}=5.0\\times10^{-10}\\ \\mathrm{s}$"
+  },
+  {
+   "id": "p18-e07",
+   "ty": "example",
+   "l": "Example 7",
+   "sec": "18.3",
+   "st": "Total internal reflection",
+   "sk": "critical angle",
+   "lvl": "2",
+   "qt": "某玻璃 $n=1.60$。(a) 求光从玻璃射向空气的 critical angle。(b) 若玻璃浸在水（$n=1.33$）中，玻璃→水的 critical angle 是多少？(c) 光在玻璃内以 45° 射向玻璃–空气界面和玻璃–水界面，各会发生 TIR 吗？",
+   "stx": "(a) $\\sin\\theta_c=\\dfrac1{1.60}$ ⇒ $\\theta_c=38.7^\\circ$\n(b) $1.60\\sin\\theta_c=1.33$ ⇒ $\\sin\\theta_c=0.8313$ ⇒ $\\theta_c=56.2^\\circ$\n(c) 玻璃–空气：45° > 38.7°，**会** TIR。\n玻璃–水：45° < 56.2°，**不会** TIR，部分光折射进水中。"
+  },
+  {
+   "id": "p18-e08",
+   "ty": "example",
+   "l": "Example 8",
+   "sec": "18.3",
+   "st": "Total internal reflection",
+   "sk": "prism TIR",
+   "lvl": "3",
+   "qt": "光垂直射入 45°–90°–45° 棱镜的一条短边。(a) 光在斜边的入射角是多少？(b) 要使光在斜边发生 TIR、偏转 90°，棱镜的 $n$ 最少要多大？(c) $n=1.35$ 的塑料棱镜可以吗？",
+   "stx": "(a) 垂直入射不偏折，几何得斜边上入射角 = 45°。\n(b) 需要 $45^\\circ>\\theta_c$ ⇒ $\\sin\\theta_c<\\sin45^\\circ$ ⇒ $\\dfrac1n<\\dfrac1{\\sqrt2}$ ⇒ $n>\\sqrt2\\approx1.41$。\n(c) 不可以：$\\theta_c=\\sin^{-1}(1/1.35)=47.8^\\circ>45^\\circ$，光会部分折射出斜边。"
+  },
+  {
+   "id": "p18-d11",
+   "ty": "drill",
+   "l": "Practice 11",
+   "sec": "18.3",
+   "st": "Total internal reflection",
+   "sk": "critical angle from speed",
+   "lvl": "2",
+   "qt": "光在某液体中的速度为 $2.0\\times10^8\\ \\mathrm{m\\,s^{-1}}$。求该液体对空气的 critical angle。",
+   "at": "41.8°",
+   "sx": "$n=\\dfrac{3\\times10^8}{2.0\\times10^8}=1.5$，$\\sin\\theta_c=\\dfrac1{1.5}$ ⇒ $\\theta_c=41.8^\\circ$"
+  },
+  {
+   "id": "p18-d12",
+   "ty": "drill",
+   "l": "Practice 12",
+   "sec": "18.3",
+   "st": "Total internal reflection",
+   "sk": "n from critical angle",
+   "lvl": "2",
+   "qt": "光在某透明材料内射向空气，入射角刚好为 42° 时折射光贴着界面。求该材料的折射率。",
+   "at": "1.49",
+   "sx": "此时入射角即 $\\theta_c=42^\\circ$。$n=\\dfrac1{\\sin42^\\circ}=\\dfrac1{0.6691}=1.49$"
+  },
+  {
+   "id": "p18-d13",
+   "ty": "drill",
+   "l": "Practice 13",
+   "sec": "18.3",
+   "st": "Total internal reflection",
+   "sk": "conditions for TIR",
+   "lvl": "2",
+   "qt": "下列哪种情况可能发生 TIR？\nA. 光由空气以 60° 射入水\nB. 光由水（1.33）以 50° 射向玻璃（1.50）\nC. 光由玻璃（1.50）以 50° 射向空气\nD. 光由玻璃（1.50）以 30° 射向空气",
+   "at": "C",
+   "sx": "TIR 需由光密到光疏，且入射角 > $\\theta_c$。A、B 都是光疏→光密，不可能。玻璃 $\\theta_c=41.8^\\circ$：C 中 50° > 41.8° 会 TIR；D 中 30° < 41.8° 不会。"
+  },
+  {
+   "id": "p18-d14",
+   "ty": "drill",
+   "l": "Practice 14",
+   "sec": "18.3",
+   "st": "Total internal reflection",
+   "sk": "will the ray escape",
+   "lvl": "4",
+   "qt": "光以 60° 入射角射到长方形透明砖的左侧面 AB，折射角 36°。折射光随后射到底面 BC（与 AB 垂直）。光能从 BC 射出吗？列出计算。",
+   "at": "不能（BC 上入射角 54° > $\\theta_c\\approx42.7^\\circ$）",
+   "sx": "$n=\\dfrac{\\sin60^\\circ}{\\sin36^\\circ}=\\dfrac{0.8660}{0.5878}=1.473$。\n$\\theta_c=\\sin^{-1}\\dfrac1{1.473}=42.7^\\circ$。\nAB ⊥ BC，所以 BC 上入射角 $=90^\\circ-36^\\circ=54^\\circ$。\n54° > 42.7° ⇒ TIR，光不能从 BC 射出。"
+  },
+  {
+   "id": "p18-d15",
+   "ty": "drill",
+   "l": "Practice 15",
+   "sec": "18.3",
+   "st": "Total internal reflection",
+   "sk": "reflection vs refraction angle",
+   "lvl": "3",
+   "qt": "光从水射向空气，入射角 $\\theta$ 小于 critical angle。反射光与折射光之间的夹角与 $180^\\circ-2\\theta$ 比较是大、小还是相等？",
+   "at": "小于 $180^\\circ-2\\theta$",
+   "sx": "反射角 $=\\theta$。若光不偏折，折射光与反射光夹角就是 $180^\\circ-2\\theta$。但光射入空气后偏离 normal，折射角 > $\\theta$，折射光更靠近界面，也更靠近反射光，所以夹角 $=180^\\circ-\\theta-r<180^\\circ-2\\theta$。"
+  },
+  {
+   "id": "p18-e09",
+   "ty": "example",
+   "l": "Example 9",
+   "sec": "18.4",
+   "st": "More phenomena and applications",
+   "sk": "fisheye circle",
+   "lvl": "3",
+   "qt": "潜水员在 4.0 m 深的水中仰望，看到水面以上的景象缩在一个圆形窗口中。水的 $n=1.33$。(a) 求圆的半径。(b) 他下潜到 8.0 m，半径变为多少？",
+   "stx": "(a) 从水面掠射进来的光，在水中的折射角为 $\\theta_c$：$\\sin\\theta_c=\\dfrac1{1.33}$ ⇒ $\\theta_c=48.8^\\circ$。\n$r=h\\tan\\theta_c=4.0\\tan48.8^\\circ=4.56\\ \\mathrm{m}$\n(b) $\\theta_c$ 不变，$r\\propto h$ ⇒ $r=9.12\\ \\mathrm{m}$（加倍）。"
+  },
+  {
+   "id": "p18-e10",
+   "ty": "example",
+   "l": "Example 10",
+   "sec": "18.4",
+   "st": "More phenomena and applications",
+   "sk": "optical fibre",
+   "lvl": "4",
+   "qt": "一根 1.0 km 长的直光纤，core $n_1=1.50$，cladding $n_2=1.40$，光从空气射入端面。(a) 求 core–cladding 的 critical angle。(b) 求端面最大入射角，使光在侧面仍发生 TIR。(c) 求光通过光纤的最长和最短时间。",
+   "stx": "(a) $\\sin\\theta_c=\\dfrac{1.40}{1.50}=0.9333$ ⇒ $\\theta_c=69.0^\\circ$\n(b) 端面折射角最大为 $90^\\circ-69.0^\\circ=21.0^\\circ$。\n$\\sin\\theta_P=1.50\\sin21.0^\\circ=0.5385$ ⇒ $\\theta_P=32.6^\\circ$\n(c) 最长：$t=\\dfrac{Ln_1^2}{n_2c}=\\dfrac{1000\\times1.50^2}{1.40\\times3\\times10^8}=5.36\\times10^{-6}\\ \\mathrm{s}$\n最短（沿轴直线）：$t=\\dfrac{Ln_1}{c}=\\dfrac{1000\\times1.50}{3\\times10^8}=5.00\\times10^{-6}\\ \\mathrm{s}$"
+  },
+  {
+   "id": "p18-d16",
+   "ty": "drill",
+   "l": "Practice 16",
+   "sec": "18.4",
+   "st": "More phenomena and applications",
+   "sk": "fisheye circle",
+   "lvl": "3",
+   "qt": "湖水 $n=1.33$。潜水员看到水面上的景物缩在直径 6.0 m 的圆内。求他眼睛离水面的深度。",
+   "at": "2.63 m",
+   "sx": "$\\theta_c=\\sin^{-1}(1/1.33)=48.8^\\circ$。半径 $r=3.0\\ \\mathrm{m}$。\n$h=\\dfrac{r}{\\tan\\theta_c}=\\dfrac{3.0}{1.141}=2.63\\ \\mathrm{m}$"
+  },
+  {
+   "id": "p18-d17",
+   "ty": "drill",
+   "l": "Practice 17",
+   "sec": "18.4",
+   "st": "More phenomena and applications",
+   "sk": "optical fibre design",
+   "lvl": "2",
+   "qt": "下列哪种不能作为光纤（光导）？\nA. core 1.55，cladding 1.48\nB. core 1.46，cladding 1.50\nC. core 1.55，外面是空气\n并说明原因。",
+   "at": "B",
+   "sx": "TIR 需光由大 $n$ 射向小 $n$。A：1.55 > 1.48 可以；C：1.55 > 1.00 可以（只是表面易刮伤漏光）；B：core 比 cladding 小，侧面永远不会 TIR，光会漏出。"
+  },
+  {
+   "id": "p18-d18",
+   "ty": "drill",
+   "l": "Practice 18",
+   "sec": "18.4",
+   "st": "More phenomena and applications",
+   "sk": "optical fibre",
+   "lvl": "4",
+   "qt": "光纤 core $n_1=1.52$，cladding $n_2=1.46$。(a) 求 core–cladding 的 critical angle。(b) 求光从空气射入端面的最大入射角。",
+   "at": "(a) 73.8° (b) 25.0°",
+   "sx": "(a) $\\sin\\theta_c=\\dfrac{1.46}{1.52}=0.9605$ ⇒ $\\theta_c=73.8^\\circ$\n(b) 端面折射角 $=90^\\circ-73.8^\\circ=16.2^\\circ$；$\\sin\\theta_P=1.52\\cos73.8^\\circ=1.52\\times0.2782=0.4228$ ⇒ $\\theta_P=25.0^\\circ$"
+  },
+  {
+   "id": "p18-d19",
+   "ty": "drill",
+   "l": "Practice 19",
+   "sec": "18.4",
+   "st": "More phenomena and applications",
+   "sk": "mirage",
+   "lvl": "3",
+   "qt": "炎热夏天，在长直公路上远看前方路面像有一滩水，水中还有远处汽车的倒影。用折射率变化和 TIR 解释。",
+   "at": "见解答",
+   "sx": "路面附近空气较热，$n$ 较小；越往上空气越冷，$n$ 越大。远处汽车向下射出的光，从光密层进入光疏层，不断偏离 normal、越来越平；到接近地面时入射角超过 $\\theta_c$，发生 TIR 后向上弯，进入眼睛。眼睛沿进入方向反向延长，看到汽车的倒像在路面上，加上天空的光也同样被弯上来，像一滩反光的水。"
+  },
+  {
+   "id": "p18-d20",
+   "ty": "drill",
+   "l": "Practice 20",
+   "sec": "18.4",
+   "st": "More phenomena and applications",
+   "sk": "critical angle from speed ratio",
+   "lvl": "5",
+   "qt": "光在液体 P 中与在液体 Q 中的速度比为 0.90 : 1。求光由 P 射向 Q 时的 critical angle。",
+   "at": "64.2°",
+   "sx": "$\\dfrac{n_P}{n_Q}=\\dfrac{v_Q}{v_P}=\\dfrac{1}{0.90}$。\n$n_P\\sin\\theta_c=n_Q$ ⇒ $\\sin\\theta_c=\\dfrac{n_Q}{n_P}=0.90$ ⇒ $\\theta_c=64.2^\\circ$"
+  }
+ ],
+ "nc": 44,
+ "ne": 10,
+ "np": 20
+}

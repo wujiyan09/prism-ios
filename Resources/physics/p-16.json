@@ -1,0 +1,651 @@
+{
+ "id": "p-16",
+ "n": 16,
+ "t": "Light and Sound",
+ "book": "phy-b3",
+ "pdf": "",
+ "ki": [],
+ "sets": [],
+ "cards": [
+  {
+   "id": "p16-c001",
+   "sec": "16.1",
+   "st": "Light",
+   "k": "definition",
+   "t": "Electromagnetic wave (电磁波)",
+   "s": "光是 **electromagnetic (EM) wave**：由互相垂直、同步振动的 electric field 和 magnetic field 组成，两者都垂直于传播方向，所以光是 **transverse wave**。EM wave 不需要介质，可以在真空中传播。",
+   "ex": "阳光穿过太空真空到达地球。",
+   "rem": "Light = transverse + electromagnetic"
+  },
+  {
+   "id": "p16-c002",
+   "sec": "16.1",
+   "st": "Light",
+   "k": "property",
+   "t": "Speed of light (光速)",
+   "s": "所有 EM wave 在真空中速度相同：$c = 3\\times10^{8}\\ \\mathrm{m\\,s^{-1}}$。在空气中几乎一样；进入水、玻璃等介质时变慢。",
+   "rem": "$c=f\\lambda$，真空中 $c = 3\\times10^{8}\\ \\mathrm{m\\,s^{-1}}$",
+   "wo": "真空中速度相同，但在其他介质里不同 EM wave 速度可以不同（这就是 dispersion 的原因）。"
+  },
+  {
+   "id": "p16-c003",
+   "sec": "16.1",
+   "st": "Light",
+   "k": "property",
+   "t": "Energy and frequency (能量与频率)",
+   "s": "EM wave 的频率越高，携带的能量越大。所以 UV、X-rays、gamma rays 对人体伤害较大，radio waves 较安全。",
+   "rem": "f ↑ ⇒ energy ↑ ⇒ λ ↓"
+  },
+  {
+   "id": "p16-c004",
+   "sec": "16.1",
+   "st": "Light",
+   "k": "definition",
+   "t": "Electromagnetic spectrum (电磁波谱)",
+   "s": "按波长由长到短：**radio waves → microwaves → infrared → visible light → UV → X-rays → gamma rays**。频率顺序相反。",
+   "ex": "radio 约 $10^{4}$–$10^{-1}$ m；visible 约 400–750 nm；gamma 小于约 $10^{-12}$ m。",
+   "rem": "口诀：Raging Martians Invaded Venus Using X-ray Guns（λ 由长到短）"
+  },
+  {
+   "id": "p16-c005",
+   "sec": "16.1",
+   "st": "Light",
+   "k": "property",
+   "t": "Visible spectrum (可见光谱)",
+   "s": "可见光波长约 400 nm（violet）到 750 nm（red）。红光波长最长、频率最低；紫光波长最短、频率最高。白光是各色光混合。",
+   "rem": "R O Y G B I V：λ 由长到短"
+  },
+  {
+   "id": "p16-c006",
+   "sec": "16.1",
+   "st": "Light",
+   "k": "link",
+   "t": "Uses of EM waves (电磁波的应用)",
+   "s": "| 波 | 用途 |\n| radio | 广播、通讯 |\n| microwave | 微波炉、卫星/手机通讯、radar |\n| infrared | 遥控器、热成像、取暖 |\n| visible | 照明、光纤、视觉 |\n| UV | 消毒、验钞、令荧光物发光 |\n| X-ray | 医学造影、机场安检 |\n| gamma | 杀死癌细胞、消毒医疗器材 |",
+   "wo": "UV、X-ray、gamma 能损伤细胞，要注意防护。"
+  },
+  {
+   "id": "p16-c007",
+   "sec": "16.1",
+   "st": "Light",
+   "k": "explanation",
+   "t": "Diffraction of light (光的衍射)",
+   "s": "光通过 **very narrow slit** 或绕过很小障碍物时会散开，这是 diffraction，证明光是波。因为可见光波长极短（~$10^{-7}$ m），日常物体太大，平时看不到明显衍射。",
+   "ex": "眯眼看远处路灯，会见到光芒散开、带彩色边。"
+  },
+  {
+   "id": "p16-c008",
+   "sec": "16.1",
+   "st": "Light",
+   "k": "graph-feature",
+   "t": "Single-slit pattern (单缝衍射图样)",
+   "s": "单色光通过单缝：中央有一条 **又宽又亮** 的 central maximum，两侧是较窄、较暗的明纹，明暗交替。白光单缝：中央白色，两侧带彩色，violet 在内、red 在外。",
+   "wo": "单缝中央明纹宽度约是旁边明纹的两倍，不是等宽（等宽是双缝）。"
+  },
+  {
+   "id": "p16-c009",
+   "sec": "16.1",
+   "st": "Light",
+   "k": "condition",
+   "t": "Degree of diffraction (衍射程度)",
+   "s": "衍射越明显当：① **λ 越长**（red 比 violet 散得多）；② **slit 越窄**。缝宽与波长相近时衍射最明显。",
+   "rem": "spreading ∝ λ / slit width"
+  },
+  {
+   "id": "p16-c010",
+   "sec": "16.1",
+   "st": "Light",
+   "k": "explanation",
+   "t": "Young's double-slit experiment (杨氏双缝实验)",
+   "s": "单色光照两条很近的狭缝 $S_1,S_2$，两缝成为 **coherent sources**（同频、相位关系固定）。两束衍射光在屏上叠加，形成 **等距、明暗相间** 的 interference fringes，证明光的波动性。",
+   "ex": "实验在暗室做；光源前可先加单缝，让 $S_1,S_2$ 由同一波前照亮。"
+  },
+  {
+   "id": "p16-c011",
+   "sec": "16.1",
+   "st": "Light",
+   "k": "condition",
+   "t": "Bright and dark fringes (明暗纹条件)",
+   "s": "path difference $=S_2P-S_1P$。\n明纹（constructive）：path difference $= m\\lambda$（$m=0,1,2,\\ldots$）。\n暗纹（destructive）：path difference $=(m+\\tfrac12)\\lambda$。中央 O 点 path difference 为 0，是明纹。",
+   "rem": "bright: $n\\lambda$；dark: $(n+\\tfrac12)\\lambda$"
+  },
+  {
+   "id": "p16-c012",
+   "sec": "16.1",
+   "st": "Light",
+   "k": "method-idea",
+   "t": "Fringe separation $\\Delta y=\\lambda D/a$ (条纹间距)",
+   "s": "$$\\Delta y=\\frac{\\lambda D}{a}$$ D = 缝到屏距离，a = 两缝间距。条件：$D\\gg a$。量间距时量多条纹再除以「间隔数」以减少误差。",
+   "ex": "屏上 6 条明纹跨 10 mm → 5 个间隔 → $\\Delta y = 2$ mm。",
+   "rem": "D ↑, λ ↑, a ↓ ⇒ Δy ↑",
+   "wo": "n 条明纹只有 (n−1) 个间隔。"
+  },
+  {
+   "id": "p16-c013",
+   "sec": "16.1",
+   "st": "Light",
+   "k": "graph-feature",
+   "t": "Double-slit with white light (白光双缝)",
+   "s": "白光双缝：中央明纹是白色（所有颜色 path difference 都是 0），两侧是彩色条纹，同一级中 violet 较近中央、red 较远（因为 red 的 λ 大，Δy 大）。"
+  },
+  {
+   "id": "p16-c014",
+   "sec": "16.1",
+   "st": "Light",
+   "k": "definition",
+   "t": "Plane transmission grating (平面透射光栅)",
+   "s": "在玻璃上刻有大量等距平行缝。grating spacing $d$ = 相邻缝距离：若每 mm 有 N 条线，$d = \\dfrac{1}{N}$ mm。",
+   "ex": "500 lines per mm ⇒ $d = 2\\times10^{-6}$ m。",
+   "wo": "单位要换成 m：$1/500$ mm = $2\\times10^{-6}$ m，不是 $2\\times10^{-3}$ m。"
+  },
+  {
+   "id": "p16-c015",
+   "sec": "16.1",
+   "st": "Light",
+   "k": "method-idea",
+   "t": "Grating equation $d\\sin\\theta=m\\lambda$ (光栅方程)",
+   "s": "$$d\\sin\\theta=m\\lambda$$ θ = 第 m 级明纹与入射方向（中央）夹角，m = order（0,1,2…），两侧对称。因 $\\sin\\theta\\le1$，最高级数 $m_{max}$ = 不大于 $d/\\lambda$ 的最大整数（等于时 θ=90°，看不到）。",
+   "rem": "$m_{max}<d/\\lambda$，取整数部分"
+  },
+  {
+   "id": "p16-c016",
+   "sec": "16.1",
+   "st": "Light",
+   "k": "property",
+   "t": "Grating vs double slit (光栅与双缝比较)",
+   "s": "光栅缝多、缝距小：明纹 **更亮、更锐利（sharper）**，而且角度 **更大**，所以位置更易准确量度。双缝明纹较暗、较宽、靠得较近。",
+   "ex": "所以用光栅测 λ 比双缝准确。"
+  },
+  {
+   "id": "p16-c017",
+   "sec": "16.1",
+   "st": "Light",
+   "k": "graph-feature",
+   "t": "White light through grating (白光光栅光谱)",
+   "s": "白光经光栅：中央 m=0 为白色；每一级展开成光谱，violet 偏角最小（近中央）、red 最大。高级数光谱会互相重叠（例如 2nd order red 与 3rd order violet）。",
+   "wo": "光栅偏折是 red 最多；三棱镜色散是 violet 偏折最多，别搞混。"
+  },
+  {
+   "id": "p16-c018",
+   "sec": "16.1",
+   "st": "Light",
+   "k": "method-idea",
+   "t": "Measuring λ with a grating (光栅测波长实验)",
+   "s": "光源照光栅（光垂直入射），在远处直尺/屏上找各级明纹位置；用 $\\tan\\theta = x/L$ 求 θ，再用 $d\\sin\\theta=m\\lambda$。可画 $\\sin\\theta$ 对 m 的图，斜率 $=\\lambda/d$。用较高级数，角度大，百分误差小。",
+   "wo": "只能拿光栅边缘，不要用手指碰刻线面。"
+  },
+  {
+   "id": "p16-c019",
+   "sec": "16.1",
+   "st": "Light",
+   "k": "common-mistake",
+   "t": "Laser safety (激光安全)",
+   "s": "用 laser 时不能用眼直接透过光栅看，要让光打到 **screen** 上再观察。**绝不把 laser 指向眼睛**；普通实验护目镜不能挡 laser。",
+   "wo": "LED 可透过光栅直接看；换成 laser 必须改用屏幕。"
+  },
+  {
+   "id": "p16-c020",
+   "sec": "16.2",
+   "st": "Sound",
+   "k": "definition",
+   "t": "Sound wave (声波)",
+   "s": "声波是 **longitudinal**、**mechanical** wave：空气分子沿传播方向前后振动，形成 compressions（密部）和 rarefactions（疏部）。由振动物体产生。",
+   "ex": "喇叭纸盆向前推形成密部，向后拉形成疏部。"
+  },
+  {
+   "id": "p16-c021",
+   "sec": "16.2",
+   "st": "Sound",
+   "k": "explanation",
+   "t": "Sound needs a medium (声音需要介质)",
+   "s": "**Bell jar 实验**：电铃放在钟罩内，抽出空气后，铃声越来越弱，但仍看见铃锤在打、灯仍可见。结论：声音不能在真空传播，光可以。",
+   "wo": "听到的声音不会完全消失，因为声音仍可经电线/支架传出，且空气难以完全抽干。"
+  },
+  {
+   "id": "p16-c022",
+   "sec": "16.2",
+   "st": "Sound",
+   "k": "property",
+   "t": "Speed of sound (声速)",
+   "s": "声速与 frequency、amplitude 无关，只由介质决定（和温度有关）。一般：**solid > liquid > gas**。空气约 $340\\ \\mathrm{m\\,s^{-1}}$，水约 $1500$，钢约 $5000\\ \\mathrm{m\\,s^{-1}}$。",
+   "rem": "由空气进水：声速 ↑，但光速 ↓"
+  },
+  {
+   "id": "p16-c023",
+   "sec": "16.2",
+   "st": "Sound",
+   "k": "method-idea",
+   "t": "Measuring speed of sound by echo (回声测声速)",
+   "s": "站在大墙前距离 L 拍手，计时听到回声的时间 t，声音走了 2L：$$v=\\frac{2L}{t}$$ 可连续按节奏拍手，令拍手与回声重合，量多次取平均减少反应时间误差。",
+   "wo": "距离要乘 2（来回）。"
+  },
+  {
+   "id": "p16-c024",
+   "sec": "16.2",
+   "st": "Sound",
+   "k": "definition",
+   "t": "Audible range and ultrasound (可听范围与超声波)",
+   "s": "人耳 **audible frequency range** 约 20 Hz – 20 000 Hz（随年龄上限下降）。高于 20 kHz 是 **ultrasound**，低于 20 Hz 是 infrasound。空气中可听声 λ 约 0.017 m – 17 m。"
+  },
+  {
+   "id": "p16-c025",
+   "sec": "16.2",
+   "st": "Sound",
+   "k": "link",
+   "t": "Uses of ultrasound (超声波应用)",
+   "s": "① **Sonar**：船发出超声波脉冲，量回声时间求水深或鱼群位置，$d = vt/2$；② 医学超声扫描（B 超）；③ 超声波清洗眼镜、首饰；蝙蝠、海豚用超声波定位（echolocation）。超声 λ 短，衍射小，方向性好，可分辨小物体。"
+  },
+  {
+   "id": "p16-c026",
+   "sec": "16.2",
+   "st": "Sound",
+   "k": "definition",
+   "t": "Cathode ray oscilloscope (CRO)",
+   "s": "麦克风把声音转为电信号，CRO 显示电压–时间波形。**时间基（time base）** 例如 2 ms/div：一个完整波形横跨 n 格 ⇒ $T = n\\times$ time base，$f=1/T$。竖直高度代表 amplitude。",
+   "wo": "CRO 画的是 displacement–time 类图像，横轴是时间，不能直接读 wavelength。"
+  },
+  {
+   "id": "p16-c027",
+   "sec": "16.2",
+   "st": "Sound",
+   "k": "property",
+   "t": "Pitch (音调)",
+   "s": "**Pitch** 由 frequency 决定：f 越高，音调越高。同一 CRO 设定下，高音的波形更密（一格内波数更多）。"
+  },
+  {
+   "id": "p16-c028",
+   "sec": "16.2",
+   "st": "Sound",
+   "k": "property",
+   "t": "Loudness (响度)",
+   "s": "**Loudness** 由 amplitude 决定：amplitude 越大越响。同一 CRO 设定下，较响的声音波形更高。离声源越远，amplitude 变小，声音越弱。"
+  },
+  {
+   "id": "p16-c029",
+   "sec": "16.2",
+   "st": "Sound",
+   "k": "property",
+   "t": "Quality / timbre (音品)",
+   "s": "**Quality** 由 waveform（波形形状）决定。不同乐器奏同一音（同 f、同 amplitude）波形不同，所以听得出是钢琴还是小提琴。",
+   "ex": "小提琴与长笛同奏 A 440 Hz：CRO 上周期相同，但形状不同。"
+  },
+  {
+   "id": "p16-c030",
+   "sec": "16.2",
+   "st": "Sound",
+   "k": "definition",
+   "t": "Musical note vs noise (乐音与噪音)",
+   "s": "**Musical note**：波形规则、重复（periodic）。**Noise**：波形不规则、没有固定周期，令人不舒服。"
+  },
+  {
+   "id": "p16-c031",
+   "sec": "16.2",
+   "st": "Sound",
+   "k": "definition",
+   "t": "Sound intensity level (声强级, dB)",
+   "s": "用 **decibel (dB)** 表示声强级。**Threshold of hearing**（刚好听到）= 0 dB。每增加 10 dB，sound intensity 变为 10 倍：增加 $10n$ dB ⇒ 强度 × $10^{n}$。",
+   "ex": "耳语约 20–30 dB；繁忙街道约 70–80 dB；长时间 85 dB 以上会损害听力。",
+   "rem": "+10 dB ⇒ I×10；+20 dB ⇒ I×100",
+   "wo": "dB 不是线性：60 dB 不是 30 dB 的两倍响，强度是 1000 倍。"
+  },
+  {
+   "id": "p16-c032",
+   "sec": "16.2",
+   "st": "Sound",
+   "k": "link",
+   "t": "Noise reduction (减低噪音)",
+   "s": "三个方法：① 在声源减少（换安静机器、消音器）；② 在传播途中阻隔（隔音墙、双层玻璃、吸音材料如地毯/窗帘）；③ 在接收者处保护（耳塞、耳罩）。"
+  },
+  {
+   "id": "p16-c033",
+   "sec": "16.2",
+   "st": "Sound",
+   "k": "common-mistake",
+   "t": "String vs sound wave (弦振动与声波)",
+   "s": "弦振动产生的声波与弦的 **frequency 相同**，但 wavelength 和 speed 不同（波速由介质决定）。",
+   "wo": "不要以为声波的 λ 等于弦上波的 λ。"
+  },
+  {
+   "id": "p16-c034",
+   "sec": "16.3",
+   "st": "Comparison of light and sound",
+   "k": "property",
+   "t": "Nature: light vs sound (性质比较)",
+   "s": "| | light | sound |\n| 类型 | electromagnetic, transverse | mechanical, longitudinal |\n| 介质 | 不需要，真空最快 | 需要，真空不能传 |\n| 速度 | 空气约 $3\\times10^8\\ \\mathrm{m\\,s^{-1}}$ | 空气约 $340\\ \\mathrm{m\\,s^{-1}}$ |\n| 由气体进液体 | 速度 ↓ | 速度 ↑ |"
+  },
+  {
+   "id": "p16-c035",
+   "sec": "16.3",
+   "st": "Comparison of light and sound",
+   "k": "property",
+   "t": "Wavelength: light vs sound (波长比较)",
+   "s": "可见光 λ 约 400–750 nm，**远小于** 日常物体；可听声 λ 约 0.02–20 m，与门口、人、墙角等 **大小相近**。所以声音容易衍射绕过障碍物，光几乎不会。",
+   "ex": "隔着墙角听得到人说话，却看不到人。"
+  },
+  {
+   "id": "p16-c036",
+   "sec": "16.3",
+   "st": "Comparison of light and sound",
+   "k": "explanation",
+   "t": "Reflection of light and sound (反射)",
+   "s": "两者都遵守 law of reflection。光：镜面成像。声：**echo**（回声），硬而光滑的表面反射强；软而多孔的表面（布、海绵）吸声。多次反射造成 **reverberation**（混响）。"
+  },
+  {
+   "id": "p16-c037",
+   "sec": "16.3",
+   "st": "Comparison of light and sound",
+   "k": "explanation",
+   "t": "Refraction of light and sound (折射)",
+   "s": "两者进入不同速度的介质都会折射，但方向相反：光由空气进水速度变慢 ⇒ **偏向 normal**；声由空气进水速度变快 ⇒ **偏离 normal**。空气层温度不同也会令声音/无线电波弯曲。",
+   "wo": "判断偏向法线与否看速度变化：速度变慢 → 偏向 normal。"
+  },
+  {
+   "id": "p16-c038",
+   "sec": "16.3",
+   "st": "Comparison of light and sound",
+   "k": "explanation",
+   "t": "Interference of sound (声的干涉)",
+   "s": "两个接同一 signal generator 的喇叭是 coherent sources。沿与喇叭平行的线移动麦克风，会听到 **响、静交替**；path difference $= m\\lambda$ 处响，$=(m+\\tfrac12)\\lambda$ 处静。可用 $\\Delta y=\\lambda D/a$ 估计相邻响点距离（$D\\gg a$ 时）。",
+   "wo": "静点通常不是完全无声：两波到达时 amplitude 不完全相等，且有墙壁反射。"
+  },
+  {
+   "id": "p16-c039",
+   "sec": "16.3",
+   "st": "Comparison of light and sound",
+   "k": "condition",
+   "t": "Why light interference is harder (光干涉为何难见)",
+   "s": "光要明显衍射/干涉，缝宽和缝距必须极小（~mm 以下），因为 λ 极短。用大缝（几 cm）时声音可以干涉，换成光则在中央也接收不到，因为光不衍射，直线传播被挡住。"
+  },
+  {
+   "id": "p16-c040",
+   "sec": "16.3",
+   "st": "Comparison of light and sound",
+   "k": "link",
+   "t": "Choosing waves for applications (应用选择)",
+   "s": "水中测深用 ultrasound：EM wave（如 microwave）在水中被强烈吸收。与卫星通讯用 microwave：声音不能在太空真空传播。打雷先见闪电后闻雷声：光速远大于声速，计算距离时光的传播时间可忽略。"
+  },
+  {
+   "id": "p16-c041",
+   "sec": "16.3",
+   "st": "Comparison of light and sound",
+   "k": "common-mistake",
+   "t": "EM speeds in media (介质中的电磁波速度)",
+   "s": "真空中所有 EM wave 速度相同；但在玻璃、水等介质里，不同 EM wave（如 light 和 gamma rays）速度可以不同。",
+   "wo": "「所有 EM wave 速度都一样」只在 vacuum 成立。"
+  }
+ ],
+ "items": [
+  {
+   "id": "p16-e01",
+   "ty": "example",
+   "l": "Example 1",
+   "sec": "16.1",
+   "st": "Light",
+   "sk": "c = fλ, EM spectrum",
+   "lvl": "1",
+   "qt": "A Wi-Fi router emits microwaves of frequency $2.4\\ \\mathrm{GHz}$. Find the wavelength in air.",
+   "stx": "$c=f\\lambda$\n$\\lambda=\\dfrac{3\\times10^{8}}{2.4\\times10^{9}}=0.125\\ \\mathrm{m}$ (12.5 cm)。\n落在 microwave 范围（约 $10^{-1}$–$10^{-3}$ m）内。"
+  },
+  {
+   "id": "p16-e02",
+   "ty": "example",
+   "l": "Example 2",
+   "sec": "16.1",
+   "st": "Light",
+   "sk": "Δy = λD/a",
+   "lvl": "3",
+   "qt": "In a double-slit experiment, the slit separation is $0.40\\ \\mathrm{mm}$ and the screen is $2.5\\ \\mathrm{m}$ away. 7 consecutive bright fringes span $21\\ \\mathrm{mm}$ on the screen. (a) Find the wavelength. (b) The screen is moved to $1.5\\ \\mathrm{m}$. Find the new fringe separation.",
+   "stx": "(a) 7 条明纹 → 6 个间隔：$\\Delta y=21/6=3.5\\ \\mathrm{mm}$\n$\\lambda=\\dfrac{a\\Delta y}{D}=\\dfrac{(0.40\\times10^{-3})(3.5\\times10^{-3})}{2.5}=5.6\\times10^{-7}\\ \\mathrm{m}=560\\ \\mathrm{nm}$\n(b) $\\Delta y\\propto D$：$\\Delta y'=3.5\\times\\dfrac{1.5}{2.5}=2.1\\ \\mathrm{mm}$"
+  },
+  {
+   "id": "p16-e03",
+   "ty": "example",
+   "l": "Example 3",
+   "sec": "16.1",
+   "st": "Light",
+   "sk": "d sinθ = mλ",
+   "lvl": "3",
+   "qt": "Light of wavelength $500\\ \\mathrm{nm}$ falls normally on a grating with $300$ lines per mm. (a) Find the angle of the 2nd order bright fringe. (b) Find the highest order observable. (c) How many bright fringes in total can be seen?",
+   "stx": "$d=\\dfrac{1}{300}\\ \\mathrm{mm}=3.33\\times10^{-6}\\ \\mathrm{m}$\n(a) $\\sin\\theta_2=\\dfrac{2\\lambda}{d}=\\dfrac{2(500\\times10^{-9})}{3.33\\times10^{-6}}=0.300$ ⇒ $\\theta_2=17.5^\\circ$\n(b) $d/\\lambda=6.67$ ⇒ $m_{max}=6$\n(c) 两侧各 6 条 + 中央 1 条 = 13 条。"
+  },
+  {
+   "id": "p16-d01",
+   "ty": "drill",
+   "l": "Practice 1",
+   "sec": "16.1",
+   "st": "Light",
+   "sk": "c = fλ, EM spectrum",
+   "lvl": "1",
+   "qt": "An EM wave has frequency $5.0\\times10^{14}\\ \\mathrm{Hz}$ in vacuum. Find its wavelength and name the region of the EM spectrum.",
+   "at": "$6.0\\times10^{-7}$ m (600 nm), visible light",
+   "sx": "$\\lambda=c/f=3\\times10^{8}/5.0\\times10^{14}=6.0\\times10^{-7}\\ \\mathrm{m}=600\\ \\mathrm{nm}$，在 400–750 nm 内 ⇒ visible light（橙红色）。"
+  },
+  {
+   "id": "p16-d02",
+   "ty": "drill",
+   "l": "Practice 2",
+   "sec": "16.1",
+   "st": "Light",
+   "sk": "Δy = λD/a",
+   "lvl": "2",
+   "qt": "Light of wavelength $600\\ \\mathrm{nm}$ passes through two slits $0.30\\ \\mathrm{mm}$ apart. The screen is $2.0\\ \\mathrm{m}$ away. Find the fringe separation.",
+   "at": "4.0 mm",
+   "sx": "$\\Delta y=\\dfrac{\\lambda D}{a}=\\dfrac{(600\\times10^{-9})(2.0)}{0.30\\times10^{-3}}=4.0\\times10^{-3}\\ \\mathrm{m}=4.0\\ \\mathrm{mm}$"
+  },
+  {
+   "id": "p16-d03",
+   "ty": "drill",
+   "l": "Practice 3",
+   "sec": "16.1",
+   "st": "Light",
+   "sk": "Δy = λD/a",
+   "lvl": "3",
+   "qt": "In a double-slit set-up ($a=0.50\\ \\mathrm{mm}$, $D=1.5\\ \\mathrm{m}$), 10 consecutive bright fringes span $18\\ \\mathrm{mm}$. Find λ. If green light is replaced by red light, state how the fringe pattern changes.",
+   "at": "λ ≈ 667 nm (6.7×10⁻⁷ m); fringes spread further apart",
+   "sx": "10 条 → 9 间隔：$\\Delta y=18/9=2.0\\ \\mathrm{mm}$\n$\\lambda=\\dfrac{a\\Delta y}{D}=\\dfrac{(0.50\\times10^{-3})(2.0\\times10^{-3})}{1.5}=6.67\\times10^{-7}\\ \\mathrm{m}$\nred λ 更长 ⇒ Δy 变大，条纹更疏。"
+  },
+  {
+   "id": "p16-d04",
+   "ty": "drill",
+   "l": "Practice 4",
+   "sec": "16.1",
+   "st": "Light",
+   "sk": "d sinθ = mλ",
+   "lvl": "3",
+   "qt": "Light of wavelength $550\\ \\mathrm{nm}$ is incident normally on a grating of $400$ lines per mm. Find (a) the angle of the 1st order maximum, (b) the highest order.",
+   "at": "(a) 12.7°  (b) 4th order",
+   "sx": "$d=1/400\\ \\mathrm{mm}=2.5\\times10^{-6}\\ \\mathrm{m}$\n(a) $\\sin\\theta_1=550\\times10^{-9}/2.5\\times10^{-6}=0.22$ ⇒ $\\theta_1=12.7^\\circ$\n(b) $d/\\lambda=4.55$ ⇒ $m_{max}=4$"
+  },
+  {
+   "id": "p16-d05",
+   "ty": "drill",
+   "l": "Practice 5",
+   "sec": "16.1",
+   "st": "Light",
+   "sk": "Grating spectra overlap",
+   "lvl": "4",
+   "qt": "White light (400–700 nm) falls normally on a grating. Does the 2nd order spectrum overlap with the 3rd order spectrum? Show your reasoning.",
+   "at": "Yes, they overlap",
+   "sx": "比较 $\\sin\\theta=m\\lambda/d$：2nd order 最远端 red：$2\\times700=1400$ nm；3rd order 最近端 violet：$3\\times400=1200$ nm。\n因 1200 < 1400，3rd order 的 violet 在 2nd order 的 red 之内 ⇒ 重叠。（与 d 无关。）"
+  },
+  {
+   "id": "p16-d06",
+   "ty": "drill",
+   "l": "Practice 6",
+   "sec": "16.1",
+   "st": "Light",
+   "sk": "Diffraction conditions",
+   "lvl": "2",
+   "qt": "A narrow slit is lit by monochromatic light. Which change makes the central bright band wider? A. use a wider slit  B. use blue light instead of red  C. use red light instead of blue  D. use a brighter source",
+   "at": "C",
+   "sx": "衍射程度随 λ ↑、缝宽 ↓ 而增加。red λ 比 blue 长 ⇒ 散得更开，中央明纹更宽。亮度不影响宽度；加宽缝会令衍射减弱。"
+  },
+  {
+   "id": "p16-e04",
+   "ty": "example",
+   "l": "Example 4",
+   "sec": "16.2",
+   "st": "Sound",
+   "sk": "CRO reading, v = fλ",
+   "lvl": "2",
+   "qt": "A note is displayed on a CRO with time base $2\\ \\mathrm{ms\\,div^{-1}}$. One complete wave occupies 4 divisions. Find the frequency and the wavelength in air ($v=340\\ \\mathrm{m\\,s^{-1}}$).",
+   "stx": "$T=4\\times2=8\\ \\mathrm{ms}$\n$f=1/T=1/0.008=125\\ \\mathrm{Hz}$\n$\\lambda=v/f=340/125=2.72\\ \\mathrm{m}$"
+  },
+  {
+   "id": "p16-e05",
+   "ty": "example",
+   "l": "Example 5",
+   "sec": "16.2",
+   "st": "Sound",
+   "sk": "Echo",
+   "lvl": "2",
+   "qt": "A student stands $85\\ \\mathrm{m}$ from a tall wall and claps. The echo is heard $0.50\\ \\mathrm{s}$ later. Find the speed of sound. Why should she clap many times in rhythm instead of timing one clap?",
+   "stx": "声音来回距离 $=2\\times85=170\\ \\mathrm{m}$\n$v=170/0.50=340\\ \\mathrm{m\\,s^{-1}}$\n单次 0.5 s 太短，人手计时反应时间误差大；连续拍手，量多次回声总时间再平均，减少误差。"
+  },
+  {
+   "id": "p16-d07",
+   "ty": "drill",
+   "l": "Practice 7",
+   "sec": "16.2",
+   "st": "Sound",
+   "sk": "Sonar",
+   "lvl": "2",
+   "qt": "A ship sends an ultrasound pulse down and receives the echo from the sea bed $0.80\\ \\mathrm{s}$ later. Speed of sound in sea water $=1500\\ \\mathrm{m\\,s^{-1}}$. Find the depth.",
+   "at": "600 m",
+   "sx": "$d=\\dfrac{vt}{2}=\\dfrac{1500\\times0.80}{2}=600\\ \\mathrm{m}$"
+  },
+  {
+   "id": "p16-d08",
+   "ty": "drill",
+   "l": "Practice 8",
+   "sec": "16.2",
+   "st": "Sound",
+   "sk": "Audible range",
+   "lvl": "1",
+   "qt": "Find the longest and shortest wavelengths of audible sound in air ($340\\ \\mathrm{m\\,s^{-1}}$).",
+   "at": "17 m and 0.017 m",
+   "sx": "最低 20 Hz：$\\lambda=340/20=17\\ \\mathrm{m}$\n最高 20 000 Hz：$\\lambda=340/20000=0.017\\ \\mathrm{m}$"
+  },
+  {
+   "id": "p16-d09",
+   "ty": "drill",
+   "l": "Practice 9",
+   "sec": "16.2",
+   "st": "Sound",
+   "sk": "Pitch, loudness, quality",
+   "lvl": "2",
+   "qt": "On a CRO (same settings), note P shows 3 waves across the screen with peak height 2 div. Note Q shows 6 waves with peak height 1 div, same shape. Compare their pitch and loudness, and give the ratio $f_Q:f_P$.",
+   "at": "Q higher pitch, P louder; f_Q : f_P = 2 : 1",
+   "sx": "同屏宽 Q 有两倍波数 ⇒ $f_Q=2f_P$ ⇒ Q 音调较高。P amplitude 较大 ⇒ P 较响。波形相同 ⇒ quality 相同。"
+  },
+  {
+   "id": "p16-d10",
+   "ty": "drill",
+   "l": "Practice 10",
+   "sec": "16.2",
+   "st": "Sound",
+   "sk": "Sound intensity level",
+   "lvl": "3",
+   "qt": "A machine produces $50\\ \\mathrm{dB}$. (a) A second identical machine runs too; the intensity doubles. Is the level 100 dB? (b) A sound drops from $90\\ \\mathrm{dB}$ to $30\\ \\mathrm{dB}$. By what factor does the intensity fall?",
+   "at": "(a) No (only ~53 dB)  (b) 10⁶ (one millionth)",
+   "sx": "(a) dB 是对数刻度：强度 ×2 只增加约 3 dB，约 53 dB，不是 100 dB。\n(b) 减少 60 dB = 6 个 10 dB ⇒ 强度变为 $10^{-6}$ 倍。"
+  },
+  {
+   "id": "p16-d11",
+   "ty": "drill",
+   "l": "Practice 11",
+   "sec": "16.2",
+   "st": "Sound",
+   "sk": "Speed in different media",
+   "lvl": "3",
+   "qt": "A hammer strikes one end of a steel rail $1.7\\ \\mathrm{km}$ long. A worker at the other end hears two sounds, one through the rail and one through the air. Speed in steel $=5000\\ \\mathrm{m\\,s^{-1}}$. Find the time between the two sounds.",
+   "at": "≈ 4.7 s",
+   "sx": "$t_{air}=1700/340=5.0\\ \\mathrm{s}$\n$t_{steel}=1700/5000=0.34\\ \\mathrm{s}$\n时间差 $=5.0-0.34=4.66\\approx4.7\\ \\mathrm{s}$（钢轨的先到）"
+  },
+  {
+   "id": "p16-e06",
+   "ty": "example",
+   "l": "Example 6",
+   "sec": "16.3",
+   "st": "Comparison of light and sound",
+   "sk": "Two-source sound interference",
+   "lvl": "3",
+   "qt": "Two loudspeakers connected to the same signal generator emit $1200\\ \\mathrm{Hz}$ sound. Point X is $3.40\\ \\mathrm{m}$ from one speaker and $4.25\\ \\mathrm{m}$ from the other. Is X loud or quiet? If light from two bulbs is used in the same arrangement, why are no fringes seen?",
+   "stx": "$\\lambda=340/1200=0.2833\\ \\mathrm{m}$\npath difference $=4.25-3.40=0.85\\ \\mathrm{m}$\n$0.85/0.2833=3.0$ ⇒ path difference $=3\\lambda$ ⇒ constructive ⇒ **loud**。\n两个灯泡不是 coherent sources（相位随机变化），而且光 λ 极短，干涉条纹间距极小，所以看不到条纹。"
+  },
+  {
+   "id": "p16-e07",
+   "ty": "example",
+   "l": "Example 7",
+   "sec": "16.3",
+   "st": "Comparison of light and sound",
+   "sk": "Light vs sound reasoning",
+   "lvl": "2",
+   "qt": "Explain why you can hear a friend talking around the corner of a building but cannot see him.",
+   "stx": "可听声 λ（约 0.02–20 m）与墙角/门口大小相近 ⇒ 声音明显 diffraction，绕过墙角。\n可见光 λ（约 $5\\times10^{-7}$ m）远小于建筑物 ⇒ 几乎不衍射，直线传播被挡住。"
+  },
+  {
+   "id": "p16-d12",
+   "ty": "drill",
+   "l": "Practice 12",
+   "sec": "16.3",
+   "st": "Comparison of light and sound",
+   "sk": "Light vs sound speeds",
+   "lvl": "2",
+   "qt": "Thunder is heard $5.0\\ \\mathrm{s}$ after the lightning flash. (a) How far away is the lightning? (b) How long does the flash take to arrive, and can it be ignored?",
+   "at": "(a) 1700 m  (b) ≈ 5.7 μs, yes negligible",
+   "sx": "(a) $d=340\\times5.0=1700\\ \\mathrm{m}$\n(b) $t=1700/3\\times10^{8}=5.7\\times10^{-6}\\ \\mathrm{s}$，远小于 5 s，可忽略。"
+  },
+  {
+   "id": "p16-d13",
+   "ty": "drill",
+   "l": "Practice 13",
+   "sec": "16.3",
+   "st": "Comparison of light and sound",
+   "sk": "Two-source sound interference",
+   "lvl": "3",
+   "qt": "Two coherent loudspeakers emit $680\\ \\mathrm{Hz}$ sound in phase. Point Y has a path difference of $1.25\\ \\mathrm{m}$. Is Y a loud or quiet point? Why is the sound at Y not completely silent?",
+   "at": "Quiet point (path diff = 2.5λ)",
+   "sx": "$\\lambda=340/680=0.50\\ \\mathrm{m}$；$1.25/0.50=2.5$ ⇒ $(2+\\tfrac12)\\lambda$ ⇒ destructive ⇒ quiet。\n不完全无声：两波到 Y 的距离不同，amplitude 不相等，不能完全抵消；墙壁反射声也会到达。"
+  },
+  {
+   "id": "p16-d14",
+   "ty": "drill",
+   "l": "Practice 14",
+   "sec": "16.3",
+   "st": "Comparison of light and sound",
+   "sk": "Two-source sound interference",
+   "lvl": "3",
+   "qt": "Two speakers $1.0\\ \\mathrm{m}$ apart emit $1700\\ \\mathrm{Hz}$ sound in phase. A microphone moves along a line $8.0\\ \\mathrm{m}$ away, parallel to the speakers. Estimate the distance between adjacent loud points. If the frequency is doubled, what happens?",
+   "at": "1.6 m; halves to 0.8 m",
+   "sx": "$\\lambda=340/1700=0.20\\ \\mathrm{m}$\n$\\Delta y=\\lambda D/a=0.20\\times8.0/1.0=1.6\\ \\mathrm{m}$\nf ×2 ⇒ λ 减半 ⇒ Δy = 0.8 m。"
+  },
+  {
+   "id": "p16-d15",
+   "ty": "drill",
+   "l": "Practice 15",
+   "sec": "16.3",
+   "st": "Comparison of light and sound",
+   "sk": "Refraction direction",
+   "lvl": "2",
+   "qt": "Light and sound both travel from air into water at $30^\\circ$ to the normal. State, for each, whether it bends towards or away from the normal, with reason.",
+   "at": "Light: towards normal; sound: away from normal",
+   "sx": "光在水中速度变慢 ⇒ 偏向 normal。声在水中速度变快（约 340 → 1500 $\\mathrm{m\\,s^{-1}}$）⇒ 偏离 normal。"
+  },
+  {
+   "id": "p16-d16",
+   "ty": "drill",
+   "l": "Practice 16",
+   "sec": "16.3",
+   "st": "Comparison of light and sound",
+   "sk": "Choosing waves",
+   "lvl": "2",
+   "qt": "Explain why (a) a submarine uses ultrasound rather than microwaves to detect objects underwater, and (b) a ship uses microwaves rather than ultrasound to talk to a satellite.",
+   "at": "(a) microwaves absorbed by water (b) sound can't cross vacuum of space",
+   "sx": "(a) EM wave 在水中被强烈吸收，传不远；超声波在水中传得好，λ 短、方向性好。\n(b) 声音是 mechanical wave，需介质，不能穿越太空真空；microwave 可在真空传播且能穿过大气。"
+  }
+ ],
+ "nc": 41,
+ "ne": 7,
+ "np": 16
+}

@@ -1,0 +1,690 @@
+{
+ "id": "p-17",
+ "n": 17,
+ "t": "Reflection of Light",
+ "book": "phy-b3",
+ "pdf": "",
+ "ki": [],
+ "sets": [],
+ "cards": [
+  {
+   "id": "p17-c001",
+   "sec": "17.1",
+   "st": "Light and vision",
+   "k": "definition",
+   "t": "Optics & light ray (光学, 光线)",
+   "s": "研究光的学科叫 optics。在 optics 里把光看成一束束 rays，每条 ray 在同一 medium 里沿直线前进。画图时用直线表示路径，加箭头表示传播方向。",
+   "rem": "ray 一定要画箭头"
+  },
+  {
+   "id": "p17-c002",
+   "sec": "17.1",
+   "st": "Light and vision",
+   "k": "definition",
+   "t": "Parallel / convergent / divergent beam",
+   "s": "一束光可以是 parallel（光线互相平行）、convergent（会聚，光线向一点靠拢）或 divergent（发散，光线从一点散开）。",
+   "ex": "手电筒调焦：可以得到平行光、会聚到一点的光或散开的光"
+  },
+  {
+   "id": "p17-c003",
+   "sec": "17.1",
+   "st": "Light and vision",
+   "k": "definition",
+   "t": "Luminous object (发光体)",
+   "s": "自己会发光的物体叫 luminous object；自己不发光、只反射别处来的光的叫 non-luminous object。",
+   "ex": "太阳、点亮的灯泡、蜡烛火焰是 luminous；月亮、火星、镜子、钻石、书本是 non-luminous",
+   "wo": "月亮和行星不发光，只是反射太阳光；镜子和钻石亮也只是反射"
+  },
+  {
+   "id": "p17-c004",
+   "sec": "17.1",
+   "st": "Light and vision",
+   "k": "explanation",
+   "t": "How we see (看见物体的条件)",
+   "s": "光从物体进入眼睛，我们才看见它。看 non-luminous 物体必须有光源：光源发出的光被物体反射进眼睛。没有光就看不见（no light no sight）。"
+  },
+  {
+   "id": "p17-c005",
+   "sec": "17.1",
+   "st": "Light and vision",
+   "k": "explanation",
+   "t": "Colour of objects seen",
+   "s": "红色交通灯：灯本身发出红光进入眼睛。穿红衣的人：衣服把照在上面的红光反射进眼睛。如果照在红衣上的光里没有红色，衣服就会看起来发暗。"
+  },
+  {
+   "id": "p17-c006",
+   "sec": "17.1",
+   "st": "Light and vision",
+   "k": "method-idea",
+   "t": "Ray diagram for seeing an object",
+   "s": "真实情况是一锥光（cone of rays）进入眼睛。画图时，点物体只需画一对从物体发散到眼睛的光线；大物体则从两端（如顶部和底部）各画一锥光到眼睛。",
+   "wo": "箭头方向一定是从物体指向眼睛，不是从眼睛射出"
+  },
+  {
+   "id": "p17-c007",
+   "sec": "17.1",
+   "st": "Light and vision",
+   "k": "property",
+   "t": "Distance and divergence",
+   "s": "物体越远，进入眼睛的光线越不发散；物体在无穷远（如星星），光线到达眼睛时可看作平行。",
+   "ex": "读书时字的光线 divergent；星光 parallel"
+  },
+  {
+   "id": "p17-c008",
+   "sec": "17.1",
+   "st": "Light and vision",
+   "k": "property",
+   "t": "Speed of light in air",
+   "s": "光在空气中速度约 $3\\times10^8\\ \\mathrm{m\\,s^{-1}}$，比子弹（约 $300\\ \\mathrm{m\\,s^{-1}}$）快一百万倍，所以普通相机拍不到光在传播。",
+   "rem": "$t=\\dfrac{d}{c}$, $c\\approx3\\times10^8\\ \\mathrm{m\\,s^{-1}}$"
+  },
+  {
+   "id": "p17-c009",
+   "sec": "17.1",
+   "st": "Light and vision",
+   "k": "link",
+   "t": "Light without heat (fireflies, bulbs)",
+   "s": "灯丝通电变得很热而发光，过程中没有化学变化；萤火虫则靠体内化学物质与氧反应发出淡绿色光，几乎不发热，靠控制氧气供应来闪烁。（课外知识）"
+  },
+  {
+   "id": "p17-c010",
+   "sec": "17.2",
+   "st": "Reflection",
+   "k": "definition",
+   "t": "Reflection (反射)",
+   "s": "光线射到光滑表面后被弹回原来的介质，这个现象叫 reflection。"
+  },
+  {
+   "id": "p17-c011",
+   "sec": "17.2",
+   "st": "Reflection",
+   "k": "definition",
+   "t": "Incident ray, reflected ray, normal",
+   "s": "Incident ray（入射线）：射到表面的光线。Reflected ray（反射线）：离开表面的光线。Normal（法线）：在入射点画的、垂直于表面的辅助线，画成虚线。"
+  },
+  {
+   "id": "p17-c012",
+   "sec": "17.2",
+   "st": "Reflection",
+   "k": "definition",
+   "t": "Angle of incidence i, angle of reflection r",
+   "s": "Angle of incidence $i$ = incident ray 与 normal 的夹角；angle of reflection $r$ = reflected ray 与 normal 的夹角。",
+   "wo": "角度从 normal 量起，不是从镜面量起：题目给光线与镜面夹 $\\theta$，则 $i=90^\\circ-\\theta$"
+  },
+  {
+   "id": "p17-c013",
+   "sec": "17.2",
+   "st": "Reflection",
+   "k": "property",
+   "t": "Laws of reflection (反射定律)",
+   "s": "① incident ray、reflected ray 和 normal 在同一平面上；② $r=i$。",
+   "rem": "$r=i$，两条都要会写"
+  },
+  {
+   "id": "p17-c014",
+   "sec": "17.2",
+   "st": "Reflection",
+   "k": "method-idea",
+   "t": "Experiment: verifying the laws of reflection",
+   "s": "用 ray box（单缝）把一条光线射到放在量角器 90°–90° 线上的平面镜，记下 $i$，量出 $r$；改变 $i$ 多次重复，比较每组数据，得到 $r=i$。注意 ray box 会很热。",
+   "rem": "镜子的反射面（背面镀银层）要对准 90°–90° 线"
+  },
+  {
+   "id": "p17-c015",
+   "sec": "17.2",
+   "st": "Reflection",
+   "k": "explanation",
+   "t": "Why the back of the mirror is on the line",
+   "s": "普通玻璃镜真正反射光的是背后的镀银层，不是前面的玻璃面，所以要把镜子背面对准量角器的 90°–90° 线，量出来的角才准。反射光边缘模糊，是因为玻璃前表面也有少量反射，加上光线本身有一定宽度。"
+  },
+  {
+   "id": "p17-c016",
+   "sec": "17.2",
+   "st": "Reflection",
+   "k": "method-idea",
+   "t": "Completing a reflection diagram",
+   "s": "步骤：① 在入射点画 normal（虚线，标直角）；② 标出 $i$；③ 按 $r=i$ 画 reflected ray 并标 $r$；④ reflected ray 别忘了箭头。",
+   "wo": "忘记画 reflected ray 的箭头；normal 画成实线"
+  },
+  {
+   "id": "p17-c017",
+   "sec": "17.2",
+   "st": "Reflection",
+   "k": "property",
+   "t": "Normal on a curved surface",
+   "s": "光射到曲面时，normal 垂直于该点的切线（对圆弧就是沿半径方向）。$r=i$ 仍成立，反射线在 normal 的另一侧，不会拐弯，也不会沿表面走。"
+  },
+  {
+   "id": "p17-c018",
+   "sec": "17.2",
+   "st": "Reflection",
+   "k": "property",
+   "t": "Two perpendicular mirrors",
+   "s": "光线依次被两块互相垂直的平面镜反射后，出射光与入射光平行、方向相反。整个装置绕交点转一点点，出射方向不变。",
+   "ex": "自行车尾灯、角反射器就是这个原理"
+  },
+  {
+   "id": "p17-c019",
+   "sec": "17.2",
+   "st": "Reflection",
+   "k": "property",
+   "t": "Rotating a mirror by θ",
+   "s": "入射光不动，平面镜转过 $\\theta$，normal 也转 $\\theta$，反射光转过 $2\\theta$，方向与镜子转向相同。",
+   "rem": "镜转 $\\theta$ → 反射光转 $2\\theta$"
+  },
+  {
+   "id": "p17-c020",
+   "sec": "17.3",
+   "st": "Mirror image",
+   "k": "definition",
+   "t": "Lateral inversion (横向倒置)",
+   "s": "镜中或水中的像左右对调，叫 laterally inverted。",
+   "ex": "举起右手，镜中的人举起的是“左手”；文字在镜中变成反写"
+  },
+  {
+   "id": "p17-c021",
+   "sec": "17.3",
+   "st": "Mirror image",
+   "k": "method-idea",
+   "t": "Experiment: locating a plane-mirror image",
+   "s": "用 ray box 把一束 divergent 光线射向平面镜，在纸上描出反射光，把反射光向镜后延长，交于一点，在交点立一支铅笔。去掉缝板从不同位置看：灯泡的像与铅笔始终重合 → 像就在交点。换 ray box 位置重复。",
+   "rem": "铅笔用来标记像的位置；增减缝数或换大小镜子，像的位置不变"
+  },
+  {
+   "id": "p17-c022",
+   "sec": "17.3",
+   "st": "Mirror image",
+   "k": "definition",
+   "t": "Image & virtual image (像, 虚像)",
+   "s": "点物 $O$ 的光经平面镜反射后是发散的，看起来像从镜后一点 $I$ 发出，$I$ 就是像。光线只是“看起来”来自像，实际上并没有经过那里，这种像叫 virtual image。",
+   "wo": "说“反射光真的从虚像发出”是错的"
+  },
+  {
+   "id": "p17-c023",
+   "sec": "17.3",
+   "st": "Mirror image",
+   "k": "definition",
+   "t": "Object distance & image distance (物距, 像距)",
+   "s": "Object distance = 物体到镜面的垂直距离；image distance = 像到镜面的垂直距离。平面镜中二者永远相等，且物与像的连线垂直于镜面。",
+   "rem": "$d_i=d_o$，$OI\\perp$ mirror"
+  },
+  {
+   "id": "p17-c024",
+   "sec": "17.3",
+   "st": "Mirror image",
+   "k": "property",
+   "t": "Image size",
+   "s": "把大物体看成很多点物，每点都满足像距 = 物距，所以像与物大小相同（$h_i=h_o$）。像的大小与你离镜多远无关，只是远了“看起来”小。",
+   "wo": "以为走近镜子像会变大"
+  },
+  {
+   "id": "p17-c025",
+   "sec": "17.3",
+   "st": "Mirror image",
+   "k": "property",
+   "t": "Properties of a plane-mirror image",
+   "s": "① laterally inverted；② virtual；③ image distance = object distance；④ 像与物同样大小。另外像是 upright（正立）。",
+   "rem": "四点：左右反、虚像、等距、等大"
+  },
+  {
+   "id": "p17-c026",
+   "sec": "17.3",
+   "st": "Mirror image",
+   "k": "method-idea",
+   "t": "Ray-tracing with images",
+   "s": "画“怎样看到镜中像”时不必从反射定律开始：① 先按等距、垂直定出像 $A'B'$；② 从像 $A'$ 画一锥光到眼睛（镜后用虚线，镜前用实线）；③ 把镜面上的交点和真实物体 $A$ 连起来，箭头由 $A$ 射向镜；④ 另一端 $B$ 重复。",
+   "wo": "镜后画实线；箭头由眼睛射出；光线从像出发而不是从物体出发"
+  },
+  {
+   "id": "p17-c027",
+   "sec": "17.3",
+   "st": "Mirror image",
+   "k": "condition",
+   "t": "Can the observer see the image?",
+   "s": "把像和眼睛连起来，如果连线穿过镜子的范围（落在镜面上），就能看见；如果落在镜外，就看不见。镜子边缘对应“刚好看见”的极限情况。"
+  },
+  {
+   "id": "p17-c028",
+   "sec": "17.3",
+   "st": "Mirror image",
+   "k": "property",
+   "t": "Full-length mirror (全身镜)",
+   "s": "要看到全身，平面镜最短长度为身高的一半，与人离镜的距离无关。镜的下边缘最高放在眼睛高度的一半处，上边缘在（头顶高 + 眼高）/2 处。",
+   "rem": "$L_{\\min}=\\dfrac{h}{2}$，下缘 $\\le\\dfrac{h_{eye}}{2}$",
+   "wo": "以为要整面和人一样高的镜子；以为站远就需要更长/更短的镜"
+  },
+  {
+   "id": "p17-c029",
+   "sec": "17.3",
+   "st": "Mirror image",
+   "k": "method-idea",
+   "t": "Similar triangles in mirror problems",
+   "s": "算镜子宽度或可见范围：① 定出观察者、镜子和像的位置；② 找出相似三角形（以眼睛为顶点，一个底边是镜子，一个底边是像）；③ 用比例求解。",
+   "rem": "$\\dfrac{w}{\\text{像宽}}=\\dfrac{\\text{眼到镜}}{\\text{眼到像}}$"
+  },
+  {
+   "id": "p17-c030",
+   "sec": "17.3",
+   "st": "Mirror image",
+   "k": "link",
+   "t": "Applications of plane mirrors",
+   "s": "穿衣镜、餐厅或电梯里装大镜营造空间感、引导光线、视力检查室用镜子把视力表的距离“加倍”。",
+   "ex": "人离镜 2.5 m，视力表在人后方 1 m：像离人 2.5+2.5+1 = 6 m，房间小也能测"
+  },
+  {
+   "id": "p17-c031",
+   "sec": "17.3",
+   "st": "Mirror image",
+   "k": "property",
+   "t": "Moving mirror / moving object",
+   "s": "物体以 $v$ 垂直靠近镜子，像也以 $v$ 靠近镜子（相对地面），物与像之间以 $2v$ 互相靠近。物体不动、镜子移动 $x$，像移动 $2x$。物体平行于镜面移动，像也同向平行移动同样距离。"
+  },
+  {
+   "id": "p17-c032",
+   "sec": "17.4",
+   "st": "More about reflection",
+   "k": "definition",
+   "t": "Multiple reflection (多次反射)",
+   "s": "有些应用要用两块或更多镜子，光线先后被几块镜反射才进入眼睛，每块镜都会成像，前一块镜的像就是后一块镜的“物”。"
+  },
+  {
+   "id": "p17-c033",
+   "sec": "17.4",
+   "st": "More about reflection",
+   "k": "explanation",
+   "t": "Periscope (潜望镜)",
+   "s": "最简单的潜望镜是两块互相平行、都与竖直方向成 45° 的平面镜。光从物体先被下镜反射向上，再被上镜反射进眼睛，让人从隐蔽位置看东西。中国西汉时已用挂高的大镜加一盆水来做类似的事。"
+  },
+  {
+   "id": "p17-c034",
+   "sec": "17.4",
+   "st": "More about reflection",
+   "k": "method-idea",
+   "t": "Image distance in a periscope",
+   "s": "下镜 $M_1$ 成像 $I_1$（在 $M_1$ 下方，距离 = 物到 $M_1$ 的距离）；$I_1$ 当作 $M_2$ 的物，再成像 $I_2$。眼睛到 $I_2$ 的距离 = 物到 $M_1$ + 两镜距离 + 眼到 $M_2$。",
+   "rem": "潜望镜像距 = 光实际走过的路程总长"
+  },
+  {
+   "id": "p17-c035",
+   "sec": "17.4",
+   "st": "More about reflection",
+   "k": "property",
+   "t": "Periscope image orientation",
+   "s": "光被反射两次，左右反了两次，所以最后的像是 upright 且不左右倒置，和直接看物体一样。",
+   "ex": "看到字母“P”，物体就是“P”"
+  },
+  {
+   "id": "p17-c036",
+   "sec": "17.4",
+   "st": "More about reflection",
+   "k": "property",
+   "t": "Parallel mirrors: multiple images",
+   "s": "物体放在两块平行镜之间会形成无数个像，每个像都是另一块镜中像的再成像。同侧相隔一个的像（奇数之间或偶数之间）间距 = 2 × 两镜距离，所以远处的像不会越来越密，只是越来越暗。",
+   "wo": "以为远处的像越来越靠近"
+  },
+  {
+   "id": "p17-c037",
+   "sec": "17.4",
+   "st": "More about reflection",
+   "k": "property",
+   "t": "Two perpendicular mirrors: three images",
+   "s": "物体在两块互相垂直的镜之间，会看到 3 个像：各镜各成一个，再加一个经两镜反射的像（在角的对面）。"
+  },
+  {
+   "id": "p17-c038",
+   "sec": "17.4",
+   "st": "More about reflection",
+   "k": "definition",
+   "t": "Regular reflection (单向反射)",
+   "s": "在光滑平整表面上，平行入射光反射后仍然平行，叫 regular reflection。镜像就是靠它形成的。",
+   "ex": "平面镜、抛光金属、平静水面"
+  },
+  {
+   "id": "p17-c039",
+   "sec": "17.4",
+   "st": "More about reflection",
+   "k": "definition",
+   "t": "Diffuse reflection (漫反射)",
+   "s": "表面粗糙时，各点的 normal 方向不同，平行入射光被反射到各个方向，叫 diffuse reflection。每条光线仍遵守反射定律。",
+   "wo": "说漫反射不遵守反射定律是错的；屏幕平但不光滑，所以是 diffuse"
+  },
+  {
+   "id": "p17-c040",
+   "sec": "17.4",
+   "st": "More about reflection",
+   "k": "explanation",
+   "t": "Importance to vision",
+   "s": "没有 regular reflection 就没有镜像；没有 diffuse reflection，我们就不能从各个方向看到 non-luminous 物体。湿路面像镜子，车灯光大多被 regular reflection 反射向前方，很少回到司机眼中，所以雨夜看不清路面。"
+  },
+  {
+   "id": "p17-c041",
+   "sec": "17.4",
+   "st": "More about reflection",
+   "k": "explanation",
+   "t": "Ripples blur the image",
+   "s": "水面起波纹后变得不平，各处 normal 方向不同，反射光不再规则，变成接近 diffuse reflection，所以倒影变模糊；但每条光线仍遵守反射定律。"
+  }
+ ],
+ "items": [
+  {
+   "id": "p17-e01",
+   "ty": "example",
+   "l": "Example 1",
+   "sec": "17.1",
+   "st": "Light and vision",
+   "sk": "ray directions",
+   "lvl": "1",
+   "qt": "说明下列情况进入观察者眼睛的光线是 convergent、divergent 还是 parallel，并说明光从哪里来：\n(a) 在台灯下看桌上的一张纸条；\n(b) 晚上看一颗很远的星星；\n(c) 看 3 m 外一盏亮着的灯。",
+   "stx": "(a) 纸条是 non-luminous：台灯的光照到纸条，被纸条反射进眼睛；距离近，光线 **divergent**。\n(b) 星星是 luminous（自己发光）；距离可看作无穷远，光线 **parallel**。\n(c) 灯是 luminous，光直接从灯进入眼睛；距离有限，光线 **divergent**（但比 (a) 更不发散）。\n画图时箭头都由物体指向眼睛。"
+  },
+  {
+   "id": "p17-d01",
+   "ty": "drill",
+   "l": "Practice 1",
+   "sec": "17.1",
+   "st": "Light and vision",
+   "sk": "luminous or not",
+   "lvl": "1",
+   "qt": "判断下列物体是否 luminous：(a) 月亮 (b) 点燃的火柴 (c) 抛光的银勺 (d) 夜空中的金星 (e) 正在显示画面的手机屏幕。",
+   "at": "(b)、(e) luminous；(a)、(c)、(d) non-luminous",
+   "sx": "(a) 月亮只反射太阳光 → non-luminous。\n(b) 火焰自己发光 → luminous。\n(c) 银勺很亮但只是反射 → non-luminous。\n(d) 金星是行星，反射太阳光 → non-luminous。\n(e) 屏幕自己发光 → luminous。"
+  },
+  {
+   "id": "p17-d02",
+   "ty": "drill",
+   "l": "Practice 2",
+   "sec": "17.1",
+   "st": "Light and vision",
+   "sk": "t = d/c",
+   "lvl": "2",
+   "qt": "光在空气中速度取 $3.0\\times10^8\\ \\mathrm{m\\,s^{-1}}$。(a) 光走过一个 45 m 长的礼堂要多久？(b) 一颗以 $400\\ \\mathrm{m\\,s^{-1}}$ 飞行的子弹在这段时间内走了多远？",
+   "at": "(a) $1.5\\times10^{-7}\\ \\mathrm{s}$ (b) $6\\times10^{-5}\\ \\mathrm{m}$",
+   "sx": "(a) $t=\\dfrac{d}{c}=\\dfrac{45}{3.0\\times10^8}=1.5\\times10^{-7}\\ \\mathrm{s}$\n(b) $s=vt=400\\times1.5\\times10^{-7}=6.0\\times10^{-5}\\ \\mathrm{m}$（只有 0.06 mm），说明光快得多。"
+  },
+  {
+   "id": "p17-d03",
+   "ty": "drill",
+   "l": "Practice 3",
+   "sec": "17.1",
+   "st": "Light and vision",
+   "sk": "seeing in the dark",
+   "lvl": "2",
+   "qt": "一个房间完全黑暗，桌上放着一个红苹果。(a) 为什么看不见苹果？(b) 开一盏只发出蓝光的灯，苹果看起来会怎样？简单解释。",
+   "at": "(a) 没有光被苹果反射进眼睛 (b) 看起来很暗/接近黑色",
+   "sx": "(a) 苹果是 non-luminous，没有光源时没有光照到它，也就没有光从它反射进眼睛，所以看不见。\n(b) 红苹果主要反射红光；蓝光照上去时几乎没有光被反射进眼睛，所以它看起来很暗、近乎黑色。"
+  },
+  {
+   "id": "p17-e02",
+   "ty": "example",
+   "l": "Example 2",
+   "sec": "17.2",
+   "st": "Reflection",
+   "sk": "laws of reflection",
+   "lvl": "2",
+   "qt": "一条光线射到平面镜上，光线与镜面夹角为 $25^\\circ$。\n(a) 求入射角和反射角。\n(b) 求入射光线与反射光线的夹角。\n(c) 光线方向偏转了多少？",
+   "stx": "(a) $i=90^\\circ-25^\\circ=65^\\circ$；由反射定律 $r=i=65^\\circ$。\n(b) 夹角 $=i+r=130^\\circ$。\n(c) 入射方向延长线与反射光的夹角 $=180^\\circ-130^\\circ=50^\\circ$（也等于 $2\\times25^\\circ$）。\n画图：先画虚线 normal，标 $65^\\circ$ 两个角，反射光加箭头。"
+  },
+  {
+   "id": "p17-d04",
+   "ty": "drill",
+   "l": "Practice 4",
+   "sec": "17.2",
+   "st": "Reflection",
+   "sk": "angle to normal",
+   "lvl": "1",
+   "qt": "入射光线与反射光线的夹角为 $110^\\circ$。求 (a) 入射角；(b) 入射光线与镜面的夹角。",
+   "at": "(a) $55^\\circ$ (b) $35^\\circ$",
+   "sx": "(a) $i+r=110^\\circ$ 且 $r=i$ → $i=55^\\circ$。\n(b) 与镜面夹角 $=90^\\circ-55^\\circ=35^\\circ$。"
+  },
+  {
+   "id": "p17-d05",
+   "ty": "drill",
+   "l": "Practice 5",
+   "sec": "17.2",
+   "st": "Reflection",
+   "sk": "two perpendicular mirrors",
+   "lvl": "3",
+   "qt": "平面镜 $M_1$、$M_2$ 互相垂直。一条光线射到 $M_1$，与 $M_1$ 夹 $40^\\circ$，反射后射到 $M_2$。求 (a) 在 $M_1$ 上的反射角；(b) 在 $M_2$ 上的入射角；(c) 最后出射光与原入射光的关系。",
+   "at": "(a) $50^\\circ$ (b) $40^\\circ$ (c) 平行、方向相反",
+   "sx": "(a) $i_1=90^\\circ-40^\\circ=50^\\circ$，$r_1=50^\\circ$。\n(b) 反射光离开 $M_1$ 时与 $M_1$ 也夹 $40^\\circ$。由两镜和光线组成的三角形：与 $M_2$ 的夹角 $=180^\\circ-90^\\circ-40^\\circ=50^\\circ$，所以 $i_2=90^\\circ-50^\\circ=40^\\circ$。\n(c) 总偏转 $=2\\times40^\\circ+2\\times50^\\circ=180^\\circ$ → 出射光与入射光平行而方向相反。"
+  },
+  {
+   "id": "p17-d06",
+   "ty": "drill",
+   "l": "Practice 6",
+   "sec": "17.2",
+   "st": "Reflection",
+   "sk": "mirrors at an angle",
+   "lvl": "3",
+   "qt": "两块平面镜 $M_1$、$M_2$ 夹角 $60^\\circ$。光线射到 $M_1$，与 $M_1$ 夹 $50^\\circ$，反射后射到 $M_2$。求光线在 $M_2$ 上的反射角。",
+   "at": "$20^\\circ$",
+   "sx": "反射光离开 $M_1$ 时与 $M_1$ 夹 $50^\\circ$。\n在两镜与该光线组成的三角形中，与 $M_2$ 的夹角 $=180^\\circ-60^\\circ-50^\\circ=70^\\circ$。\n$i_2=90^\\circ-70^\\circ=20^\\circ$，所以 $r_2=20^\\circ$。"
+  },
+  {
+   "id": "p17-d07",
+   "ty": "drill",
+   "l": "Practice 7",
+   "sec": "17.2",
+   "st": "Reflection",
+   "sk": "rotating mirror",
+   "lvl": "3",
+   "qt": "一条光线以与镜面夹 $50^\\circ$ 射到平面镜上。入射光不变，平面镜转动，使光线与镜面夹角变成 $60^\\circ$。(a) 原来的反射角是多少？(b) 新的反射角是多少？(c) 反射光转过了多少度？",
+   "at": "(a) $40^\\circ$ (b) $30^\\circ$ (c) $20^\\circ$",
+   "sx": "(a) $r=i=90^\\circ-50^\\circ=40^\\circ$。\n(b) $i'=90^\\circ-60^\\circ=30^\\circ$，$r'=30^\\circ$。\n(c) 镜子转了 $10^\\circ$，反射光转 $2\\times10^\\circ=20^\\circ$。"
+  },
+  {
+   "id": "p17-e03",
+   "ty": "example",
+   "l": "Example 3",
+   "sec": "17.3",
+   "st": "Mirror image",
+   "sk": "image distance",
+   "lvl": "2",
+   "qt": "小明站在穿衣镜前 1.8 m。(a) 他和像相距多远？(b) 他向镜子走近 0.5 m，他和像现在相距多远？像的大小有什么变化？",
+   "stx": "(a) 像距 = 物距 = 1.8 m，所以相距 $1.8+1.8=3.6\\ \\mathrm{m}$。\n(b) 新物距 $=1.8-0.5=1.3\\ \\mathrm{m}$，相距 $2\\times1.3=2.6\\ \\mathrm{m}$（减少了 1.0 m，是走动距离的 2 倍）。\n像的大小**不变**，仍与他一样高；只是因为更近，看起来更大。"
+  },
+  {
+   "id": "p17-e04",
+   "ty": "example",
+   "l": "Example 4",
+   "sec": "17.3",
+   "st": "Mirror image",
+   "sk": "full-length mirror",
+   "lvl": "3",
+   "qt": "一名学生身高 1.70 m，眼睛离地 1.58 m，站在竖直墙上的平面镜前 1.5 m。\n(a) 要看到全身，镜子最短多长？\n(b) 镜子下边缘最高可以离地多少？上边缘最低在哪里？\n(c) 她后退到 3 m，(a) 的答案变吗？",
+   "stx": "(a) 头顶的光经镜反射到眼：反射点高度 $=\\dfrac{1.70+1.58}{2}=1.64\\ \\mathrm{m}$。脚底的光反射到眼：反射点高度 $=\\dfrac{0+1.58}{2}=0.79\\ \\mathrm{m}$。\n最短长度 $=1.64-0.79=0.85\\ \\mathrm{m}$（= 身高的一半）。\n(b) 下边缘最高 0.79 m；上边缘至少到 1.64 m。\n(c) 不变。每个反射点都在“物点与眼睛高度的中点”，跟离镜距离无关。"
+  },
+  {
+   "id": "p17-e05",
+   "ty": "example",
+   "l": "Example 5",
+   "sec": "17.3",
+   "st": "Mirror image",
+   "sk": "similar triangles",
+   "lvl": "4",
+   "qt": "俯视图：一面墙上装了平面镜（镜沿东西方向）。小芳的眼睛 $O$ 在镜前（南面）3 m 处。她身后（再往南 2 m，即离镜 5 m）有一面与镜平行的墙，墙上挂着一幅 1.5 m 宽的画，画的位置使她能从镜中看到整幅画。求镜子最少要多宽。",
+   "stx": "画的像在镜后 5 m，所以眼睛到像所在平面的距离 $=3+5=8\\ \\mathrm{m}$。\n以 $O$ 为顶点：一个三角形底边是镜上有用的一段 $w$（离 $O$ 3 m），另一个底边是像 $A'B'$（宽 1.5 m，离 $O$ 8 m），两者相似。\n$$\\frac{w}{1.5}=\\frac{3}{8}\\Rightarrow w=0.5625\\ \\mathrm{m}\\approx0.56\\ \\mathrm{m}$$\n若她向东西方向（平行于镜）移动，比例不变，$w$ 不变；若她走近镜子，$w$ 变小。"
+  },
+  {
+   "id": "p17-d08",
+   "ty": "drill",
+   "l": "Practice 8",
+   "sec": "17.3",
+   "st": "Mirror image",
+   "sk": "image properties MC",
+   "lvl": "1",
+   "qt": "下列关于平面镜成像的说法，哪些正确？\n(1) 像是 real image。\n(2) 像与物一样大。\n(3) 物体离镜越远，像越小。\n(4) 物与像的连线垂直于镜面。",
+   "at": "(2) 和 (4)",
+   "sx": "(1) 错：反射光只是看起来来自像，像是 virtual。\n(2) 对。\n(3) 错：像大小与距离无关。\n(4) 对：像在镜后、与物等距，连线垂直镜面。"
+  },
+  {
+   "id": "p17-d09",
+   "ty": "drill",
+   "l": "Practice 9",
+   "sec": "17.3",
+   "st": "Mirror image",
+   "sk": "moving mirror",
+   "lvl": "2",
+   "qt": "一个物体固定在平面镜前 0.8 m。把镜子向远离物体的方向平移 0.3 m。(a) 新的像距是多少？(b) 像移动了多远？",
+   "at": "(a) 1.1 m (b) 0.6 m",
+   "sx": "(a) 新物距 $=0.8+0.3=1.1\\ \\mathrm{m}$，像距 = 1.1 m。\n(b) 原来像离物 $1.6\\ \\mathrm{m}$，现在 $2.2\\ \\mathrm{m}$，物没动，所以像移动了 $2.2-1.6=0.6\\ \\mathrm{m}$（= 镜移动距离的 2 倍）。"
+  },
+  {
+   "id": "p17-d10",
+   "ty": "drill",
+   "l": "Practice 10",
+   "sec": "17.3",
+   "st": "Mirror image",
+   "sk": "relative speed",
+   "lvl": "2",
+   "qt": "一个人以 $1.2\\ \\mathrm{m\\,s^{-1}}$ 垂直走向平面镜。求 (a) 像相对地面的速率；(b) 人与像互相靠近的速率。",
+   "at": "(a) $1.2\\ \\mathrm{m\\,s^{-1}}$ (b) $2.4\\ \\mathrm{m\\,s^{-1}}$",
+   "sx": "(a) 像距永远 = 物距，每秒物距减少 1.2 m，像距也减少 1.2 m → 像以 $1.2\\ \\mathrm{m\\,s^{-1}}$ 走向镜子。\n(b) 两者方向相反地靠近，相对速率 $=1.2+1.2=2.4\\ \\mathrm{m\\,s^{-1}}$。"
+  },
+  {
+   "id": "p17-d11",
+   "ty": "drill",
+   "l": "Practice 11",
+   "sec": "17.3",
+   "st": "Mirror image",
+   "sk": "lateral inversion",
+   "lvl": "2",
+   "qt": "从平面镜里看一个没有数字的指针钟（只有刻度），看到时针和分针显示 3:40。实际时间是多少？",
+   "at": "8:20",
+   "sx": "镜像左右对调，所以实际时间 = 12:00 − 镜中时间。\n$12{:}00-3{:}40=8{:}20$。\n检查：8:20 的分针指 4（右下），镜中变成指 8（左下）= 40 分；时针在 8 与 9 之间，镜中在 3 与 4 之间 → 3:40 ✓"
+  },
+  {
+   "id": "p17-d12",
+   "ty": "drill",
+   "l": "Practice 12",
+   "sec": "17.3",
+   "st": "Mirror image",
+   "sk": "can see image? (grid)",
+   "lvl": "3",
+   "qt": "坐标图（单位：格）：观察者眼睛在 $(0,0)$。平面镜在直线 $y=4$ 上，从 $x=1$ 到 $x=3$，反射面朝下。四个小物体在 $P(1,0)$、$Q(4,0)$、$R(6,0)$、$T(8,0)$。观察者能从镜中看到哪些物体？",
+   "at": "$Q$ 和 $R$（$R$ 刚好在镜边缘）",
+   "sx": "点 $(a,b)$ 的像在 $(a,8-b)$；所有物体的像都在 $y=8$。\n眼睛到像 $(a,8)$ 的连线与 $y=4$ 交于 $x=\\dfrac{a}{2}$。\n$P$：$x=0.5$，在镜外 → 看不到。\n$Q$：$x=2$，在 1–3 之间 → 看到。\n$R$：$x=3$，正好在镜边缘 → 刚好看到。\n$T$：$x=4$，在镜外 → 看不到。"
+  },
+  {
+   "id": "p17-d13",
+   "ty": "drill",
+   "l": "Practice 13",
+   "sec": "17.3",
+   "st": "Mirror image",
+   "sk": "full-length mirror",
+   "lvl": "3",
+   "qt": "一个人身高 1.62 m，眼睛离地 1.50 m。(a) 要看到全身，镜子最短多长？(b) 镜子下边缘离地最高多少？(c) 他走远到 4 m，用这块最短的镜子还能看到全身吗？",
+   "at": "(a) 0.81 m (b) 0.75 m (c) 能",
+   "sx": "(a) $L_{\\min}=\\dfrac{1.62}{2}=0.81\\ \\mathrm{m}$。\n（上反射点 $=\\dfrac{1.62+1.50}{2}=1.56\\ \\mathrm{m}$，下反射点 $=\\dfrac{1.50}{2}=0.75\\ \\mathrm{m}$，相差 0.81 m）\n(b) 0.75 m。\n(c) 能。反射点高度与离镜距离无关，镜子位置不变就仍能看到全身。"
+  },
+  {
+   "id": "p17-d14",
+   "ty": "drill",
+   "l": "Practice 14",
+   "sec": "17.3",
+   "st": "Mirror image",
+   "sk": "similar triangles (cloud speed)",
+   "lvl": "4",
+   "qt": "一面 0.50 m 宽的平面镜平放在水平地面上，观察者眼睛在镜面上方 1.25 m。一朵云在离地 2000 m 高处水平移动，观察者看到云的像用了 25 s 穿过整面镜子。估算云的速率。",
+   "at": "约 $32\\ \\mathrm{m\\,s^{-1}}$",
+   "sx": "云的像在地面下 2000 m。\n眼睛到镜面 1.25 m，眼睛到像所在平面 $2000+1.25=2001.25\\ \\mathrm{m}$。\n相似三角形：像走过的距离 $s$ 与镜宽之比 = 两个距离之比：\n$$\\frac{s}{0.50}=\\frac{2001.25}{1.25}\\Rightarrow s\\approx800.5\\ \\mathrm{m}$$\n像与云移动距离相同，速率 $=\\dfrac{800.5}{25}\\approx32\\ \\mathrm{m\\,s^{-1}}$。"
+  },
+  {
+   "id": "p17-e06",
+   "ty": "example",
+   "l": "Example 6",
+   "sec": "17.4",
+   "st": "More about reflection",
+   "sk": "periscope",
+   "lvl": "3",
+   "qt": "一个潜望镜两块平面镜相距 30 cm。眼睛在上镜 $M_2$ 前 8 cm，物体在下镜 $M_1$ 前 50 cm。\n(a) $M_2$ 所成的像离眼睛多远？\n(b) 物体是一个字母“F”，看到的像是什么样子？",
+   "stx": "(a) $M_1$ 的像 $I_1$ 在 $M_1$ 下方 50 cm，即在 $M_2$ 下方 $30+50=80\\ \\mathrm{cm}$。\n$I_1$ 是 $M_2$ 的物，$M_2$ 的像 $I_2$ 在 $M_2$ 后 80 cm（与眼睛同高、在镜的另一侧）。\n眼睛到 $I_2$ $=80+8=88\\ \\mathrm{cm}$。\n(b) 两次反射，左右颠倒两次抵消 → 看到正常的“F”（正立、不左右倒置）。"
+  },
+  {
+   "id": "p17-e07",
+   "ty": "example",
+   "l": "Example 7",
+   "sec": "17.4",
+   "st": "More about reflection",
+   "sk": "parallel mirrors",
+   "lvl": "4",
+   "qt": "两块平行平面镜 $P$、$Q$ 相距 60 cm，一个点物 $O$ 在 $P$ 前 15 cm。求在 $P$ 后面最近的三个像离 $O$ 多远。",
+   "stx": "设 $P$ 在 $x=0$，$Q$ 在 $x=60$，$O$ 在 $x=15$。\n$P$ 中的像：$x=-15$。$Q$ 中的像：$x=105$。\n$x=105$ 在 $P$ 中再成像：$x=-105$。\n$x=-15$ 在 $Q$ 中成像：$x=135$，它再在 $P$ 中成像：$x=-135$。\n$P$ 后面最近三个像：$x=-15,-105,-135$，离 $O$ 分别 **30 cm、120 cm、150 cm**。\n检查：$-15$ 和 $-135$ 相隔 $120=2\\times60\\ \\mathrm{cm}$ ✓"
+  },
+  {
+   "id": "p17-d15",
+   "ty": "drill",
+   "l": "Practice 15",
+   "sec": "17.4",
+   "st": "More about reflection",
+   "sk": "regular vs diffuse MC",
+   "lvl": "1",
+   "qt": "下列哪个表面上**不会**发生 regular reflection？\nA. 不锈钢汤匙\nB. 平静的湖面\nC. 白色投影屏幕\nD. 玻璃橱窗",
+   "at": "C",
+   "sx": "投影屏幕平但表面粗糙，只发生 diffuse reflection，所以各个座位都看得到画面。其余都是光滑表面，会有 regular reflection。"
+  },
+  {
+   "id": "p17-d16",
+   "ty": "drill",
+   "l": "Practice 16",
+   "sec": "17.4",
+   "st": "More about reflection",
+   "sk": "explain wet road",
+   "lvl": "2",
+   "qt": "雨夜司机开着车灯，却很难看清前面湿的路面；干的路面就清楚得多。解释原因。",
+   "at": "湿路面变成光滑面，发生 regular reflection，光被反射向前，很少回到司机眼里",
+   "sx": "干路面粗糙 → diffuse reflection，车灯的光被反射到各个方向，有一部分回到司机眼里，所以看得见。\n湿路面被一层水填平，像镜子 → 主要是 regular reflection，光按 $r=i$ 被反射向前方远处，几乎不回到司机眼里，所以路面看起来很暗。"
+  },
+  {
+   "id": "p17-d17",
+   "ty": "drill",
+   "l": "Practice 17",
+   "sec": "17.4",
+   "st": "More about reflection",
+   "sk": "periscope height",
+   "lvl": "2",
+   "qt": "用潜望镜看远处物体时，像离眼睛 1.6 m。若把潜望镜的高度（两镜距离）从 40 cm 加到 80 cm，其他不变，像离眼睛多远？",
+   "at": "2.0 m",
+   "sx": "像距 = 光走过的总路程。两镜距离增加 $80-40=40\\ \\mathrm{cm}$，像距也增加 40 cm：$1.6+0.4=2.0\\ \\mathrm{m}$。"
+  },
+  {
+   "id": "p17-d18",
+   "ty": "drill",
+   "l": "Practice 18",
+   "sec": "17.4",
+   "st": "More about reflection",
+   "sk": "parallel mirrors images",
+   "lvl": "4",
+   "qt": "两块平行平面镜 $M_1$ 在 $x=-2$、$M_2$ 在 $x=3$（单位 m）。一个人站在 $x=0.5$。求最近的四个像的 $x$ 坐标。",
+   "at": "$-4.5,\\ 5.5,\\ -9.5,\\ 10.5$",
+   "sx": "$M_1$ 中：$x=-2-(0.5+2)=-4.5$。\n$M_2$ 中：$x=3+(3-0.5)=5.5$。\n$-4.5$ 在 $M_2$ 中：$x=3+(3+4.5)=10.5$。\n$5.5$ 在 $M_1$ 中：$x=-2-(5.5+2)=-9.5$。\n最近四个：$-4.5$、$5.5$、$-9.5$、$10.5$。\n检查：左边下一个像是 $10.5$ 在 $M_1$ 中的像 $x=-2-12.5=-14.5$，它与 $-4.5$ 相差 $10=2\\times5$ ✓（两镜距离 5 m）。"
+  },
+  {
+   "id": "p17-d19",
+   "ty": "drill",
+   "l": "Practice 19",
+   "sec": "17.4",
+   "st": "More about reflection",
+   "sk": "water as a mirror",
+   "lvl": "4",
+   "qt": "一座 60 m 高的塔立在湖的一边。对岸的人站在离水边 2.0 m 处，眼睛离地 1.5 m，刚好能从水中倒影看到塔顶。水面与地面同高，塔底就在水边。求湖宽。",
+   "at": "80 m",
+   "sx": "水面相当于平面镜，塔顶的像在水面下 60 m，正在塔底正下方。\n“刚好看到”表示从像到眼的光线刚好经过人这边的水边。\n相似三角形（以水边那点为顶点）：$\\dfrac{60}{w}=\\dfrac{1.5}{2.0}$\n$w=\\dfrac{60\\times2.0}{1.5}=80\\ \\mathrm{m}$。"
+  },
+  {
+   "id": "p17-d20",
+   "ty": "drill",
+   "l": "Practice 20",
+   "sec": "17.4",
+   "st": "More about reflection",
+   "sk": "perpendicular mirrors images",
+   "lvl": "3",
+   "qt": "两块平面镜沿 $x$ 轴和 $y$ 轴放置，形成直角（反射面朝第一象限）。点物在 $(1,2)$。写出所有像的坐标；若点物移到 $(2,2)$，哪些像移动了？",
+   "at": "$(-1,2),(1,-2),(-1,-2)$；三个像都移动",
+   "sx": "$y$ 轴镜中：$(-1,2)$；$x$ 轴镜中：$(1,-2)$；两次反射：$(-1,-2)$。\n物移到 $(2,2)$（向 $+x$）后：像变为 $(-2,2)$、$(2,-2)$、$(-2,-2)$。\n$(-1,2)\\to(-2,2)$ 向 $-x$；$(1,-2)\\to(2,-2)$ 向 $+x$；$(-1,-2)\\to(-2,-2)$ 向 $-x$。三个都动了。"
+  }
+ ],
+ "nc": 41,
+ "ne": 7,
+ "np": 20
+}

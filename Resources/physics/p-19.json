@@ -1,0 +1,590 @@
+{
+ "id": "p-19",
+ "n": 19,
+ "t": "Lenses",
+ "book": "phy-b3",
+ "pdf": "",
+ "ki": [],
+ "sets": [],
+ "cards": [
+  {
+   "id": "p19-c001",
+   "sec": "19.1",
+   "st": "Basics of lenses",
+   "k": "definition",
+   "t": "Convex & concave lens (凸透镜 / 凹透镜)",
+   "s": "**Convex lens** 中间厚、边缘薄，会把光线会聚（converging lens）；**concave lens** 中间薄、边缘厚，会把光线发散（diverging lens）。原理都是 refraction：光进出玻璃两个表面各折射一次。",
+   "rem": "电路式符号：convex 是两端箭头朝外的竖线（↕），concave 是两端呈 V 形开口的竖线。",
+   "wo": "判断凸/凹看的是“中间比边缘厚还是薄”，不是看表面向哪边弯。"
+  },
+  {
+   "id": "p19-c002",
+   "sec": "19.1",
+   "st": "Basics of lenses",
+   "k": "definition",
+   "t": "Optical centre C & principal axis (光心 / 主轴)",
+   "s": "**Optical centre C** 是透镜正中心的点；**principal axis** 是穿过 C、垂直于透镜的直线。经过 C 的光线几乎不偏折（薄透镜）。"
+  },
+  {
+   "id": "p19-c003",
+   "sec": "19.1",
+   "st": "Basics of lenses",
+   "k": "definition",
+   "t": "Principal focus F (主焦点)",
+   "s": "平行于 principal axis 的光线经 convex lens 后会聚到轴上一点 F；经 concave lens 后看起来像从透镜前方轴上一点 F 发散出来。透镜两侧各有一个焦点，常记作 F 和 F'。",
+   "wo": "Concave lens 的 F 是“虚”的：光并没有真的经过它，作图时要用虚线反向延长。"
+  },
+  {
+   "id": "p19-c004",
+   "sec": "19.1",
+   "st": "Basics of lenses",
+   "k": "definition",
+   "t": "Focal length f (焦距)",
+   "s": "主焦点 F 到光心 C 的距离。透镜越“胖”（表面越弯）、折射越强，f 越短。",
+   "ex": "一块厚的放大镜 f 约 5 cm，一块薄的老花镜片 f 可能约 50 cm。",
+   "rem": "凸透镜越厚 → 会聚越强 → f 越短。"
+  },
+  {
+   "id": "p19-c005",
+   "sec": "19.1",
+   "st": "Basics of lenses",
+   "k": "definition",
+   "t": "Focal plane (焦平面)",
+   "s": "经过主焦点、垂直于 principal axis 的平面。一束**互相平行但与主轴成角度**的光线，经 convex lens 后会聚到焦平面上的某一点（不是 F 本身）。",
+   "wo": "斜射的平行光不会聚在 F，而是在焦平面上偏离 F 的一点。"
+  },
+  {
+   "id": "p19-c006",
+   "sec": "19.1",
+   "st": "Basics of lenses",
+   "k": "method-idea",
+   "t": "Quick way to find f (远物法测焦距)",
+   "s": "把 convex lens 对准很远的物体（窗外大楼），在另一侧移动白屏直到像最清晰；量透镜到屏的距离，约等于 f。远处来的光可当作平行光。",
+   "rem": "物距 → ∞ 时，像距 v ≈ f。",
+   "wo": "这种方法只适用于 convex lens；concave lens 不能在屏上成像。"
+  },
+  {
+   "id": "p19-c007",
+   "sec": "19.1",
+   "st": "Basics of lenses",
+   "k": "explanation",
+   "t": "Why lenses bend light (透镜为何折射)",
+   "s": "可把透镜看成很多小棱镜叠在一起：convex lens 的“棱镜”底部朝向中心，光偏向中心而会聚；concave lens 的底部朝外，光偏离中心而发散。越靠边缘的光偏折越大。"
+  },
+  {
+   "id": "p19-c008",
+   "sec": "19.2",
+   "st": "Images formed by lenses",
+   "k": "method-idea",
+   "t": "Construction rays for convex lens (凸透镜作图三条光线)",
+   "s": "1. 经过 C 的光线：直线穿过，不偏折。\n2. 平行于主轴的光线：折射后经过另一侧的 F。\n3. 经过近侧 F' 的光线：折射后平行于主轴射出。\n任选两条，交点就是像点。",
+   "wo": "第 3 条光线是经过物体同侧的焦点 F'，不是另一侧的 F。"
+  },
+  {
+   "id": "p19-c009",
+   "sec": "19.2",
+   "st": "Images formed by lenses",
+   "k": "method-idea",
+   "t": "Construction rays for concave lens (凹透镜作图三条光线)",
+   "s": "1. 经过 C：直线穿过。\n2. 平行于主轴：折射后看起来从近侧的 F' 发出（反向延长用虚线）。\n3. 射向远侧 F 的光线：折射后平行于主轴射出。\n折射光的反向延长线交点就是（虚）像。"
+  },
+  {
+   "id": "p19-c010",
+   "sec": "19.2",
+   "st": "Images formed by lenses",
+   "k": "definition",
+   "t": "Real vs virtual image (实像 / 虚像)",
+   "s": "**Real image**：光线真的会聚在那里，能投到屏上，(单透镜)总是倒立。**Virtual image**：光线只是看起来从那里来，不能在屏上接到，只能透过透镜用眼看，总是正立。",
+   "wo": "虚像也能被眼睛或相机看到/拍到，只是不能落在屏上。"
+  },
+  {
+   "id": "p19-c011",
+   "sec": "19.2",
+   "st": "Images formed by lenses",
+   "k": "property",
+   "t": "Convex lens: image vs object distance (凸透镜成像规律)",
+   "s": "| 物距 u | 像距 v | 像的性质 | 应用 |\n|---|---|---|---|\n| ∞ | v = f | 实、倒、极小 | 测 f |\n| u > 2f | f < v < 2f | 实、倒、缩小 | 相机、眼睛 |\n| u = 2f | v = 2f | 实、倒、等大 | 复印 |\n| f < u < 2f | v > 2f | 实、倒、放大 | 投影机 |\n| u = f | ∞ | 不成像 | 聚光灯 |\n| u < f | 同侧，v > u | 虚、正、放大 | 放大镜 |",
+   "rem": "以 2f 为分界决定大小，以 f 为分界决定实虚。"
+  },
+  {
+   "id": "p19-c012",
+   "sec": "19.2",
+   "st": "Images formed by lenses",
+   "k": "property",
+   "t": "Concave lens image (凹透镜成像)",
+   "s": "无论物体放在哪里，concave lens 都形成**虚、正立、缩小**的像，像在物体同侧，且像到透镜的距离不超过 f。物体越近，像越大（但始终 < 1 倍）。",
+   "ex": "门上的猫眼 (peephole) 用凹透镜，看到缩小的正立像、视角更大。"
+  },
+  {
+   "id": "p19-c013",
+   "sec": "19.2",
+   "st": "Images formed by lenses",
+   "k": "explanation",
+   "t": "Moving object toward convex lens (物体靠近凸透镜)",
+   "s": "对实像：物体从远处向 2f、再向 f 移动时，像从 F 附近向外跑远，而且越来越大。到 u = f 时像跑到无限远；再靠近就变成同侧的放大虚像。",
+   "rem": "实像区：u 减小 → v 增大 → 像变大。"
+  },
+  {
+   "id": "p19-c014",
+   "sec": "19.2",
+   "st": "Images formed by lenses",
+   "k": "definition",
+   "t": "Linear magnification m (线性放大率)",
+   "s": "$$m=\\frac{h_i}{h_o}=\\frac{v}{u}$$\n像高除以物高，也等于像距除以物距（来自经过 C 的光线形成的相似三角形）。m > 1 放大，m = 1 等大，m < 1 缩小。",
+   "rem": "convex：u > 2f → m < 1；u = 2f → m = 1；u < 2f → m > 1。concave：m 总是 < 1。",
+   "wo": "计算 m 时用距离的大小，不要把正负号带进 m 的大小判断里。"
+  },
+  {
+   "id": "p19-c015",
+   "sec": "19.2",
+   "st": "Images formed by lenses",
+   "k": "common-mistake",
+   "t": "Covering part of the lens (遮住半块透镜)",
+   "s": "用纸挡住透镜的一半（或中间贴一个硬币），屏上仍是**完整的像**，只是变暗，因为每一点仍有其他部分的光线到达像点。",
+   "wo": "常见错答：“像只剩一半”。正确：像完整但亮度降低。"
+  },
+  {
+   "id": "p19-c016",
+   "sec": "19.2",
+   "st": "Images formed by lenses",
+   "k": "link",
+   "t": "Applications (透镜应用)",
+   "s": "**Camera**：物远 (u > 2f)，在感光元件上得到缩小实像，调焦时移动镜头改变 v。**Projector**：幻灯片放在 f 与 2f 之间，屏上得到放大倒立实像，所以幻灯片要倒放。**Magnifying glass**：物在 f 以内，得到放大正立虚像。"
+  },
+  {
+   "id": "p19-c017",
+   "sec": "19.2",
+   "st": "Images formed by lenses",
+   "k": "explanation",
+   "t": "Image seen on translucent screen (半透明屏上看像)",
+   "s": "实像对物体是上下、左右都颠倒的（相当于转 180°）。从屏的另一侧（背面）观察时，左右会再颠倒一次，所以看到的是“只上下颠倒”的字母。",
+   "wo": "做 'F' 字母成像题时，要先分清观察者在屏的哪一面。"
+  },
+  {
+   "id": "p19-c018",
+   "sec": "19.3",
+   "st": "Graphical methods for lenses",
+   "k": "method-idea",
+   "t": "Scale drawing steps (按比例作图)",
+   "s": "1. 选比例（如 1 cm 代表 5 cm），画主轴、透镜、F 和 F'。\n2. 按比例画出物体（箭头）。\n3. 从物顶画两条构造光线，求交点得像顶。\n4. 从像顶向主轴作垂线得像；量出 v 和 $h_i$，再按比例换算。",
+   "wo": "虚像要用虚线画，实际光线用实线并加箭头。"
+  },
+  {
+   "id": "p19-c019",
+   "sec": "19.3",
+   "st": "Graphical methods for lenses",
+   "k": "method-idea",
+   "t": "Locating the lens from object & image (由物和像找透镜)",
+   "s": "已知物和像的位置：连接物顶与像顶的直线就是经过光心的光线，它和主轴的交点就是 C，透镜在此处垂直于主轴。再从物顶画一条平行主轴的光线到透镜，连到像顶（或其延长线），与主轴交点即为 F。",
+   "rem": "物、像同侧 → 虚像；像倒立且在另一侧 → 实像（convex）。"
+  },
+  {
+   "id": "p19-c020",
+   "sec": "19.3",
+   "st": "Graphical methods for lenses",
+   "k": "method-idea",
+   "t": "Tracing any ray (画任意光线)",
+   "s": "若要画一条任意方向的光线经过 convex lens 后的路径：先画一条与它平行、经过 C 的辅助线，它与焦平面的交点 P 就是两条光线会聚的地方；把原光线从透镜连到 P 即可。",
+   "rem": "平行光 → 会聚于焦平面上同一点。"
+  },
+  {
+   "id": "p19-c021",
+   "sec": "19.3",
+   "st": "Graphical methods for lenses",
+   "k": "method-idea",
+   "t": "Finding f from a point source (点光源求焦距)",
+   "s": "若点光源 X 在主轴上，光经透镜后到达主轴上的 Y，那么 X、Y 就互为物和像。用镜头公式或作图，由 u = CX、v = CY 求 f。若 v > u，说明 u 介于 f 与 2f 之间。"
+  },
+  {
+   "id": "p19-c022",
+   "sec": "19.3",
+   "st": "Graphical methods for lenses",
+   "k": "common-mistake",
+   "t": "Ray-diagram traps (作图常见错误)",
+   "s": "① 光线没有在透镜处折射，而是在中间就转弯；② 凹透镜的平行光线反向延长到错误的焦点；③ 没有画箭头；④ 把虚像画成实线。考试 ray diagram 通常要两条光线 + 箭头 + 正确的像。"
+  },
+  {
+   "id": "p19-c023",
+   "sec": "19.4",
+   "st": "Lens formula",
+   "k": "definition",
+   "t": "Lens formula (透镜公式)",
+   "s": "$$\\frac{1}{u}+\\frac{1}{v}=\\frac{1}{f}$$\n联系物距 u、像距 v 和焦距 f，对 convex 和 concave lens 都适用，但要配合符号规则。",
+   "rem": "常用变形：$v=\\frac{uf}{u-f}$，$u=\\frac{vf}{v-f}$，$f=\\frac{uv}{u+v}$。"
+  },
+  {
+   "id": "p19-c024",
+   "sec": "19.4",
+   "st": "Lens formula",
+   "k": "condition",
+   "t": "Real-is-positive convention (实正虚负法则)",
+   "s": "| 量 | 正 (+) | 负 (−) |\n|---|---|---|\n| u | 真实物体（总是正） | — |\n| v | 实像 | 虚像 |\n| f | convex lens | concave lens |",
+   "wo": "凹透镜代入时 f 一定要写成负数；算出 v 为负表示虚像，不是算错。"
+  },
+  {
+   "id": "p19-c025",
+   "sec": "19.4",
+   "st": "Lens formula",
+   "k": "method-idea",
+   "t": "Solving lens-formula problems (解题步骤)",
+   "s": "1. 写出已知量并标好正负（判断实/虚、凸/凹）。\n2. 代入 $\\frac1u+\\frac1v=\\frac1f$ 求未知量。\n3. 由答案符号判断像的实虚。\n4. 需要大小时用 $m=\\frac{|v|}{u}$、$h_i=m h_o$。"
+  },
+  {
+   "id": "p19-c026",
+   "sec": "19.4",
+   "st": "Lens formula",
+   "k": "method-idea",
+   "t": "Object–screen fixed distance (物屏距离固定)",
+   "s": "物与屏相距 D，凸透镜放在中间：设 v = D − u，代入公式得二次方程 $u^2-Du+Df=0$。有两个解，两个位置的 u 和 v 恰好互换：一个得放大像，一个得缩小像，两位置相差 $|u_1-u_2|$。",
+   "rem": "要有两个清晰像位置需 D > 4f；D = 4f 时只有一个位置（u = v = 2f）。"
+  },
+  {
+   "id": "p19-c027",
+   "sec": "19.4",
+   "st": "Lens formula",
+   "k": "graph-feature",
+   "t": "v against u graph (v–u 图)",
+   "s": "Convex lens 实像时，v–u 图是一条下降的曲线，以 u = f 和 v = f 为渐近线，经过点 (2f, 2f)，即它与 v = u 直线的交点。",
+   "rem": "读图找 u = v 的点，f = 该值 ÷ 2。"
+  },
+  {
+   "id": "p19-c028",
+   "sec": "19.4",
+   "st": "Lens formula",
+   "k": "graph-feature",
+   "t": "1/v against 1/u graph (1/v–1/u 图)",
+   "s": "由 $\\frac1v=-\\frac1u+\\frac1f$：是一条斜率为 −1 的直线，两个截距都等于 $\\frac1f$。换成更长 f 的透镜，直线向下平移（斜率不变）。",
+   "rem": "纵截距 = 横截距 = 1/f。",
+   "wo": "f 变化时斜率不变，变的是截距。"
+  },
+  {
+   "id": "p19-c029",
+   "sec": "19.4",
+   "st": "Lens formula",
+   "k": "graph-feature",
+   "t": "m against v graph (m–v 图)",
+   "s": "由 $m=\\frac{v}{f}-1$：直线，斜率 = $\\frac1f$，v 截距 = f（m = 0 时 v = f）。换更短 f 的透镜，直线更陡并与 v 轴交在更小的值。",
+   "rem": "slope = 1/f；v-intercept = f。"
+  },
+  {
+   "id": "p19-c030",
+   "sec": "19.4",
+   "st": "Lens formula",
+   "k": "graph-feature",
+   "t": "Object–image separation graph (物像距离图)",
+   "s": "对 convex lens 实像，物像距离 $d=u+v$ 随 u 变化：先减小后增大，最小值 $d_{min}=4f$ 出现在 u = 2f。读出最低点即可求 f。"
+  },
+  {
+   "id": "p19-c031",
+   "sec": "19.4",
+   "st": "Lens formula",
+   "k": "method-idea",
+   "t": "Experiment: verify lens formula (实验：验证透镜公式)",
+   "s": "用照亮的物体、convex lens、半透明屏放在米尺上：设定 u，移动屏直到像最清晰，记录 v；改变 u 重复五次以上。画 1/v 对 1/u 得斜率 −1 的直线，截距 = 1/f；或画 m 对 v，斜率 = 1/f。",
+   "wo": "凹透镜不能用此法：它只形成虚像，屏上接不到。"
+  },
+  {
+   "id": "p19-c032",
+   "sec": "19.4",
+   "st": "Lens formula",
+   "k": "common-mistake",
+   "t": "Sign & algebra traps (符号与代数陷阱)",
+   "s": "① 把 $\\frac1v$ 算出来后忘了取倒数；② concave lens 忘记 f 用负号；③ 题目说“像距 12 cm”却没判断它是实像还是虚像就直接代 +12；④ 二次方程有两根时没根据“放大/缩小”选对。"
+  },
+  {
+   "id": "p19-c033",
+   "sec": "19.4",
+   "st": "Lens formula",
+   "k": "condition",
+   "t": "Image distance limits (像距的范围)",
+   "s": "Convex lens 实像必有 v > f；concave lens 虚像必有 |v| < f 且 |v| < u。可用来检查答案是否合理。"
+  }
+ ],
+ "items": [
+  {
+   "id": "p19-e01",
+   "ty": "example",
+   "l": "Example 1",
+   "sec": "19.1",
+   "st": "Basics of lenses",
+   "sk": "Finding focal length",
+   "lvl": "2",
+   "qt": "小明站在课室里，把一块 convex lens 对准约 80 m 外的大楼，在透镜后方移动白纸，当纸离透镜 12 cm 时得到最清晰的大楼倒像。(a) 估计透镜焦距。(b) 若换用一块更厚的 convex lens，白纸应向哪边移动？",
+   "stx": "(a) 大楼很远，光线近似平行于主轴，会聚在焦平面上，所以 $v\\approx f$，即 $f\\approx 12\\ \\mathrm{cm}$。\n(b) 更厚的透镜会聚更强，f 更短，像更靠近透镜，所以白纸应**移近透镜**。"
+  },
+  {
+   "id": "p19-d01",
+   "ty": "drill",
+   "l": "Practice 1",
+   "sec": "19.1",
+   "st": "Basics of lenses",
+   "sk": "Principal focus of concave lens",
+   "lvl": "2",
+   "qt": "一束平行于主轴的光射向一块 concave lens。折射后的光线反向延长后，相交于透镜前方（入射光一侧）主轴上距透镜 8 cm 的一点。(a) 该点叫什么？(b) 焦距是多少？(c) 在透镜后放一块屏，能否在屏上看到一个亮点？",
+   "at": "(a) principal focus\n(b) 8 cm\n(c) 不能",
+   "sx": "(a) 平行光经凹透镜后看起来从主焦点发散出来，该点是 principal focus F'。\n(b) f = 该点到光心的距离 = 8 cm（用符号规则写作 f = −8 cm）。\n(c) 光实际上是发散的，并没有真的会聚，所以屏上只会看到一片扩散的光，没有亮点。"
+  },
+  {
+   "id": "p19-d02",
+   "ty": "drill",
+   "l": "Practice 2",
+   "sec": "19.1",
+   "st": "Basics of lenses",
+   "sk": "Focal plane",
+   "lvl": "3",
+   "qt": "一束互相平行、但与主轴成 10° 角的光线射向一块 f = 20 cm 的 convex lens。下列哪项正确？\nA. 光线会聚在主轴上的 F\nB. 光线会聚在透镜后 20 cm、但不在主轴上的一点\nC. 光线会聚在透镜后 40 cm 处\nD. 光线不会会聚",
+   "at": "B",
+   "sx": "斜射的平行光会聚在 focal plane 上（距透镜 f = 20 cm、垂直于主轴的平面），位置是经过 C 的那条光线与焦平面的交点，不在主轴上。所以选 B。"
+  },
+  {
+   "id": "p19-e02",
+   "ty": "example",
+   "l": "Example 2",
+   "sec": "19.2",
+   "st": "Images formed by lenses",
+   "sk": "Nature of image (convex)",
+   "lvl": "2",
+   "qt": "一个物体放在 f = 10 cm 的 convex lens 前 25 cm。(a) 不用计算，说出像的性质和像距范围。(b) 这种情况可用于哪种仪器？",
+   "stx": "(a) u = 25 cm > 2f = 20 cm，属于“u > 2f”情况：像是**实像、倒立、缩小**，位于透镜另一侧，像距在 f 与 2f 之间，即 10 cm < v < 20 cm。（用公式可验证：$\\frac1v=\\frac1{10}-\\frac1{25}=\\frac{3}{50}$，v ≈ 16.7 cm。）\n(b) 相机（camera）：远处物体在感光元件上形成缩小实像。"
+  },
+  {
+   "id": "p19-d03",
+   "ty": "drill",
+   "l": "Practice 3",
+   "sec": "19.2",
+   "st": "Images formed by lenses",
+   "sk": "Magnifying glass",
+   "lvl": "2",
+   "qt": "用一块 f = 15 cm 的 convex lens 看一张邮票，邮票离透镜 10 cm。(a) 像是实像还是虚像？正立还是倒立？(b) 能否用屏接到这个像？(c) 已知像距为 30 cm，求放大率。",
+   "at": "(a) 虚像、正立、放大 (b) 不能 (c) m = 3",
+   "sx": "(a) u = 10 cm < f = 15 cm，所以形成在邮票同侧的放大正立虚像（放大镜原理）。\n(b) 虚像不是光线真正会聚形成的，不能在屏上接到。\n(c) $m=\\frac{v}{u}=\\frac{30}{10}=3$。"
+  },
+  {
+   "id": "p19-d04",
+   "ty": "drill",
+   "l": "Practice 4",
+   "sec": "19.2",
+   "st": "Images formed by lenses",
+   "sk": "Linear magnification",
+   "lvl": "2",
+   "qt": "一个高 4 cm 的物体放在 convex lens 前 8 cm，在另一侧屏上得到一个高 12 cm 的清晰像。求 (a) 放大率 m；(b) 像距；(c) 像是正立还是倒立？",
+   "at": "(a) 3 (b) 24 cm (c) 倒立",
+   "sx": "(a) $m=\\frac{h_i}{h_o}=\\frac{12}{4}=3$。\n(b) $m=\\frac{v}{u}\\Rightarrow v=3\\times 8=24\\ \\mathrm{cm}$。\n(c) 能用屏接到 → 实像 → 倒立。"
+  },
+  {
+   "id": "p19-d05",
+   "ty": "drill",
+   "l": "Practice 5",
+   "sec": "19.2",
+   "st": "Images formed by lenses",
+   "sk": "Image by concave lens",
+   "lvl": "2",
+   "qt": "下列关于 concave lens 所成像的叙述，哪些正确？\n(1) 像总是虚像。\n(2) 物体靠近透镜时，像变大。\n(3) 物体放在 2f 以内时，像会放大。\nA. 只有 (1)　B. 只有 (1)、(2)　C. 只有 (2)、(3)　D. (1)、(2)、(3)",
+   "at": "B",
+   "sx": "(1) 对：凹透镜对任何物距都成虚像。\n(2) 对：物体越近，像越大（但仍小于物体）。\n(3) 错：凹透镜的像总是缩小，m < 1。\n所以选 B。"
+  },
+  {
+   "id": "p19-d06",
+   "ty": "drill",
+   "l": "Practice 6",
+   "sec": "19.2",
+   "st": "Images formed by lenses",
+   "sk": "Half-covered lens",
+   "lvl": "3",
+   "qt": "在屏上得到一个蜡烛的清晰像后，小美用黑纸挡住 convex lens 的上半部分。屏上的像会怎样？解释。",
+   "at": "像仍完整，但变暗",
+   "sx": "蜡烛上每一点发出的光会射到透镜各处，被挡住上半部分后，下半部分仍有光线会聚到同一个像点，所以像的位置和大小不变、仍然完整；但到达屏的光变少，所以像变暗。"
+  },
+  {
+   "id": "p19-e03",
+   "ty": "example",
+   "l": "Example 3",
+   "sec": "19.3",
+   "st": "Graphical methods for lenses",
+   "sk": "Scale drawing (convex)",
+   "lvl": "3",
+   "qt": "一个高 2 cm 的物体放在 f = 8 cm 的 convex lens 前 12 cm。用作图法（比例 1 格 = 2 cm）求像的位置、高度和性质，并用透镜公式检查。",
+   "stx": "**作图步骤：**\n1. 画主轴和透镜，在两侧 8 cm（4 格）处标 F 和 F'。\n2. 在透镜前 12 cm（6 格）处画高 2 cm（1 格）的物体。\n3. 从物顶画平行主轴的光线到透镜，再折向另一侧的 F 并延长。\n4. 从物顶画经过 C 的直线。\n5. 两线在透镜后 24 cm（12 格）、主轴下方 4 cm（2 格）处相交，即像顶。\n**结果：** v ≈ 24 cm，像高 ≈ 4 cm，实像、倒立、放大。\n**检查：** $\\frac1v=\\frac18-\\frac1{12}=\\frac1{24}$，v = 24 cm；$m=\\frac{24}{12}=2$，$h_i=2\\times2=4\\ \\mathrm{cm}$。✓"
+  },
+  {
+   "id": "p19-d07",
+   "ty": "drill",
+   "l": "Practice 7",
+   "sec": "19.3",
+   "st": "Graphical methods for lenses",
+   "sk": "Ray diagram (convex)",
+   "lvl": "3",
+   "qt": "一个高 3 cm 的物体放在 f = 10 cm 的 convex lens 前 30 cm。用作图（或计算）求像距和像高，并说明像的性质。",
+   "at": "v = 15 cm，像高 1.5 cm，实、倒、缩小",
+   "sx": "作图：平行光线经 F，加上经 C 的光线，交点在透镜后 15 cm、主轴下方 1.5 cm。\n计算检查：$\\frac1v=\\frac1{10}-\\frac1{30}=\\frac{2}{30}$，v = 15 cm；$m=\\frac{15}{30}=0.5$，$h_i=0.5\\times3=1.5\\ \\mathrm{cm}$。\nu > 2f → 实像、倒立、缩小。"
+  },
+  {
+   "id": "p19-d08",
+   "ty": "drill",
+   "l": "Practice 8",
+   "sec": "19.3",
+   "st": "Graphical methods for lenses",
+   "sk": "Locating the lens",
+   "lvl": "4",
+   "qt": "在主轴上，一个高 4 cm 的正立物体放在 x = 0，一个透镜（未画出）在 x = 36 cm 处形成一个高 8 cm 的倒立像。(a) 透镜是凸还是凹？(b) 透镜在哪里？(c) 求焦距。",
+   "at": "(a) convex (b) x = 12 cm (c) f = 8 cm",
+   "sx": "(a) 像倒立且在物体另一侧 → 实像 → convex lens。\n(b) 连接物顶 (0, 4) 与像顶 (36, −8) 的直线就是经过 C 的光线。它与主轴交点满足 $\\frac{u}{v}=\\frac{4}{8}$，且 u + v = 36，所以 u = 12 cm，透镜在 x = 12 cm。\n(c) v = 24 cm，$f=\\frac{uv}{u+v}=\\frac{12\\times24}{36}=8\\ \\mathrm{cm}$。（作图：从物顶画平行线到透镜再连到像顶，与主轴交于 x = 20 cm，即 F 距透镜 8 cm。）"
+  },
+  {
+   "id": "p19-d09",
+   "ty": "drill",
+   "l": "Practice 9",
+   "sec": "19.3",
+   "st": "Graphical methods for lenses",
+   "sk": "Ray diagram (concave)",
+   "lvl": "3",
+   "qt": "一个高 6 cm 的物体放在 f = 12 cm 的 concave lens 前 24 cm。求像的位置和高度，并说明性质。",
+   "at": "像在透镜前 8 cm（与物同侧），高 2 cm，虚、正、缩小",
+   "sx": "作图：从物顶画平行线，折射后反向延长经过近侧 F'；再画经 C 的直线，两线（延长线）交于透镜前 8 cm。\n计算：$\\frac1v=\\frac1{-12}-\\frac1{24}=-\\frac{3}{24}$，v = −8 cm（负号 = 虚像）。$m=\\frac{8}{24}=\\frac13$，$h_i=6\\times\\frac13=2\\ \\mathrm{cm}$。"
+  },
+  {
+   "id": "p19-e04",
+   "ty": "example",
+   "l": "Example 4",
+   "sec": "19.4",
+   "st": "Lens formula",
+   "sk": "Lens formula (concave)",
+   "lvl": "3",
+   "qt": "一个物体放在 concave lens 前 40 cm，所成的像高度是物体的 0.25 倍。求透镜的焦距。",
+   "stx": "$m=\\frac{v}{u}$ ⇒ 像距大小 = 0.25 × 40 = 10 cm。\n凹透镜成虚像，所以 u = +40 cm，v = −10 cm。\n$$\\frac1f=\\frac1{40}+\\frac1{-10}=-\\frac{3}{40}$$\nf = −13.3 cm（负号表示 concave lens）。\n焦距为 **13.3 cm**。"
+  },
+  {
+   "id": "p19-e05",
+   "ty": "example",
+   "l": "Example 5",
+   "sec": "19.4",
+   "st": "Lens formula",
+   "sk": "Fixed object–screen distance",
+   "lvl": "4",
+   "qt": "物体与屏相距 90 cm，一块 f = 20 cm 的 convex lens 放在两者之间。(a) 求得到放大像时的物距和放大率。(b) 把透镜移到另一位置得到缩小像，透镜移动了多远？此时放大率是多少？",
+   "stx": "(a) 实像落在屏上，v = 90 − u（正）。\n$$\\frac1u+\\frac1{90-u}=\\frac1{20}\\Rightarrow 20\\times90=u(90-u)\\Rightarrow u^2-90u+1800=0$$\n$u=\\frac{90\\pm\\sqrt{8100-7200}}{2}=\\frac{90\\pm30}{2}$，u = 60 cm 或 30 cm。\n放大像需 v > u，所以 **u = 30 cm**，v = 60 cm，$m=\\frac{60}{30}=2$。\n(b) 另一位置 u = 60 cm，透镜移动 60 − 30 = **30 cm**（向屏方向），$m=\\frac{30}{60}=0.5$。"
+  },
+  {
+   "id": "p19-e06",
+   "ty": "example",
+   "l": "Example 6",
+   "sec": "19.4",
+   "st": "Lens formula",
+   "sk": "1/v against 1/u graph",
+   "lvl": "4",
+   "qt": "某学生用 convex lens 做实验，得到：\n| u / cm | 12 | 16 | 20 | 24 |\n|---|---|---|---|---|\n| v / cm | 24.0 | 16.0 | 13.3 | 12.0 |\n(a) 计算 1/u 和 1/v 并描述 1/v–1/u 图。(b) 求焦距。",
+   "stx": "(a)\n| 1/u / cm⁻¹ | 0.0833 | 0.0625 | 0.0500 | 0.0417 |\n|---|---|---|---|---|\n| 1/v / cm⁻¹ | 0.0417 | 0.0625 | 0.0750 | 0.0833 |\n各点在一条斜率为 −1 的直线上（例如 1/u 由 0.0417 增到 0.0833，1/v 由 0.0833 减到 0.0417）。\n(b) 延长直线：1/v 截距 = 0.0417 + 0.0833 = 0.125 cm⁻¹ = 1/f，所以 **f = 8 cm**。（两个截距相等，也可从 1/u 截距读出。）"
+  },
+  {
+   "id": "p19-d10",
+   "ty": "drill",
+   "l": "Practice 10",
+   "sec": "19.4",
+   "st": "Lens formula",
+   "sk": "Lens formula (virtual image)",
+   "lvl": "3",
+   "qt": "一个高 3 cm 的物体放在 f = 12 cm 的 convex lens 前 8 cm。求像距、放大率和像高，并说明像是实像还是虚像。",
+   "at": "v = −24 cm（虚像，物体同侧 24 cm），m = 3，像高 9 cm",
+   "sx": "u = +8 cm，f = +12 cm。\n$\\frac1v=\\frac1{12}-\\frac18=-\\frac1{24}$，v = −24 cm → 虚像。\n$m=\\frac{24}{8}=3$，$h_i=3\\times3=9\\ \\mathrm{cm}$。"
+  },
+  {
+   "id": "p19-d11",
+   "ty": "drill",
+   "l": "Practice 11",
+   "sec": "19.4",
+   "st": "Lens formula",
+   "sk": "m against v graph",
+   "lvl": "4",
+   "qt": "一块 convex lens 的 m–v 图是一条直线，经过 (v = 15 cm, m = 0) 和 (v = 45 cm, m = 2)。(a) 求斜率。(b) 求焦距。(c) 当 v = 30 cm 时，m 是多少？",
+   "at": "(a) 1/15 cm⁻¹ (b) 15 cm (c) 1",
+   "sx": "$m=\\frac{v}{f}-1$。\n(a) 斜率 = $\\frac{2-0}{45-15}=\\frac1{15}\\ \\mathrm{cm^{-1}}$。\n(b) 斜率 = 1/f ⇒ f = 15 cm（也等于 v 截距）。\n(c) $m=\\frac{30}{15}-1=1$。"
+  },
+  {
+   "id": "p19-d12",
+   "ty": "drill",
+   "l": "Practice 12",
+   "sec": "19.4",
+   "st": "Lens formula",
+   "sk": "Erect diminished image",
+   "lvl": "4",
+   "qt": "一块 f = 9 cm 的 concave lens 形成一个正立的像，像高是物高的 1/4。求物距。",
+   "at": "u = 27 cm",
+   "sx": "正立缩小 → 虚像，v = −u/4。\n$\\frac1u+\\frac{1}{-u/4}=\\frac1{-9}\\Rightarrow\\frac1u-\\frac4u=-\\frac19\\Rightarrow-\\frac3u=-\\frac19$，u = 27 cm。\n检查：v = −6.75 cm，$\\frac1{27}-\\frac1{6.75}=0.0370-0.1481=-0.111=-\\frac19$ ✓"
+  },
+  {
+   "id": "p19-d13",
+   "ty": "drill",
+   "l": "Practice 13",
+   "sec": "19.4",
+   "st": "Lens formula",
+   "sk": "Real magnified image",
+   "lvl": "3",
+   "qt": "一块 f = 10 cm 的 convex lens 在屏上形成一个高度为物体 2 倍的像。求物距和像距。",
+   "at": "u = 15 cm，v = 30 cm",
+   "sx": "屏上的像是实像，v = 2u（均为正）。\n$\\frac1u+\\frac1{2u}=\\frac1{10}\\Rightarrow\\frac{3}{2u}=\\frac1{10}$，u = 15 cm，v = 30 cm。"
+  },
+  {
+   "id": "p19-d14",
+   "ty": "drill",
+   "l": "Practice 14",
+   "sec": "19.4",
+   "st": "Lens formula",
+   "sk": "Graph change with focal length",
+   "lvl": "3",
+   "qt": "某学生用 convex lens 画出 1/v 对 1/u 的直线。若换一块焦距**较长**的 convex lens，新的直线会怎样？\nA. 斜率变大，截距不变\nB. 斜率不变，两截距都变小\nC. 斜率不变，两截距都变大\nD. 斜率变小，截距变小",
+   "at": "B",
+   "sx": "$\\frac1v=-\\frac1u+\\frac1f$：斜率总是 −1；两截距都等于 1/f。f 变长 → 1/f 变小 → 直线平行向下（向原点）移动。选 B。"
+  },
+  {
+   "id": "p19-d15",
+   "ty": "drill",
+   "l": "Practice 15",
+   "sec": "19.4",
+   "st": "Lens formula",
+   "sk": "Minimum object–image separation",
+   "lvl": "4",
+   "qt": "用一块 convex lens 成实像，测得物像距离 d = u + v 随 u 变化的曲线最低点在 u = 18 cm、d = 72 cm。(a) 求焦距。(b) 当 u = 12 cm 时像是放大还是缩小？",
+   "at": "(a) 9 cm (b) 放大",
+   "sx": "(a) 最低点在 u = v = 2f，d_min = 4f = 72 cm ⇒ f = 18 cm ÷ 2 = 9 cm（两种读法一致）。\n(b) u = 12 cm 在 f (9 cm) 与 2f (18 cm) 之间 → 实像、放大。（$\\frac1v=\\frac19-\\frac1{12}=\\frac1{36}$，v = 36 cm，m = 3。）"
+  },
+  {
+   "id": "p19-d16",
+   "ty": "drill",
+   "l": "Practice 16",
+   "sec": "19.5",
+   "st": "Integrated practice",
+   "sk": "Refraction + lens image",
+   "lvl": "4",
+   "qt": "一条光线从空气射入 convex lens 边缘，入射角 50°，折射角 30°。(a) 求玻璃的 refractive index。(b) 求光在玻璃中的速率（空气中 $3.0\\times10^8\\ \\mathrm{m\\,s^{-1}}$）。(c) 光进入玻璃时 frequency 和 wavelength 怎样变化？(d) 该透镜 f = 15 cm，物体放在 45 cm 处，求像距和放大率。",
+   "at": "(a) 1.53 (b) $1.96\\times10^8\\ \\mathrm{m\\,s^{-1}}$ (c) f 不变，λ 变短 (d) v = 22.5 cm，m = 0.5",
+   "sx": "(a) $n=\\frac{\\sin50^\\circ}{\\sin30^\\circ}=\\frac{0.766}{0.5}=1.53$。\n(b) $v=\\frac{c}{n}=\\frac{3.0\\times10^8}{1.53}=1.96\\times10^8\\ \\mathrm{m\\,s^{-1}}$。\n(c) 频率由光源决定，不变；$\\lambda=\\frac{v}{f}$，速率变小所以波长变短。\n(d) $\\frac1v=\\frac1{15}-\\frac1{45}=\\frac2{45}$，v = 22.5 cm（实像），$m=\\frac{22.5}{45}=0.5$。"
+  },
+  {
+   "id": "p19-d17",
+   "ty": "drill",
+   "l": "Practice 17",
+   "sec": "19.5",
+   "st": "Integrated practice",
+   "sk": "Wave speed + camera lens",
+   "lvl": "4",
+   "qt": "手机相机的镜头可当作 f = 5.0 cm 的 convex lens，玻璃 refractive index 为 1.5。(a) 波长 600 nm 的光进入镜头后，波长变为多少？(b) 拍摄 3.0 m 外的人时，镜头到感光元件的距离应为多少？(c) 人走近镜头时，镜头应向哪边移动？",
+   "at": "(a) 400 nm (b) 约 5.08 cm (c) 远离感光元件",
+   "sx": "(a) 频率不变，$\\lambda_g=\\frac{\\lambda_{air}}{n}=\\frac{600}{1.5}=400\\ \\mathrm{nm}$。\n(b) u = 300 cm：$\\frac1v=\\frac15-\\frac1{300}=\\frac{59}{300}$，v = 5.08 cm。\n(c) u 变小 → 实像的 v 变大，所以镜头要移离感光元件（向外伸）。"
+  },
+  {
+   "id": "p19-d18",
+   "ty": "drill",
+   "l": "Practice 18",
+   "sec": "19.5",
+   "st": "Integrated practice",
+   "sk": "Projector + dispersion",
+   "lvl": "5",
+   "qt": "一部投影机镜头 f = 10 cm，幻灯片放在镜头前 10.5 cm。(a) 求屏到镜头的距离和放大率。(b) 幻灯片应怎样放置才能在屏上看到正向的画面？(c) 玻璃对蓝光的 refractive index 比红光大。镜头对蓝光的焦距比红光长还是短？解释。",
+   "at": "(a) 210 cm，m = 20 (b) 上下颠倒（倒放） (c) 短",
+   "sx": "(a) $\\frac1v=\\frac1{10}-\\frac1{10.5}=\\frac{0.5}{105}=\\frac1{210}$，v = 210 cm；$m=\\frac{210}{10.5}=20$。\n(b) 实像倒立（上下左右颠倒），所以幻灯片要倒转放置。\n(c) 蓝光折射率较大，经过透镜时偏折更多，会聚得更快，所以蓝光的焦点更近，焦距较**短**（这就是 dispersion 造成的色差）。"
+  }
+ ],
+ "nc": 33,
+ "ne": 6,
+ "np": 18
+}

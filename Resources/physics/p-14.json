@@ -1,0 +1,604 @@
+{
+ "id": "p-14",
+ "n": 14,
+ "t": "Reflection, Refraction and Diffraction",
+ "book": "phy-b3",
+ "pdf": "",
+ "ki": [],
+ "sets": [],
+ "cards": [
+  {
+   "id": "p14-c001",
+   "sec": "14.1",
+   "st": "Illustrating waves",
+   "k": "definition",
+   "t": "Ripple tank (水波槽)",
+   "s": "浅水槽放在光源上方，水面的波纹被投影到屏幕上，用来研究水波的性质。水静止时屏幕均匀发亮；有波时出现明暗相间的条纹。",
+   "ex": "常放在 overhead projector 上投影。"
+  },
+  {
+   "id": "p14-c002",
+   "sec": "14.1",
+   "st": "Illustrating waves",
+   "k": "explanation",
+   "t": "Bright and dark fringes (明暗条纹)",
+   "s": "光穿过水–空气界面时会改变方向（折射）。**crest 像凸透镜**，把光会聚→亮纹；**trough 像凹透镜**，把光发散→暗纹。",
+   "rem": "亮纹 = 波峰；暗纹 = 波谷",
+   "wo": "别说反：亮的是 crest，不是 trough。"
+  },
+  {
+   "id": "p14-c003",
+   "sec": "14.1",
+   "st": "Illustrating waves",
+   "k": "method-idea",
+   "t": "Ripple tank set-up details",
+   "s": "槽的四边做成**斜坡**，可以减少波在边缘的反射，避免干扰观察。vibrator 振得越快（f 越大），波长越短、条纹越密，因为波速不变。",
+   "rem": "$v$ 不变时 $\\lambda=\\dfrac{v}{f}$"
+  },
+  {
+   "id": "p14-c004",
+   "sec": "14.1",
+   "st": "Illustrating waves",
+   "k": "definition",
+   "t": "Straight (plane) waves (直线波/平面波)",
+   "s": "用振动的 **straight bar** 产生，波阵面是互相平行的直线，只向一个方向传播。"
+  },
+  {
+   "id": "p14-c005",
+   "sec": "14.1",
+   "st": "Illustrating waves",
+   "k": "definition",
+   "t": "Circular waves (圆形波)",
+   "s": "用振动的 **dipper**（点波源）产生，波阵面是同心圆，从一点向四周扩散。"
+  },
+  {
+   "id": "p14-c006",
+   "sec": "14.1",
+   "st": "Illustrating waves",
+   "k": "definition",
+   "t": "Wavefront (波阵面)",
+   "s": "把相邻的**同相 (in phase)** 质点连起来的线（或面）。例如把同一个 crest 上的点连成一条线。",
+   "ex": "俯视图中每条蓝线通常代表一个 crest。"
+  },
+  {
+   "id": "p14-c007",
+   "sec": "14.1",
+   "st": "Illustrating waves",
+   "k": "definition",
+   "t": "Ray (射线)",
+   "s": "表示波传播方向的线（带箭头）。直线波的 ray 是平行线；圆形波的 ray 从波源向外沿半径方向。"
+  },
+  {
+   "id": "p14-c008",
+   "sec": "14.1",
+   "st": "Illustrating waves",
+   "k": "property",
+   "t": "Wavefront vs ray rules",
+   "s": "① 相邻两条 wavefront 相距**一个波长 λ**。② ray 永远**垂直于** wavefront。",
+   "rem": "数间隔不数线：n 条 wavefront 之间有 n−1 个 λ",
+   "wo": "8 cm 内有 5 条线 → λ = 8/4 = 2 cm，不是 8/5。"
+  },
+  {
+   "id": "p14-c009",
+   "sec": "14.1",
+   "st": "Illustrating waves",
+   "k": "property",
+   "t": "Speed of water waves",
+   "s": "和其他机械波一样，水波波速一般**与频率和振幅无关**，只由介质（水深）决定。改变 vibrator 频率只改变波长。",
+   "rem": "同一水深：$f\\uparrow \\Rightarrow \\lambda\\downarrow$，$v$ 不变"
+  },
+  {
+   "id": "p14-c010",
+   "sec": "14.1",
+   "st": "Illustrating waves",
+   "k": "link",
+   "t": "Phase on wavefront diagrams",
+   "s": "沿着 ray 方向，相距 λ 整数倍的点同相；相距半个 λ 的奇数倍的点**反相 (antiphase)**。圆形波中，到波源距离差为 λ 的点同相。"
+  },
+  {
+   "id": "p14-c011",
+   "sec": "14.2",
+   "st": "Reflection",
+   "k": "definition",
+   "t": "Reflection (反射)",
+   "s": "波碰到障碍物后弹回来。射向障碍物的是 **incident waves (入射波)**，弹回来的是 **reflected waves (反射波)**。所有波都会反射。",
+   "ex": "对着山崖喊叫听到回声；看见不发光的物体，是因为它反射光进入眼睛。"
+  },
+  {
+   "id": "p14-c012",
+   "sec": "14.2",
+   "st": "Reflection",
+   "k": "definition",
+   "t": "Normal (法线)",
+   "s": "在反射面上、与反射面**垂直**的辅助线（画成虚线）。角度都从 normal 量起。"
+  },
+  {
+   "id": "p14-c013",
+   "sec": "14.2",
+   "st": "Reflection",
+   "k": "definition",
+   "t": "Angle of incidence i / reflection r",
+   "s": "$i$ = incident ray 与 normal 的夹角；$r$ = reflected ray 与 normal 的夹角。",
+   "wo": "题目给的是 ray 与**界面**的夹角时，要用 90° 减去它。"
+  },
+  {
+   "id": "p14-c014",
+   "sec": "14.2",
+   "st": "Reflection",
+   "k": "property",
+   "t": "Law of reflection (反射定律)",
+   "s": "反射角等于入射角：$r=i$。直线波和圆形波都遵守。",
+   "rem": "$r=i$"
+  },
+  {
+   "id": "p14-c015",
+   "sec": "14.2",
+   "st": "Reflection",
+   "k": "method-idea",
+   "t": "Experiment: reflection in ripple tank",
+   "s": "用 straight bar 产生直线波，放一块直挡板让波斜着打上去，换不同角度重复；再用 dipper 产生圆形波垂直打向挡板。观察到：入射和反射方向对 normal 对称，$i=r$。"
+  },
+  {
+   "id": "p14-c016",
+   "sec": "14.2",
+   "st": "Reflection",
+   "k": "graph-feature",
+   "t": "Grid-like pattern",
+   "s": "入射波和反射波重叠时，水面形成**格子状**图案。反射波较淡，因为反射时有能量损失。"
+  },
+  {
+   "id": "p14-c017",
+   "sec": "14.2",
+   "st": "Reflection",
+   "k": "property",
+   "t": "What changes on reflection",
+   "s": "反射后**波长、频率、波速都不变**（同一介质）；只有**传播方向**一定改变。振幅可能因能量损失变小。",
+   "wo": "不要以为反射会改变波长：反射后 wavefront 间距要画得和入射一样。"
+  },
+  {
+   "id": "p14-c018",
+   "sec": "14.2",
+   "st": "Reflection",
+   "k": "method-idea",
+   "t": "Drawing reflected wavefronts (4 steps)",
+   "s": "① 画 incident ray 和 wavefronts；② 在入射点画 normal；③ 量出 $i$，得 $r=i$；④ 画 reflected ray，并画**垂直于它、间距相同**的 reflected wavefronts。"
+  },
+  {
+   "id": "p14-c019",
+   "sec": "14.2",
+   "st": "Reflection",
+   "k": "definition",
+   "t": "Image of a point source (像)",
+   "s": "圆形波被直挡板反射后，反射波好像从挡板**后面**一个点发出，这个点叫 image。image 在挡板后的距离 = 波源在挡板前的距离。",
+   "rem": "像距 = 物距，连线垂直挡板"
+  },
+  {
+   "id": "p14-c020",
+   "sec": "14.2",
+   "st": "Reflection",
+   "k": "definition",
+   "t": "Pulse–echo technique (脉冲回波技术)",
+   "s": "发出一个脉冲，量出收到回波的时间 $t$，就能求距离。脉冲走了**来回** $2d$。",
+   "ex": "全站仪用红外脉冲测距；船用声纳测海深。",
+   "rem": "$2d=vt\\Rightarrow d=\\dfrac{vt}{2}$",
+   "wo": "最常见错误：忘记除以 2。"
+  },
+  {
+   "id": "p14-c021",
+   "sec": "14.3",
+   "st": "Refraction",
+   "k": "definition",
+   "t": "Refraction (折射)",
+   "s": "波从一种介质进入另一种介质时，**速度改变**所产生的现象，常伴随传播方向改变。水波在不同水深就像不同介质。"
+  },
+  {
+   "id": "p14-c022",
+   "sec": "14.3",
+   "st": "Refraction",
+   "k": "property",
+   "t": "Water depth and wave speed",
+   "s": "水波在**浅水中较慢**，深水中较快。进入浅水时 $\\lambda$ 变小，而 $f$ 不变，由 $v=f\\lambda$ 知 $v$ 变小。",
+   "rem": "深→浅：$v\\downarrow,\\ \\lambda\\downarrow,\\ f$ 不变"
+  },
+  {
+   "id": "p14-c023",
+   "sec": "14.3",
+   "st": "Refraction",
+   "k": "property",
+   "t": "Frequency is unchanged",
+   "s": "频率由波源（vibrator）决定，折射时**不变**。所以在折射中 $v\\propto\\lambda$：$\\dfrac{v_1}{v_2}=\\dfrac{\\lambda_1}{\\lambda_2}$。",
+   "wo": "不要说折射改变频率。"
+  },
+  {
+   "id": "p14-c024",
+   "sec": "14.3",
+   "st": "Refraction",
+   "k": "method-idea",
+   "t": "Experiment: refraction in ripple tank",
+   "s": "在水槽中放一块长方形 Perspex 块形成浅水区。直线波垂直进入时只变密（λ 变小）不转向；把块转约 45° 后，波进入浅水区时 wavefront 变密并且转向。"
+  },
+  {
+   "id": "p14-c025",
+   "sec": "14.3",
+   "st": "Refraction",
+   "k": "property",
+   "t": "Direction of bending",
+   "s": "波**减速**→向 normal 偏折（$\\theta_2<\\theta_1$）；波**加速**→偏离 normal（$\\theta_2>\\theta_1$）。垂直入射（$\\theta_1=0$）时不偏折，但 λ 仍改变。",
+   "ex": "汽车从水泥路斜着开进草地，先进草地的轮子先减速，车头转向 normal。"
+  },
+  {
+   "id": "p14-c026",
+   "sec": "14.3",
+   "st": "Refraction",
+   "k": "definition",
+   "t": "Refractive index n (折射率)",
+   "s": "入射波速与折射波速之比，也等于两个角的正弦之比：$$n=\\frac{v_1}{v_2}=\\frac{\\sin\\theta_1}{\\sin\\theta_2}$$ $\\theta_1$ 为入射角，$\\theta_2$ 为折射角（都从 normal 量）。",
+   "rem": "对水波还可写成 $n=\\dfrac{\\lambda_1}{\\lambda_2}$"
+  },
+  {
+   "id": "p14-c027",
+   "sec": "14.3",
+   "st": "Refraction",
+   "k": "property",
+   "t": "Degree of bending",
+   "s": "两区速度相差越大，n 离 1 越远，传播方向改变得越多。"
+  },
+  {
+   "id": "p14-c028",
+   "sec": "14.3",
+   "st": "Refraction",
+   "k": "method-idea",
+   "t": "Using refraction data",
+   "s": "同一对介质，各组 $\\dfrac{\\sin\\theta_1}{\\sin\\theta_2}$ 应是**同一个常数**。哪一组算出来的比值明显不同，那组数据就有错。"
+  },
+  {
+   "id": "p14-c029",
+   "sec": "14.3",
+   "st": "Refraction",
+   "k": "explanation",
+   "t": "Coastline: waves parallel to beach",
+   "s": "海浪接近海岸时水越来越浅，波不断减速、不断向 normal 偏折，所以无论原来从哪个方向来，到岸边时 wavefront 都几乎**平行于海岸线**。"
+  },
+  {
+   "id": "p14-c030",
+   "sec": "14.3",
+   "st": "Refraction",
+   "k": "common-mistake",
+   "t": "Sketching refracted wavefronts",
+   "s": "画折射波时要检查三点：① ray 往正确方向偏；② 新 wavefront 仍**垂直**于折射 ray；③ 慢区间距更小、快区间距更大，而且同一区内间距相等。"
+  },
+  {
+   "id": "p14-c031",
+   "sec": "14.3",
+   "st": "Refraction",
+   "k": "link",
+   "t": "Continuous refraction",
+   "s": "若水深逐渐变化（斜坡底），波速连续改变，ray 变成**曲线**，wavefront 间距逐渐变化，而非突然转折。",
+   "ex": "海啸进入浅海时减速、波长变短、波高增大。"
+  },
+  {
+   "id": "p14-c032",
+   "sec": "14.4",
+   "st": "Diffraction",
+   "k": "definition",
+   "t": "Diffraction (衍射)",
+   "s": "波经过障碍物边缘、穿过缝隙或绕过障碍物时，**扩散到障碍物后面**的区域。这是波**独有**的性质。",
+   "ex": "港口防波堤后面的水域也有波浪。"
+  },
+  {
+   "id": "p14-c033",
+   "sec": "14.4",
+   "st": "Diffraction",
+   "k": "method-idea",
+   "t": "Experiment: diffraction in ripple tank",
+   "s": "用直挡板、窄缝、小障碍物分别挡住直线波，并改变 vibrator 频率（改变 λ）、缝宽和障碍物大小，观察挡板后的波形如何变化。"
+  },
+  {
+   "id": "p14-c034",
+   "sec": "14.4",
+   "st": "Diffraction",
+   "k": "property",
+   "t": "What stays the same in diffraction",
+   "s": "衍射后**波速、频率、波长都不变**，只是传播方向扩散开来。",
+   "wo": "衍射后的 wavefront 间距要和原来一样。"
+  },
+  {
+   "id": "p14-c035",
+   "sec": "14.4",
+   "st": "Diffraction",
+   "k": "property",
+   "t": "Factors affecting diffraction",
+   "s": "衍射程度取决于**缝宽与波长的相对大小**。波长越长或缝越窄，衍射越明显。缝宽约等于 λ 时，出来的近似圆形波。",
+   "rem": "$\\lambda\\uparrow$ 或 gap $\\downarrow$ ⇒ 衍射 $\\uparrow$"
+  },
+  {
+   "id": "p14-c036",
+   "sec": "14.4",
+   "st": "Diffraction",
+   "k": "condition",
+   "t": "When diffraction is hard to notice",
+   "s": "缝宽（或障碍物）**远大于**波长时，波几乎直线穿过，只在边缘有一点弯曲，几乎看不出衍射。"
+  },
+  {
+   "id": "p14-c037",
+   "sec": "14.4",
+   "st": "Diffraction",
+   "k": "graph-feature",
+   "t": "Diffraction patterns",
+   "s": "边缘：直线波在挡板后弯进阴影区，外侧变成弧形。窄缝：出来的是以缝为中心的半圆形波。小障碍物：波绕过后在后方重新合拢，只留下很小的扰动。"
+  },
+  {
+   "id": "p14-c038",
+   "sec": "14.4",
+   "st": "Diffraction",
+   "k": "common-mistake",
+   "t": "Diffracted wavefronts are curved",
+   "s": "穿过缝后，中间（正对缝的部分）的 wavefront 可以接近直线，但缝两边延长线以外的部分一定是**弯曲的弧**，不能画成延长的直线。"
+  },
+  {
+   "id": "p14-c039",
+   "sec": "14.4",
+   "st": "Diffraction",
+   "k": "explanation",
+   "t": "Woofers and tweeters",
+   "s": "高频声波长短，若用大直径的 woofer 播放，衍射小，声音成一束直线传出。所以高频声用直径小的 tweeter 播放，让它散开。"
+  },
+  {
+   "id": "p14-c040",
+   "sec": "14.4",
+   "st": "Diffraction",
+   "k": "explanation",
+   "t": "Ripple tank depth and diffraction",
+   "s": "加水 → 水更深 → 波速变大，$f$ 不变 → λ 变长 → 衍射更明显。"
+  },
+  {
+   "id": "p14-c041",
+   "sec": "14.4",
+   "st": "Diffraction",
+   "k": "link",
+   "t": "Radio waves and hills",
+   "s": "长波长的无线电波容易绕过山丘衍射；短波长（高频，如 FM）衍射很弱，山后接收就差。"
+  }
+ ],
+ "items": [
+  {
+   "id": "p14-e01",
+   "ty": "example",
+   "l": "Example 1",
+   "sec": "14.1",
+   "st": "Illustrating waves",
+   "sk": "wavefront spacing, v = fλ",
+   "lvl": "2",
+   "qt": "水波槽中一列直线波，频率 6 Hz。俯视图上 ray 方向有 7 条相邻 wavefront，第一条到最后一条相距 9 cm。(a) 求波长和波速。(b) 若频率改为 3 Hz，波长变成多少？",
+   "stx": "(a) 7 条线之间有 6 个间隔：$\\lambda=\\dfrac{9}{6}=1.5\\ \\mathrm{cm}$。\n$v=f\\lambda=6\\times0.015=0.09\\ \\mathrm{m\\,s^{-1}}$。\n(b) 水深不变，波速不变：$\\lambda'=\\dfrac{v}{f'}=\\dfrac{0.09}{3}=0.03\\ \\mathrm{m}=3\\ \\mathrm{cm}$（频率减半，波长加倍，wavefront 变疏）。"
+  },
+  {
+   "id": "p14-d01",
+   "ty": "drill",
+   "l": "Practice 1",
+   "sec": "14.1",
+   "st": "Illustrating waves",
+   "sk": "wavefront spacing, v = fλ",
+   "lvl": "2",
+   "qt": "一列直线波频率 8 Hz，6 条相邻 wavefront 首尾相距 15 cm。求波长和波速（单位 $\\mathrm{m\\,s^{-1}}$）。",
+   "at": "$\\lambda=3\\ \\mathrm{cm}$，$v=0.24\\ \\mathrm{m\\,s^{-1}}$",
+   "sx": "间隔数 = 6 − 1 = 5，$\\lambda=15/5=3\\ \\mathrm{cm}$。\n$v=f\\lambda=8\\times0.03=0.24\\ \\mathrm{m\\,s^{-1}}$。"
+  },
+  {
+   "id": "p14-d02",
+   "ty": "drill",
+   "l": "Practice 2",
+   "sec": "14.1",
+   "st": "Illustrating waves",
+   "sk": "phase on circular waves",
+   "lvl": "3",
+   "qt": "点波源产生圆形波，λ = 3 cm。水面上质点 A、B、C 到波源的距离分别为 2 cm、5 cm、6.5 cm。哪两个质点同相？哪些成对反相？",
+   "at": "A、B 同相；A–C、B–C 反相",
+   "sx": "距离差：B−A = 3 cm = λ → 同相。\nC−A = 4.5 cm = 1.5λ → 反相。\nC−B = 1.5 cm = 0.5λ → 反相。"
+  },
+  {
+   "id": "p14-d03",
+   "ty": "drill",
+   "l": "Practice 3",
+   "sec": "14.1",
+   "st": "Illustrating waves",
+   "sk": "fringes / frequency change",
+   "lvl": "2",
+   "qt": "(a) 投影屏上的亮纹对应水面的什么位置？简单解释。(b) 同一水槽中频率由 4 Hz 增至 10 Hz，原来 λ = 5 cm，新波长是多少？",
+   "at": "(a) 波峰 (crest)；(b) 2 cm",
+   "sx": "(a) 波峰像凸透镜，把穿过的光会聚，屏上该处较亮；波谷像凹透镜，使光发散，成暗纹。\n(b) $v=4\\times5=20\\ \\mathrm{cm\\,s^{-1}}$，波速不变，$\\lambda'=20/10=2\\ \\mathrm{cm}$。"
+  },
+  {
+   "id": "p14-e02",
+   "ty": "example",
+   "l": "Example 2",
+   "sec": "14.2",
+   "st": "Reflection",
+   "sk": "law of reflection",
+   "lvl": "2",
+   "qt": "一列直线波射向直挡板，incident wavefront 与挡板成 25°。wavefront 间距 2 cm。(a) 入射角多大？(b) 反射角多大？(c) 反射波的波长？反射 wavefront 与挡板夹角？",
+   "stx": "(a) ray ⟂ wavefront，normal ⟂ 挡板，所以 ray 与 normal 的夹角等于 wavefront 与挡板的夹角：$i=25^\\circ$。\n(b) $r=i=25^\\circ$。\n(c) 同一介质，波长不变 = 2 cm；反射 wavefront 与挡板同样成 25°（方向对称于 normal）。"
+  },
+  {
+   "id": "p14-d04",
+   "ty": "drill",
+   "l": "Practice 4",
+   "sec": "14.2",
+   "st": "Reflection",
+   "sk": "law of reflection",
+   "lvl": "2",
+   "qt": "一列直线波被直挡板反射，incident ray 与 reflected ray 之间的夹角为 70°。求入射角，以及 incident ray 与挡板之间的夹角。",
+   "at": "$i=35^\\circ$；与挡板夹 55°",
+   "sx": "$i+r=70^\\circ$ 且 $i=r$ ⇒ $i=35^\\circ$。\\nray 与挡板夹角 = 90° − 35° = 55°。"
+  },
+  {
+   "id": "p14-d05",
+   "ty": "drill",
+   "l": "Practice 5",
+   "sec": "14.2",
+   "st": "Reflection",
+   "sk": "pulse–echo",
+   "lvl": "2",
+   "qt": "船上声纳向海底发出声脉冲，0.6 s 后收到回波。海水中声速 $1500\\ \\mathrm{m\\,s^{-1}}$。求海深。",
+   "at": "450 m",
+   "sx": "$2d=vt=1500\\times0.6=900\\ \\mathrm{m}$\n$d=450\\ \\mathrm{m}$。"
+  },
+  {
+   "id": "p14-d06",
+   "ty": "drill",
+   "l": "Practice 6",
+   "sec": "14.2",
+   "st": "Reflection",
+   "sk": "pulse–echo (two paths)",
+   "lvl": "4",
+   "qt": "P、Q 站在一垂直山崖前同一条垂直于崖面的直线上，分别距崖 300 m 和 500 m（P 较近）。P 拍一次手，Q 先后听到两下，相隔 2.5 s。求当地声速。",
+   "at": "$240\\ \\mathrm{m\\,s^{-1}}$",
+   "sx": "直接路径 P→Q：500 − 300 = 200 m。\n反射路径 P→崖→Q：300 + 500 = 800 m。\n路程差 600 m，$v=\\dfrac{600}{2.5}=240\\ \\mathrm{m\\,s^{-1}}$。"
+  },
+  {
+   "id": "p14-d07",
+   "ty": "drill",
+   "l": "Practice 7",
+   "sec": "14.2",
+   "st": "Reflection",
+   "sk": "image of point source",
+   "lvl": "2",
+   "qt": "dipper 在直挡板前 3 cm 处产生圆形波。(a) 反射波看起来从哪里发出？它与 dipper 相距多远？(b) 反射波的形状和波长与入射波相比如何？",
+   "at": "(a) 挡板后 3 cm 的 image，相距 6 cm；(b) 仍是圆形，波长相同",
+   "sx": "(a) image 在挡板后方，距离等于波源到挡板的距离 3 cm，且连线垂直挡板；与 dipper 相距 6 cm。\n(b) 反射波是以 image 为圆心的圆弧；同一介质，波长不变（振幅略小）。"
+  },
+  {
+   "id": "p14-e03",
+   "ty": "example",
+   "l": "Example 3",
+   "sec": "14.3",
+   "st": "Refraction",
+   "sk": "refraction, n = v1/v2 = sinθ1/sinθ2",
+   "lvl": "3",
+   "qt": "频率 6 Hz 的直线波由区域 A 进入区域 B，A 中 λ = 6 cm，B 中 λ = 4 cm。(a) 哪区较深？(b) 求两区波速。(c) 若入射角 40°，求折射角。",
+   "stx": "(a) $f$ 不变，B 波长较短 → B 波速较小 → B 较浅，**A 较深**。\n(b) $v_A=6\\times0.06=0.36\\ \\mathrm{m\\,s^{-1}}$，$v_B=6\\times0.04=0.24\\ \\mathrm{m\\,s^{-1}}$。\n(c) $\\sin\\theta_2=\\dfrac{v_B}{v_A}\\sin\\theta_1=\\dfrac{4}{6}\\sin40^\\circ=0.667\\times0.643=0.429$\n$\\theta_2\\approx25.4^\\circ$（小于 40°，向 normal 偏，符合减速）。"
+  },
+  {
+   "id": "p14-d08",
+   "ty": "drill",
+   "l": "Practice 8",
+   "sec": "14.3",
+   "st": "Refraction",
+   "sk": "Snell-type calculation",
+   "lvl": "3",
+   "qt": "水波从速度 $0.3\\ \\mathrm{m\\,s^{-1}}$ 的区域斜射进入速度 $0.2\\ \\mathrm{m\\,s^{-1}}$ 的区域，入射角 50°。求折射角。",
+   "at": "约 30.7°",
+   "sx": "$\\sin\\theta_2=\\dfrac{0.2}{0.3}\\sin50^\\circ=0.667\\times0.766=0.511$\n$\\theta_2\\approx30.7^\\circ$。"
+  },
+  {
+   "id": "p14-d09",
+   "ty": "drill",
+   "l": "Practice 9",
+   "sec": "14.3",
+   "st": "Refraction",
+   "sk": "which region shallower / speed ratio",
+   "lvl": "3",
+   "qt": "水波由区域 A 射入区域 B，入射角 24°，折射角 12°。(a) 哪区较浅？(b) 求 A 与 B 的波速比。",
+   "at": "(a) B；(b) 约 1.96",
+   "sx": "(a) 折射角 < 入射角，波向 normal 偏 → 减速 → B 较浅。\n(b) $\\dfrac{v_A}{v_B}=\\dfrac{\\sin24^\\circ}{\\sin12^\\circ}=\\dfrac{0.407}{0.208}\\approx1.96$。"
+  },
+  {
+   "id": "p14-d10",
+   "ty": "drill",
+   "l": "Practice 10",
+   "sec": "14.3",
+   "st": "Refraction",
+   "sk": "shallow to deep",
+   "lvl": "3",
+   "qt": "频率 10 Hz 的直线波在浅水中波长 2.0 cm，进入深水后波速增加 25%。(a) 方向向 normal 还是偏离 normal？(b) 求深水中的波长。(c) 若入射角 30°，求折射角。",
+   "at": "(a) 偏离 normal；(b) 2.5 cm；(c) 约 38.7°",
+   "sx": "(a) 加速 → 偏离 normal。\n(b) $f$ 不变，$\\lambda\\propto v$：$\\lambda_2=1.25\\times2.0=2.5\\ \\mathrm{cm}$。\n(c) $\\sin\\theta_2=1.25\\sin30^\\circ=0.625$，$\\theta_2\\approx38.7^\\circ$。"
+  },
+  {
+   "id": "p14-d11",
+   "ty": "drill",
+   "l": "Practice 11",
+   "sec": "14.3",
+   "st": "Refraction",
+   "sk": "checking refraction data",
+   "lvl": "4",
+   "qt": "学生测得同一对介质的数据：\n| 入射角 | 20° | 40° | 60° | 70° |\n|---|---|---|---|---|\n| 折射角 | 15° | 29° | 41° | 52° |\n哪一组数据最可能有错？",
+   "at": "70° / 52° 那组",
+   "sx": "计算 $\\sin\\theta_1/\\sin\\theta_2$：\n20°/15°：0.342/0.259 = 1.32\n40°/29°：0.643/0.485 = 1.33\n60°/41°：0.866/0.656 = 1.32\n70°/52°：0.940/0.788 = 1.19\n前三组约为常数 1.32，最后一组明显不同，所以有错。"
+  },
+  {
+   "id": "p14-d12",
+   "ty": "drill",
+   "l": "Practice 12",
+   "sec": "14.3",
+   "st": "Refraction",
+   "sk": "concept MC",
+   "lvl": "2",
+   "qt": "直线水波由深水进入浅水。下列哪项**不变**？A. 波速　B. 波长　C. 频率　D. 传播方向（斜入射时）",
+   "at": "C",
+   "sx": "频率由波源决定，折射时不变。波速和波长都变小；斜入射时方向向 normal 偏折。"
+  },
+  {
+   "id": "p14-e04",
+   "ty": "example",
+   "l": "Example 4",
+   "sec": "14.4",
+   "st": "Diffraction",
+   "sk": "factors affecting diffraction",
+   "lvl": "2",
+   "qt": "波长 1 cm 的直线波射向宽 3 cm 的缝。(a) 描述缝后的波形。(b) 若把频率调低使波长变成 3 cm，波形如何变化？(c) 波经过缝后，频率、波长、波速有无改变？",
+   "stx": "(a) 缝宽是 λ 的 3 倍，有衍射但不算强：正对缝的部分 wavefront 近似直线，两边弯成弧形，扩散到挡板后面一些。\n(b) λ ≈ 缝宽，衍射明显增强，缝后接近半圆形波，扩散到挡板后几乎所有方向。\n(c) 三者都不变（同一介质），所以缝后的 wavefront 间距仍等于 λ。"
+  },
+  {
+   "id": "p14-d13",
+   "ty": "drill",
+   "l": "Practice 13",
+   "sec": "14.4",
+   "st": "Diffraction",
+   "sk": "increasing diffraction",
+   "lvl": "2",
+   "qt": "直线波射向水槽中的一个缝。下列做法能否增加衍射程度？(a) 把缝移近 vibrator　(b) 提高 vibrator 频率　(c) 把缝收窄　(d) 往水槽加水",
+   "at": "(a) 否 (b) 否 (c) 能 (d) 能",
+   "sx": "(a) 距离不影响 λ 和缝宽，不变。\n(b) $f\\uparrow$，$v$ 不变 → $\\lambda\\downarrow$ → 衍射减弱。\n(c) 缝变窄 → 衍射增强。\n(d) 水更深 → $v\\uparrow$ → $\\lambda\\uparrow$ → 衍射增强。"
+  },
+  {
+   "id": "p14-d14",
+   "ty": "drill",
+   "l": "Practice 14",
+   "sec": "14.4",
+   "st": "Diffraction",
+   "sk": "radio waves & diffraction",
+   "lvl": "3",
+   "qt": "无线电波速度 $3\\times10^8\\ \\mathrm{m\\,s^{-1}}$。FM 台频率 100 MHz，AM 台频率 600 kHz。(a) 分别求波长。(b) 住在一座小山后面的人，哪个台接收较好？为什么？",
+   "at": "(a) 3 m 和 500 m；(b) AM",
+   "sx": "(a) $\\lambda_{FM}=\\dfrac{3\\times10^8}{1\\times10^8}=3\\ \\mathrm{m}$；$\\lambda_{AM}=\\dfrac{3\\times10^8}{6\\times10^5}=500\\ \\mathrm{m}$。\n(b) AM 波长与山的尺度相近，能明显衍射绕到山后；FM 波长远小于山，几乎不衍射，山后信号弱。"
+  },
+  {
+   "id": "p14-d15",
+   "ty": "drill",
+   "l": "Practice 15",
+   "sec": "14.4",
+   "st": "Diffraction",
+   "sk": "speed unchanged after diffraction",
+   "lvl": "3",
+   "qt": "dipper 以 4 Hz 振动产生 λ = 3 cm 的圆形波，波穿过一个缝后到达距 dipper 18 cm 的点 P（路径沿直线）。求波从 dipper 到 P 所需时间。",
+   "at": "1.5 s",
+   "sx": "衍射不改变波速：$v=f\\lambda=4\\times3=12\\ \\mathrm{cm\\,s^{-1}}$。\n$t=\\dfrac{18}{12}=1.5\\ \\mathrm{s}$。"
+  },
+  {
+   "id": "p14-d16",
+   "ty": "drill",
+   "l": "Practice 16",
+   "sec": "14.4",
+   "st": "Diffraction",
+   "sk": "sketching diffraction (explain)",
+   "lvl": "2",
+   "qt": "直线波（λ 约 1 cm）穿过宽 4 cm 的缝。同学把缝后的波画成与缝等宽、继续向前的直线段，两边什么都没有。指出两处错误。",
+   "at": "缺少两边弧形的弯曲部分；wavefront 不能是截断的直线",
+   "sx": "① 有衍射时，波会扩散到挡板后面，缝两边延长线以外的部分应画成**弧形**弯进去。\n② wavefront 间距要保持 1 cm（λ 不变），中间部分近似直线，两端连续弯曲，而不是截断的直线段。"
+  }
+ ],
+ "nc": 41,
+ "ne": 4,
+ "np": 16
+}

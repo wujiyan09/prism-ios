@@ -1,0 +1,737 @@
+{
+ "id": "p-15",
+ "n": 15,
+ "t": "Interference and Stationary Waves",
+ "book": "phy-b3",
+ "pdf": "",
+ "ki": [],
+ "sets": [],
+ "cards": [
+  {
+   "id": "p15-c001",
+   "sec": "15.1",
+   "st": "Superposition",
+   "k": "explanation",
+   "t": "Pulses pass through each other",
+   "s": "两个 pulse 相遇时不会像两个球那样弹开，而是互相穿过，离开后各自保持原来的形状和方向继续前进。",
+   "ex": "水面上两组 ripple 交叉后仍各自扩散。"
+  },
+  {
+   "id": "p15-c002",
+   "sec": "15.1",
+   "st": "Superposition",
+   "k": "method-idea",
+   "t": "Experiment: superposition of pulses on a spring",
+   "s": "把长弹簧放在地上，两人在两端同时抖出 pulse：先同方向（都向上），再反方向（一上一下），观察相遇时的形状。",
+   "ex": "同向：相遇时出现更高的 pulse；反向：相遇时变小，形状刚好相反时可完全抵消。",
+   "rem": "结论：相遇时位移相加，分开后 pulse 不变。"
+  },
+  {
+   "id": "p15-c003",
+   "sec": "15.1",
+   "st": "Superposition",
+   "k": "definition",
+   "t": "Superposition (叠加)",
+   "s": "两列波（或 pulse）在同一位置相遇、重叠的现象。所有波都会出现 superposition。",
+   "rem": "crest + crest → 更大的 crest；crest + trough → 更小的 crest 或 trough，甚至抵消。"
+  },
+  {
+   "id": "p15-c004",
+   "sec": "15.1",
+   "st": "Superposition",
+   "k": "property",
+   "t": "Principle of superposition (叠加原理)",
+   "s": "1. 两波相遇时，合位移 = 两个位移的 vector sum（向上为正、向下为负直接代数相加）。\n2. 分开后两波按原方向继续传播，好像没发生过什么。",
+   "rem": "$$s = s_1 + s_2$$"
+  },
+  {
+   "id": "p15-c005",
+   "sec": "15.1",
+   "st": "Superposition",
+   "k": "common-mistake",
+   "t": "Resultant displacement ≠ sum of amplitudes",
+   "s": "叠加的是每个时刻的 displacement，不是 amplitude。两波相遇时合成波的振幅不一定等于两振幅之和，要看相遇时各自的位移。",
+   "wo": "题目问“合振幅一定等于振幅之和？”→ False。"
+  },
+  {
+   "id": "p15-c006",
+   "sec": "15.1",
+   "st": "Superposition",
+   "k": "explanation",
+   "t": "Complete cancellation of pulses",
+   "s": "若一个向上的 pulse 和一个形状完全相同但倒置的 pulse 完全重叠，那一瞬间弦是直的。但弦上质点仍在运动（有速度），所以之后 pulse 会再出现。",
+   "wo": "弦变直 ≠ 所有质点静止。"
+  },
+  {
+   "id": "p15-c007",
+   "sec": "15.1",
+   "st": "Superposition",
+   "k": "method-idea",
+   "t": "Drawing the s–t graph of a point where pulses meet",
+   "s": "某点的 s–t 图 = 两个 pulse 各自经过该点时的 s–t 图逐点相加。先分别画出每个 pulse 造成的位移随时间变化，再叠加。",
+   "ex": "两个向上的 pulse 同时到达 P → P 的 s–t 图是一个更高的凸起。"
+  },
+  {
+   "id": "p15-c008",
+   "sec": "15.1",
+   "st": "Superposition",
+   "k": "method-idea",
+   "t": "Sketching string shape after time t",
+   "s": "先用 $d = vt$ 把每个 pulse 各自平移到新位置（当作对方不存在），再在重叠的部分逐点把位移相加。",
+   "ex": "网格题：每格 5 cm，$v=5\\ \\mathrm{cm\\,s^{-1}}$，1 s 后每个 pulse 移 1 格。"
+  },
+  {
+   "id": "p15-c009",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "k": "definition",
+   "t": "Stationary wave (驻波) / standing wave",
+   "s": "两列相同（相同 frequency、amplitude、wavelength）、方向相反的波叠加后形成的波形。它的波形不向前推进，看起来“停在原地”。",
+   "rem": "驻波 = 两列反向传播的相同波的叠加。"
+  },
+  {
+   "id": "p15-c010",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "k": "explanation",
+   "t": "How a stationary wave forms on a string with a fixed end",
+   "s": "在弦一端抖动，入射波到固定端被反射，反射波与入射波方向相反、频率相同，两者叠加形成驻波。固定端的合位移永远为 0。"
+  },
+  {
+   "id": "p15-c011",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "k": "explanation",
+   "t": "Stationary wave over one period",
+   "s": "两列反向波叠加：t = 0 时两波重合，合成波振幅最大；T/4 时两波刚好互相抵消，弦是一条直线；T/2 时又是最大，但上下颠倒。",
+   "rem": "每个周期内弦变直两次（T/4、3T/4），每半个周期波形上下翻转一次。"
+  },
+  {
+   "id": "p15-c012",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "k": "condition",
+   "t": "HKDSE scope: transverse stationary waves only",
+   "s": "现实中也有 longitudinal 驻波和液面上的驻波（如杯中液体振动出现的同心圆纹），但 HKDSE 只考 transverse 驻波。"
+  },
+  {
+   "id": "p15-c013",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "k": "method-idea",
+   "t": "Experiment: stationary waves on a spring",
+   "s": "把长弹簧一端固定，抖动另一端，逐渐提高频率，直到出现稳定波形；继续提高频率，又会在另一个频率出现新的稳定波形。",
+   "ex": "不是任何频率都行；稳定时各点振幅不同。"
+  },
+  {
+   "id": "p15-c014",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "k": "method-idea",
+   "t": "Experiment: vibrator + string + pulley",
+   "s": "vibrator 接 signal generator，弹性绳经小滑轮挂一个重物（提供 tension）。从最低频率慢慢调高，记下每次出现稳定波形的频率并观察绳的运动。",
+   "ex": "例如 15、30、45、60 Hz 分别出现 1、2、3、4 个 loop。",
+   "rem": "这些频率都是最低频率的 integral multiple。"
+  },
+  {
+   "id": "p15-c015",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "k": "explanation",
+   "t": "Loops and persistence of vision",
+   "s": "绳子振动很快，由于 persistence of vision（视觉暂留），我们看到的是一个个“梭形”loop，而不是某一瞬间的波形。"
+  },
+  {
+   "id": "p15-c016",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "k": "definition",
+   "t": "Node (波节)",
+   "s": "驻波上始终静止的点，振幅为 0。两端被固定的点就是 node。"
+  },
+  {
+   "id": "p15-c017",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "k": "definition",
+   "t": "Antinode (波腹)",
+   "s": "驻波上振幅最大的点，位于两个相邻 node 的正中间。"
+  },
+  {
+   "id": "p15-c018",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "k": "property",
+   "t": "Wavelength of a stationary wave",
+   "s": "驻波的 wavelength = 相邻两个 node 之间距离的 2 倍；相邻 node（或相邻 antinode）相距 $\\lambda/2$，node 到最近 antinode 相距 $\\lambda/4$。",
+   "rem": "$$\\lambda = 2 \\times (\\text{node-to-node distance})$$"
+  },
+  {
+   "id": "p15-c019",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "k": "property",
+   "t": "Allowed frequencies: n loops on length ℓ",
+   "s": "两端固定、长 $\\ell$ 的弦上有 n 个 loop 时：$\\lambda_n = \\dfrac{2\\ell}{n}$，$f_n = n f_1$。最低频率 $f_1$ 对应 1 个 loop，$\\lambda_1 = 2\\ell$。",
+   "ex": "$\\ell = 1.0$ m，5 个 loop 在 50 Hz → $f_1 = 10$ Hz，$\\lambda_5 = 0.4$ m。",
+   "rem": "$$\\lambda_n=\\frac{2\\ell}{n},\\quad f_n = n f_1,\\quad v=f\\lambda$$"
+  },
+  {
+   "id": "p15-c020",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "k": "link",
+   "t": "Wave speed depends on the string, not on f",
+   "s": "弦上的 wave speed 由弦本身（tension、粗细/质量）决定，改变 vibrator 频率不改变 v。tension 增大 → v 增大 → 同样 loop 数（λ 不变）下 f 变大。",
+   "ex": "换更重的砝码：最低共振频率变高；换更轻的：变低。",
+   "wo": "不要以为 f 变大会让 v 变大，是 λ 变小。"
+  },
+  {
+   "id": "p15-c021",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "k": "property",
+   "t": "Particle motion in a stationary wave",
+   "s": "所有质点（node 除外）以相同 frequency 做 SHM 式振动，但振幅各不相同：越靠近 antinode 越大，node 处为 0。"
+  },
+  {
+   "id": "p15-c022",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "k": "property",
+   "t": "Phase in a stationary wave",
+   "s": "同一个 loop 内（两相邻 node 之间）所有质点 in phase：一起向上、一起向下、同时到达最大位移、同时经过平衡位置。相邻两个 loop 的质点互为 antiphase。"
+  },
+  {
+   "id": "p15-c023",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "k": "graph-feature",
+   "t": "Snapshot at maximum displacement",
+   "s": "当弦处于最大位移的形状时，所有质点都瞬间静止（速度为 0）。当弦变成直线时，所有质点都在平衡位置，速度最大（node 除外）。",
+   "wo": "驻波中不能用“看波往哪走”判断质点运动方向，这是 travelling wave 的方法。"
+  },
+  {
+   "id": "p15-c024",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "k": "common-mistake",
+   "t": "Same loop moves together",
+   "s": "驻波中同一 loop 的质点（node 除外）只能：(a) 一起向上，(b) 一起向下，或 (c) 一起瞬间静止。不会出现同一 loop 里一部分向上、一部分向下。",
+   "wo": "常见错图：把驻波当行波，在同一个 loop 里标“一边上、一边下”。"
+  },
+  {
+   "id": "p15-c025",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "k": "method-idea",
+   "t": "s–t graphs of particles in a stationary wave",
+   "s": "画 s–t 图时：同 loop 的质点曲线同相、峰值按各自振幅缩放；相邻 loop 的质点曲线反相；node 是 0 的直线；所有曲线周期相同 $T = 1/f$。"
+  },
+  {
+   "id": "p15-c026",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "k": "property",
+   "t": "Travelling vs stationary waves",
+   "s": "| 项目 | travelling wave | stationary wave |\n|---|---|---|\n| frequency | 所有质点相同 | 所有质点相同 |\n| amplitude | 所有质点相同 | 各点不同，antinode 最大，node 为 0 |\n| wavelength | 相邻两个同相质点的距离 | 相邻 node 距离的 2 倍 |\n| phase | 一个 λ 内各点相位都不同 | 同 loop 同相，相邻 loop 反相 |\n| energy | 从一处传到另一处 | 没有净能量传递 |"
+  },
+  {
+   "id": "p15-c027",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "k": "explanation",
+   "t": "Seiche (湖震)",
+   "s": "把装水的长方形盆倾斜后放平，水面会出现驻波：中间不动（node），两边一上一下（antinode）。湖面上类似的现象叫 seiche，可由风或气压变化引起；此时一个 wavelength 约等于湖长的 2 倍。"
+  },
+  {
+   "id": "p15-c028",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "k": "link",
+   "t": "String instruments (violin, guitar, cello)",
+   "s": "弦乐器的弦两端固定，振动形成驻波。按弦缩短振动长度 → λ 变短，v 不变 → f 变高。tension 越大、弦越细 → 音越高；弦越粗 → 音越低。拉弓更用力只改变响度（amplitude），不改变频率。"
+  },
+  {
+   "id": "p15-c029",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "k": "explanation",
+   "t": "Hanging heavy rope",
+   "s": "重绳自由悬挂时，越往上 tension 越大（要承受下面更多的重量），wave speed 越大，λ 越长，所以 node 在底部更密、在顶部更疏。"
+  },
+  {
+   "id": "p15-c030",
+   "sec": "15.3",
+   "st": "Interference",
+   "k": "method-idea",
+   "t": "Experiment: interference of water waves",
+   "s": "在 ripple tank 中用两个同相振动的 dipper 产生两组 circular waves，观察 interference pattern；再分别提高振动频率、拉开两 dipper 距离，比较图样。",
+   "ex": "频率↑ → λ↓ → 图样中的线更密；dipper 间距↑ → 线更密。"
+  },
+  {
+   "id": "p15-c031",
+   "sec": "15.3",
+   "st": "Interference",
+   "k": "definition",
+   "t": "Interference (干涉)",
+   "s": "两列 coherent 波相遇叠加，形成稳定图样：某些位置一直振动很强，某些位置一直几乎不动。可发生在弦上（驻波）或平面上。"
+  },
+  {
+   "id": "p15-c032",
+   "sec": "15.3",
+   "st": "Interference",
+   "k": "definition",
+   "t": "Constructive interference (相长干涉)",
+   "s": "两波在某点总是 in phase 到达：crest 遇 crest，trough 遇 trough。该点以较大振幅（两振幅之和）振动。"
+  },
+  {
+   "id": "p15-c033",
+   "sec": "15.3",
+   "st": "Interference",
+   "k": "definition",
+   "t": "Destructive interference (相消干涉)",
+   "s": "两波在某点总是 antiphase 到达：crest 遇 trough。若两振幅相等，该点始终静止。"
+  },
+  {
+   "id": "p15-c034",
+   "sec": "15.3",
+   "st": "Interference",
+   "k": "common-mistake",
+   "t": "Constructive ≠ always maximum displacement",
+   "s": "相长干涉点的振幅最大，但它仍在上下振动，位移随时间像正弦曲线变化，并不是一直停在最高处。",
+   "wo": "错误 s–t 图：在相长点画一条水平直线。正确：振幅变大的正弦曲线。"
+  },
+  {
+   "id": "p15-c035",
+   "sec": "15.3",
+   "st": "Interference",
+   "k": "graph-feature",
+   "t": "Bright and dark regions in a ripple tank",
+   "s": "ripple tank 投影中，亮区和暗区都是相长干涉（crest 和 trough 像透镜一样聚光/散光）；光照均匀、不亮不暗的区域才是相消干涉（水面平静）。"
+  },
+  {
+   "id": "p15-c036",
+   "sec": "15.3",
+   "st": "Interference",
+   "k": "definition",
+   "t": "Antinodal line (腹线) & nodal line (节线)",
+   "s": "把相邻的相长干涉点连起来 = antinodal line；把相消干涉点连起来 = nodal line。在两 source 之间二者交替出现，中线（到两源等距）是 antinodal line（同相源时）。"
+  },
+  {
+   "id": "p15-c037",
+   "sec": "15.3",
+   "st": "Interference",
+   "k": "condition",
+   "t": "Conditions for interference",
+   "s": "要形成稳定的干涉图样：1. 两波 frequency 相同；2. 两波 phase difference 恒定。"
+  },
+  {
+   "id": "p15-c038",
+   "sec": "15.3",
+   "st": "Interference",
+   "k": "definition",
+   "t": "Coherent (相干的)",
+   "s": "两列波（或其 source）有相同 frequency 且 phase difference 恒定，就是 coherent；可以同相，也可以有固定相位差。incoherent 波不能形成稳定图样。"
+  },
+  {
+   "id": "p15-c039",
+   "sec": "15.3",
+   "st": "Interference",
+   "k": "definition",
+   "t": "Path difference (程差)",
+   "s": "某点到两个 source 的距离之差：$\\text{p.d.} = S_1P - S_2P$。",
+   "ex": "$S_1Z = 16$ cm，$S_2Z = 6$ cm → p.d. = 10 cm。"
+  },
+  {
+   "id": "p15-c040",
+   "sec": "15.3",
+   "st": "Interference",
+   "k": "condition",
+   "t": "Path difference rule (in-phase sources)",
+   "s": "两同相 coherent source：\n• 相长：p.d. $= m\\lambda$（0, λ, 2λ, …）\n• 相消：p.d. $= (m+\\tfrac12)\\lambda$（½λ, 1½λ, …）\nm = 0 或正整数。",
+   "rem": "先把 p.d. 除以 λ：整数 → 相长；半整数 → 相消。"
+  },
+  {
+   "id": "p15-c041",
+   "sec": "15.3",
+   "st": "Interference",
+   "k": "property",
+   "t": "Same line, same path difference",
+   "s": "同一条 antinodal 或 nodal line 上各点的 p.d. 都相同。从中线向外依次是 0, ½λ, λ, 1½λ, 2λ …"
+  },
+  {
+   "id": "p15-c042",
+   "sec": "15.3",
+   "st": "Interference",
+   "k": "method-idea",
+   "t": "Counting antinodal/nodal lines between sources",
+   "s": "两源相距 d：在连线上 p.d. 从 −d 变到 +d。满足 $|m\\lambda| < d$ 的整数 m 个数 = antinodal line 数；满足 $|(m+\\frac12)\\lambda| < d$ 的个数 = nodal line 数。连线上相邻 antinode 相距 λ/2。",
+   "ex": "d = 7 cm，λ = 2 cm：antinodal p.d. = 0, ±2, ±4, ±6 → 7 条；nodal ±1, ±3, ±5 → 6 条。"
+  },
+  {
+   "id": "p15-c043",
+   "sec": "15.3",
+   "st": "Interference",
+   "k": "property",
+   "t": "Factors affecting the pattern",
+   "s": "antinodal（和 nodal）lines 变得更疏，当：1. λ 增大（频率降低，或水更深使 v 变大）；2. 两源距离变小。振幅改变不影响线的位置。",
+   "wo": "ripple tank 中水变浅 → v 变小 → λ 变小 → 线变密。"
+  },
+  {
+   "id": "p15-c044",
+   "sec": "15.3",
+   "st": "Interference",
+   "k": "link",
+   "t": "Changing f can change the type of interference",
+   "s": "在固定点 p.d. 不变，但改变 frequency 会改变 λ，于是 p.d./λ 改变，干涉类型可能从相长变成相消。",
+   "ex": "p.d. = 8 cm：λ = 2 cm 时 4λ（相长）；λ = 16 cm 时 ½λ（相消）。"
+  },
+  {
+   "id": "p15-c045",
+   "sec": "15.3",
+   "st": "Interference",
+   "k": "link",
+   "t": "Antiphase sources swap the lines",
+   "s": "若两源 antiphase 振动，规则反过来：p.d. = mλ 处相消，(m+½)λ 处相长。antinodal 与 nodal line 互换位置，中线变成 nodal line。"
+  },
+  {
+   "id": "p15-c046",
+   "sec": "15.3",
+   "st": "Interference",
+   "k": "explanation",
+   "t": "Interference of sound waves",
+   "s": "两个接同一信号的扬声器发出 coherent 声波。人在扬声器前横着走，会交替听到大声（相长）和小声（相消）。"
+  },
+  {
+   "id": "p15-c047",
+   "sec": "15.3",
+   "st": "Interference",
+   "k": "explanation",
+   "t": "Why destructive points are not totally silent/weak",
+   "s": "现实中两波到达某相消点时走过的距离不同，振幅不完全相等，所以不能完全抵消，仍有较弱的信号/声音。信号强度 ∝ amplitude²。"
+  },
+  {
+   "id": "p15-c048",
+   "sec": "15.3",
+   "st": "Interference",
+   "k": "explanation",
+   "t": "Radio and microwave interference",
+   "s": "两座发射同一电台的天线发出 coherent 电磁波，汽车经过某些位置会收到弱信号。因此相邻地区常用不同频率广播，避免相消干涉造成的“死角”。microwave 通过两条窄缝也会形成强弱交替的信号分布；挡住一条缝就没有干涉条纹。"
+  },
+  {
+   "id": "p15-c049",
+   "sec": "15.3",
+   "st": "Interference",
+   "k": "link",
+   "t": "Noise-cancelling earphones",
+   "s": "耳机用 microphone 侦测环境噪音，再发出与噪音 antiphase 的声波，利用 destructive interference 减弱听到的噪音。"
+  },
+  {
+   "id": "p15-c050",
+   "sec": "15.3",
+   "st": "Interference",
+   "k": "link",
+   "t": "Stationary waves are interference on a line",
+   "s": "驻波是两列反向波在一条线上的干涉：antinode ↔ 相长，node ↔ 相消。平面上的 antinodal / nodal line 与之对应。"
+  }
+ ],
+ "items": [
+  {
+   "id": "p15-e01",
+   "ty": "example",
+   "l": "Example 1",
+   "sec": "15.1",
+   "st": "Superposition",
+   "sk": "principle of superposition",
+   "lvl": "2",
+   "qt": "一条弦上，pulse X（向上，高 3 cm，宽 4 cm）以 $2\\ \\mathrm{cm\\,s^{-1}}$ 向右走；pulse Y（向下，深 2 cm，同样形状宽 4 cm）以 $2\\ \\mathrm{cm\\,s^{-1}}$ 向左走。t = 0 时两 pulse 前沿相距 8 cm。\n(a) 何时两 pulse 完全重叠？\n(b) 完全重叠时，pulse 中心处的位移是多少？\n(c) 完全分开后，两 pulse 的形状如何？",
+   "stx": "(a) 两者相对速度 $2+2=4\\ \\mathrm{cm\\,s^{-1}}$。前沿相遇需 $8/4=2$ s；之后还要再走过一个 pulse 宽度（4 cm）才完全重叠：$4/4=1$ s。所以 t = 3 s。\n(b) 合位移 = vector sum：$(+3)+(-2)=+1$ cm，即向上 1 cm。\n(c) 分开后 X 仍是向上 3 cm 的 pulse 向右走，Y 仍是向下 2 cm 的 pulse 向左走，好像没有相遇过。"
+  },
+  {
+   "id": "p15-d01",
+   "ty": "drill",
+   "l": "Practice 1",
+   "sec": "15.1",
+   "st": "Superposition",
+   "sk": "principle of superposition",
+   "lvl": "1",
+   "qt": "两个 pulse 在弦上相遇。某一瞬间，在点 P 处 pulse A 造成 +2.5 mm 的位移，pulse B 造成 −4.0 mm 的位移。\n(a) P 的合位移是多少？\n(b) 两 pulse 分开后，A 的高度是多少？",
+   "at": "(a) −1.5 mm（向下 1.5 mm）\n(b) 不变",
+   "sx": "(a) 由 principle of superposition，$s = s_A + s_B = 2.5 + (-4.0) = -1.5$ mm，即向下 1.5 mm。\n(b) 分开后各 pulse 按原样继续前进，A 的形状与高度不变。"
+  },
+  {
+   "id": "p15-d02",
+   "ty": "drill",
+   "l": "Practice 2",
+   "sec": "15.1",
+   "st": "Superposition",
+   "sk": "superposition concept",
+   "lvl": "2",
+   "qt": "True or false？\n(1) 两个 pulse 相遇后一定形成振幅更大的 pulse。\n(2) 两个形状相同但倒置的 pulse 完全重叠时，弦变直，此时弦上所有质点都静止。\n(3) 两个 pulse 相遇后，它们会继续按原来方向传播。",
+   "at": "(1) F　(2) F　(3) T",
+   "sx": "(1) 错：crest 遇 trough 会变小，甚至抵消。\n(2) 错：弦虽然瞬间是直的，但质点仍有速度（一部分向上、一部分向下），之后 pulse 又会重新出现。\n(3) 对：principle of superposition 第 2 点。"
+  },
+  {
+   "id": "p15-d03",
+   "ty": "drill",
+   "l": "Practice 3",
+   "sec": "15.1",
+   "st": "Superposition",
+   "sk": "s–t graph from superposition",
+   "lvl": "3",
+   "qt": "两个 pulse 从两边同时到达弦上的点 P。pulse A 是向上的凸起，最大位移 1 cm；pulse B 是向上的凸起，最大位移 2 cm，两者经过 P 所需时间相同（0.4 s），且两峰同时到达 P。\n(a) P 刚被两 pulse 到达时向哪边运动？\n(b) 描述 P 的 s–t 图，并写出 P 的最大位移。",
+   "at": "(a) 向上　(b) 一个 0.4 s 宽的向上凸起，最大 3 cm",
+   "sx": "(a) 两个 pulse 都是向上的凸起，前沿到达时都把 P 往上推，所以 P 向上运动。\n(b) P 的 s–t 图 = A 和 B 各自的 s–t 图逐点相加：一个持续 0.4 s 的向上凸起，峰值出现在中间（0.2 s 处），最大位移 $1+2=3$ cm，之后回到 0。"
+  },
+  {
+   "id": "p15-e02",
+   "ty": "example",
+   "l": "Example 2",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "sk": "λ = 2ℓ/n, f_n = n f_1",
+   "lvl": "3",
+   "qt": "一条弦两端固定，长 0.90 m。vibrator 频率为 80 Hz 时，弦上看到 4 个 loop。\n(a) 求此时的 wavelength 和弦上的 wave speed。\n(b) 求能产生驻波的最低频率及其 wavelength。\n(c) 再把 tension 增大，最低频率会怎样变化？",
+   "stx": "(a) 4 个 loop：$\\lambda_4 = \\dfrac{2\\ell}{4} = \\dfrac{2(0.90)}{4} = 0.45$ m。\n$v = f\\lambda = 80 \\times 0.45 = 36\\ \\mathrm{m\\,s^{-1}}$。\n(b) $f_1 = \\dfrac{f_4}{4} = \\dfrac{80}{4} = 20$ Hz，$\\lambda_1 = 2\\ell = 1.8$ m。\n（检查：$20 \\times 1.8 = 36\\ \\mathrm{m\\,s^{-1}}$ ✓）\n(c) tension ↑ → wave speed ↑；1 个 loop 的 λ 仍是 2ℓ = 1.8 m 不变，所以 $f_1 = v/\\lambda_1$ 变大。"
+  },
+  {
+   "id": "p15-e03",
+   "ty": "example",
+   "l": "Example 3",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "sk": "string instrument + v = fλ",
+   "lvl": "3",
+   "qt": "一把吉他的一条弦振动部分长 0.60 m，空弦弹奏时发出 200 Hz 的音（fundamental，一个 loop）。要用手指按住弦，使剩下的振动部分发出 300 Hz 的音。tension 不变，手指应离 bridge 多远？",
+   "stx": "空弦：一个 loop，$\\lambda = 2 \\times 0.60 = 1.20$ m。\n$v = f\\lambda = 200 \\times 1.20 = 240\\ \\mathrm{m\\,s^{-1}}$。\ntension 不变 → v 不变。\n新 wavelength：$\\lambda' = \\dfrac{v}{f'} = \\dfrac{240}{300} = 0.80$ m。\n一个 loop：振动长度 $= \\lambda'/2 = 0.40$ m。\n所以手指应离 bridge **0.40 m**。"
+  },
+  {
+   "id": "p15-e04",
+   "ty": "example",
+   "l": "Example 4",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "sk": "particle motion in stationary waves",
+   "lvl": "3",
+   "qt": "vibrator 以 20 Hz 在一条弦上产生驻波，弦长（vibrator 到固定端）30 cm，刚好有 3 个 loop。t = 0 时弦处于最大位移形状：第 1 个 loop 向上凸（中点 A，位移 +0.8 cm），第 2 个 loop 向下凸（中点 B），第 3 个 loop 向上凸。C 是第 2 个 loop 中离 node 较近的点，位移 −0.4 cm。\n(a) 求 wavelength。\n(b) t = 0 时 A、B、C 怎样运动？\n(c) t = T/4 时弦的形状如何？A、B、C 各怎样运动？\n(d) A、B、C 中哪些同相、哪些反相？写出它们的振幅和周期。",
+   "stx": "(a) 3 个 loop 占 30 cm，每个 loop = λ/2 = 10 cm → $\\lambda = 20$ cm。\n(b) 弦处于最大位移形状，所有质点瞬间静止：A、B、C **都静止**。\n(c) T/4 后弦是一条直线（所有点在平衡位置）。A 原来在上方，正向下运动；B、C 原来在下方，正向上运动。\n(d) B 和 C 在同一 loop → in phase；A 在相邻 loop → 与 B、C antiphase。振幅：A 0.8 cm，B 0.8 cm，C 0.4 cm；周期都是 $T = 1/20 = 0.05$ s。"
+  },
+  {
+   "id": "p15-d04",
+   "ty": "drill",
+   "l": "Practice 4",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "sk": "λ = 2ℓ/n",
+   "lvl": "2",
+   "qt": "一条长 1.5 m、两端固定的弦，在 45 Hz 时出现 3 个 loop。\n(a) 求 wavelength。\n(b) 求 wave speed。\n(c) 求能产生驻波的最低频率。\n(d) 频率是 75 Hz 时有几个 loop？",
+   "at": "(a) 1.0 m　(b) $45\\ \\mathrm{m\\,s^{-1}}$　(c) 15 Hz　(d) 5",
+   "sx": "(a) $\\lambda = \\dfrac{2\\ell}{n} = \\dfrac{2(1.5)}{3} = 1.0$ m\n(b) $v = f\\lambda = 45 \\times 1.0 = 45\\ \\mathrm{m\\,s^{-1}}$\n(c) $f_1 = 45/3 = 15$ Hz\n(d) $75/15 = 5$ → 5 个 loop。"
+  },
+  {
+   "id": "p15-d05",
+   "ty": "drill",
+   "l": "Practice 5",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "sk": "allowed wavelengths",
+   "lvl": "3",
+   "qt": "MC：一条长 L、两端固定的弦，下列哪个**不可能**是其驻波的 wavelength？\nA. 2L　B. L/2　C. 2L/5　D. 3L/2",
+   "at": "D",
+   "sx": "可能的 λ 为 $\\lambda_n = 2L/n$（n = 1, 2, 3…）。\nA: n = 1 ✓；B: 2L/n = L/2 → n = 4 ✓；C: n = 5 ✓；D: 2L/n = 3L/2 → n = 4/3，不是整数 ✗。答案 D。"
+  },
+  {
+   "id": "p15-d06",
+   "ty": "drill",
+   "l": "Practice 6",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "sk": "particle motion MC",
+   "lvl": "3",
+   "qt": "MC：vibrator 在一条一端固定的弦上产生驻波。某一瞬间弦正好是一条直线。下列哪项正确？\nA. 所有质点都静止。\nB. 除 node 外，所有质点都以最大速率运动。\nC. 同一 loop 内的质点有的向上、有的向下。\nD. 这时弦上没有能量。",
+   "at": "B",
+   "sx": "弦变直表示所有质点都在平衡位置，这时 SHM 速度最大（node 除外，它永远静止），所以 A 错、B 对。同一 loop 的质点永远同相，一起向上或一起向下，C 错。能量此时以动能形式存在，D 错。"
+  },
+  {
+   "id": "p15-d07",
+   "ty": "drill",
+   "l": "Practice 7",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "sk": "s–t of a particle",
+   "lvl": "3",
+   "qt": "一个驻波的频率为 25 Hz，antinode 的振幅为 4 mm。\n(a) antinode 上的质点从最大位移回到平衡位置要多久？\n(b) 一个离 node 较近的质点振幅为 2 mm。它的频率是多少？\n(c) 它与相邻 loop 的 antinode 在 t = 0 时位移分别是多少（设 t = 0 时该 loop 在最大向上位移）？",
+   "at": "(a) 0.01 s　(b) 25 Hz　(c) +2 mm 和 −4 mm",
+   "sx": "(a) $T = 1/25 = 0.04$ s；从最大位移到平衡位置是 T/4 = **0.01 s**。\n(b) 驻波中所有质点频率相同 → 25 Hz。\n(c) 该质点所在 loop 处于最大向上位移 → +2 mm；相邻 loop 反相 → 其 antinode 在最大向下位移 −4 mm。"
+  },
+  {
+   "id": "p15-d08",
+   "ty": "drill",
+   "l": "Practice 8",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "sk": "effect of tension / weight",
+   "lvl": "2",
+   "qt": "在 vibrator–pulley 实验中，弦长固定为 1.2 m。用某个砝码时，最低驻波频率是 25 Hz。\n(a) 求此时的 wave speed。\n(b) 换一个更轻的砝码，最低驻波频率会变高还是变低？为什么？",
+   "at": "(a) $60\\ \\mathrm{m\\,s^{-1}}$　(b) 变低",
+   "sx": "(a) 最低频率对应 1 个 loop：$\\lambda = 2(1.2) = 2.4$ m，$v = f\\lambda = 25 \\times 2.4 = 60\\ \\mathrm{m\\,s^{-1}}$。\n(b) 砝码更轻 → tension 更小 → wave speed 变小；1 个 loop 时 λ 仍是 2.4 m，所以 $f = v/\\lambda$ **变低**。"
+  },
+  {
+   "id": "p15-d09",
+   "ty": "drill",
+   "l": "Practice 9",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "sk": "travelling vs stationary",
+   "lvl": "2",
+   "qt": "MC：关于 transverse travelling wave 和 transverse stationary wave，下列哪项正确？\n(1) 两者中所有质点频率相同。\n(2) 两者中所有质点振幅相同。\n(3) 两者都把能量从一处传到另一处。\nA. (1) only　B. (2) only　C. (1) and (3) only　D. (1), (2) and (3)",
+   "at": "A",
+   "sx": "(1) 对：两种波中所有质点都以相同频率振动。\n(2) 错：驻波各点振幅不同（node 为 0）。\n(3) 错：驻波没有净能量传递。答案 A。"
+  },
+  {
+   "id": "p15-d10",
+   "ty": "drill",
+   "l": "Practice 10",
+   "sec": "15.2",
+   "st": "Stationary waves",
+   "sk": "phase in stationary waves",
+   "lvl": "3",
+   "qt": "一条两端固定的弦上有 4 个 loop（从左到右为 loop 1–4）。P 在 loop 1 的中点，Q 在 loop 2 中靠近右边 node 的位置，R 在 loop 3 的中点，S 在 loop 4 中。\n(a) 哪些质点与 P 同相？\n(b) 哪些与 P 反相？\n(c) 若这是一列 travelling wave（不是驻波），还能用“同 loop 同相”判断吗？",
+   "at": "(a) R　(b) Q、S　(c) 不能",
+   "sx": "(a) loop 1 与 loop 3 隔一个 loop，相邻 loop 反相两次 → 同相：R。\n(b) loop 2、loop 4 都与 loop 1 相邻关系为奇数个 → 反相：Q、S。\n(c) 不能。travelling wave 中一个 λ 内每个质点的相位都不同，只有相隔整数个 λ 的点才同相。"
+  },
+  {
+   "id": "p15-e05",
+   "ty": "example",
+   "l": "Example 5",
+   "sec": "15.3",
+   "st": "Interference",
+   "sk": "path difference",
+   "lvl": "3",
+   "qt": "两个 coherent dipper $S_1$、$S_2$ 同相振动，频率 8 Hz，水波 wavelength 3 cm。水面上 P 点：$S_1P = 20$ cm，$S_2P = 11$ cm；Q 点：$S_1Q = 14.5$ cm，$S_2Q = 10$ cm。\n(a) 用 λ 表示 P、Q 的 path difference，并判断干涉类型。\n(b) 水深不变，要使 P 处发生相长干涉，dipper 最低的振动频率是多少？",
+   "stx": "(a) P：$20 - 11 = 9$ cm $= \\dfrac{9}{3}\\lambda = 3\\lambda$ → 整数倍 → **相长**。\nQ：$14.5 - 10 = 4.5$ cm $= 1.5\\lambda$ → 半整数 → **相消**。\n(b) 水深不变 → v 不变：$v = f\\lambda = 8 \\times 3 = 24\\ \\mathrm{cm\\,s^{-1}}$。\n相长需要 $9 = m\\lambda$；最低频率 = 最长 λ，取 m = 1：$\\lambda = 9$ cm。\n$f = \\dfrac{v}{\\lambda} = \\dfrac{24}{9} \\approx 2.67$ Hz。"
+  },
+  {
+   "id": "p15-e06",
+   "ty": "example",
+   "l": "Example 6",
+   "sec": "15.3",
+   "st": "Interference",
+   "sk": "interference of sound",
+   "lvl": "3",
+   "qt": "两个扬声器接同一信号，同相发出 425 Hz 的声音（声速 $340\\ \\mathrm{m\\,s^{-1}}$）。小明站在 P，离两扬声器分别 5.0 m 和 6.2 m。\n(a) P 听到大声还是小声？\n(b) 若频率改为 850 Hz 呢？\n(c) P 处的声音能完全听不到吗？为什么？",
+   "stx": "(a) $\\lambda = \\dfrac{v}{f} = \\dfrac{340}{425} = 0.80$ m。\np.d. $= 6.2 - 5.0 = 1.2$ m $= \\dfrac{1.2}{0.80}\\lambda = 1.5\\lambda$ → 相消 → **小声**。\n(b) $\\lambda' = 340/850 = 0.40$ m；p.d. = $1.2/0.40 = 3\\lambda'$ → 相长 → **大声**。\n(c) 通常不能。两声波走的距离不同，到达 P 时振幅不完全相等，不能完全抵消；房间反射也会带来别的声音。"
+  },
+  {
+   "id": "p15-e07",
+   "ty": "example",
+   "l": "Example 7",
+   "sec": "15.3",
+   "st": "Interference",
+   "sk": "interference of radio waves",
+   "lvl": "4",
+   "qt": "两座天线 $A_1$、$A_2$ 南北方向相距 600 m，同相发射相同的 radio waves。汽车从 P 出发，P 在两天线中点正东 800 m；汽车向正北行驶 300 m 到 Q（Q 刚好在 $A_1$ 正东 800 m）。途中汽车经过两个信号弱的位置，到 Q 时信号又很强。\n(a) 求 radio waves 的 wavelength。\n(b) 为什么在信号弱的位置仍能收到一点信号？",
+   "stx": "(a) P 到两天线等距：p.d. = 0（强信号）。\nQ：$A_1Q = 800$ m；$A_2$ 在 $A_1$ 南面 600 m，所以 $A_2Q = \\sqrt{800^2 + 600^2} = 1000$ m。\np.d. at Q $= 1000 - 800 = 200$ m。\n从 P 到 Q，p.d. 从 0 增加到 200 m，途中经过 ½λ、1½λ 两个弱点，在 Q 达到 2λ（强）。\n$2\\lambda = 200 \\Rightarrow \\lambda = 100$ m。\n(b) 两波到相消点时走过的距离不同，振幅不相等，不会完全抵消，所以仍有弱信号。"
+  },
+  {
+   "id": "p15-d11",
+   "ty": "drill",
+   "l": "Practice 11",
+   "sec": "15.3",
+   "st": "Interference",
+   "sk": "path difference → type",
+   "lvl": "2",
+   "qt": "两同相 coherent 声源发出 wavelength 2 cm 的波。\n(a) A 点离两源分别 13 cm 和 9 cm；(b) B 点离两源分别 10 cm 和 15 cm。各发生哪种干涉？",
+   "at": "A：相长；B：相消",
+   "sx": "(a) p.d. = 13 − 9 = 4 cm = 2λ → 整数 → 相长。\n(b) p.d. = |10 − 15| = 5 cm = 2.5λ → 半整数 → 相消。"
+  },
+  {
+   "id": "p15-d12",
+   "ty": "drill",
+   "l": "Practice 12",
+   "sec": "15.3",
+   "st": "Interference",
+   "sk": "longest possible wavelength",
+   "lvl": "3",
+   "qt": "两个同相 dipper 产生相同水波。P 离两 dipper 分别 9.0 cm 和 7.8 cm。\n(a) 若 P 发生相长干涉，最长可能 wavelength 是多少？\n(b) 若 P 发生相消干涉呢？",
+   "at": "(a) 1.2 cm　(b) 2.4 cm",
+   "sx": "p.d. = 9.0 − 7.8 = 1.2 cm。\n(a) 相长：1.2 = mλ，m ≥ 1（p.d. ≠ 0），λ 最大取 m = 1 → 1.2 cm。\n(b) 相消：1.2 = (m + ½)λ，λ 最大取 m = 0 → 1.2 = ½λ → λ = 2.4 cm。"
+  },
+  {
+   "id": "p15-d13",
+   "ty": "drill",
+   "l": "Practice 13",
+   "sec": "15.3",
+   "st": "Interference",
+   "sk": "counting lines",
+   "lvl": "3",
+   "qt": "两同相 dipper 相距 7 cm，水波 wavelength 2 cm。两 dipper 之间（含中线）各有多少条 antinodal line 和 nodal line？",
+   "at": "antinodal 7 条；nodal 6 条",
+   "sx": "两源连线上 p.d. 在 −7 cm 到 +7 cm 之间。\n相长：p.d. = 0, ±2, ±4, ±6 cm → 7 条 antinodal line。\n相消：p.d. = ±1, ±3, ±5 cm → 6 条 nodal line（p.d. = ±7 cm 只在两个源本身的位置出现，不算两源之间的线）。\n所以 antinodal 7、nodal 6。"
+  },
+  {
+   "id": "p15-d14",
+   "ty": "drill",
+   "l": "Practice 14",
+   "sec": "15.3",
+   "st": "Interference",
+   "sk": "factors affecting pattern",
+   "lvl": "2",
+   "qt": "ripple tank 中两同相 dipper 产生干涉图样。下列情况中，antinodal line 之间的距离变大、变小还是不变？\n(a) dipper 振动频率提高；(b) 两 dipper 距离稍微增大；(c) 往水槽加水（水变深）；(d) 只增大 dipper 的振幅。",
+   "at": "(a) 变小　(b) 变小　(c) 变大　(d) 不变",
+   "sx": "(a) f↑，v 不变 → λ↓ → 线更密（变小）。\n(b) 源距离↑ → 线更密（变小）。\n(c) 水深↑ → v↑，f 不变 → λ↑ → 线更疏（变大）。\n(d) 振幅不影响 λ 和源距离，所以线的位置不变。"
+  },
+  {
+   "id": "p15-d15",
+   "ty": "drill",
+   "l": "Practice 15",
+   "sec": "15.3",
+   "st": "Interference",
+   "sk": "loud/soft frequencies",
+   "lvl": "4",
+   "qt": "两个扬声器接同一信号源，同相发声（声速 $340\\ \\mathrm{m\\,s^{-1}}$）。小美站的位置离两扬声器分别 4.15 m 和 5.00 m。\n(a) 若她听到小声，声音最低可能频率是多少？\n(b) 若她听到大声呢？\n(c) 若两扬声器改为 antiphase，(a)、(b) 的答案变成什么？",
+   "at": "(a) 200 Hz　(b) 400 Hz　(c) 小声 400 Hz；大声 200 Hz",
+   "sx": "p.d. = 5.00 − 4.15 = 0.85 m。\n(a) 小声（相消）：0.85 = (m + ½)λ，最低 f ↔ 最长 λ，m = 0 → λ = 1.70 m → $f = 340/1.70 = 200$ Hz。\n(b) 大声（相长）：0.85 = mλ，m = 1 → λ = 0.85 m → $f = 340/0.85 = 400$ Hz。\n(c) antiphase 时规则互换：p.d. = mλ 处变成相消，(m+½)λ 处变成相长。所以小声最低 400 Hz，大声最低 200 Hz。"
+  },
+  {
+   "id": "p15-d16",
+   "ty": "drill",
+   "l": "Practice 16",
+   "sec": "15.3",
+   "st": "Interference",
+   "sk": "conditions / coherence",
+   "lvl": "2",
+   "qt": "MC：两列波要形成稳定的干涉图样，必须满足哪些条件？\n(1) 振幅相同\n(2) 频率相同\n(3) 相位差恒定\nA. (2) only　B. (1) and (2) only　C. (2) and (3) only　D. (1), (2) and (3)",
+   "at": "C",
+   "sx": "干涉条件：相同 frequency + 恒定 phase difference（即 coherent）。振幅不必相同；振幅不同时相消点不会完全静止，但图样仍然稳定。答案 C。"
+  },
+  {
+   "id": "p15-d17",
+   "ty": "drill",
+   "l": "Practice 17",
+   "sec": "15.3",
+   "st": "Interference",
+   "sk": "constructive point motion",
+   "lvl": "3",
+   "qt": "两个同相 dipper 产生振幅各为 1.5 mm、频率 4 Hz 的相同水波。P 在中线上（相长干涉）。\n(a) P 的振幅和频率是多少？\n(b) 一个同学说“P 永远停在 +3 mm”。指出他的错误。\n(c) 移走一个 dipper 后，P 的振幅和频率是多少？",
+   "at": "(a) 3 mm，4 Hz　(b) P 仍在振动　(c) 1.5 mm，4 Hz",
+   "sx": "(a) 相长：振幅 = 1.5 + 1.5 = 3 mm；频率不变 4 Hz。\n(b) 相长点并不是一直在最大位移，它在 +3 mm 与 −3 mm 之间以 4 Hz 振动，s–t 图是振幅 3 mm 的正弦曲线。\n(c) 只剩一列波：振幅 1.5 mm，频率 4 Hz。"
+  },
+  {
+   "id": "p15-d18",
+   "ty": "drill",
+   "l": "Practice 18",
+   "sec": "15.3",
+   "st": "Interference",
+   "sk": "antiphase sources",
+   "lvl": "3",
+   "qt": "两个 dipper antiphase 振动，λ = 2 cm。\n(a) 中线（到两源等距）上发生哪种干涉？\n(b) X 点离两源分别 10 cm 和 7 cm，发生哪种干涉？\n(c) 与同相源相比，图样有什么变化？",
+   "at": "(a) 相消　(b) 相长　(c) antinodal 与 nodal line 互换",
+   "sx": "(a) p.d. = 0，但两源反相，两波到达时仍反相 → 相消。\n(b) p.d. = 3 cm = 1.5λ；同相时是相消，反相源再多半个周期 → 相长。\n(c) 整个图样的 antinodal line 与 nodal line 位置互换，中线变成 nodal line。"
+  }
+ ],
+ "nc": 50,
+ "ne": 7,
+ "np": 18
+}

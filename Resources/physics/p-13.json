@@ -1,0 +1,650 @@
+{
+ "id": "p-13",
+ "n": 13,
+ "t": "Wave Motion",
+ "book": "phy-b3",
+ "pdf": "",
+ "ki": [],
+ "sets": [],
+ "cards": [
+  {
+   "id": "p13-c001",
+   "sec": "13.1",
+   "st": "Waves",
+   "k": "definition",
+   "t": "Wave (波)",
+   "s": "物理上的 wave 是把 **energy 从一处传到另一处** 的扰动。丝带波、水波、声波、光波外表不同，但共同点都是传递能量。",
+   "ex": "听到鼓声 = 耳朵接收到声波带来的 sound energy。"
+  },
+  {
+   "id": "p13-c002",
+   "sec": "13.1",
+   "st": "Waves",
+   "k": "explanation",
+   "t": "Oscillation produces waves (振盪产生波)",
+   "s": "所有波都由 oscillation / vibration 产生。介质中一点开始振动，会带动相邻的点稍后跟着振动，于是振动“传”了出去。",
+   "ex": "手指反复点水面、反复甩丝带都会产生波。"
+  },
+  {
+   "id": "p13-c003",
+   "sec": "13.1",
+   "st": "Waves",
+   "k": "definition",
+   "t": "Medium & pulse (介质与脉冲)",
+   "s": "传播波的物质叫 medium（如丝带、弹簧、空气）。只抖动一次产生的单个扰动叫 pulse；连续振动才产生一串 waves。",
+   "ex": "球-弹簧模型：拨一下第一个球，邻球依次被带动，一个 pulse 沿链传走。"
+  },
+  {
+   "id": "p13-c004",
+   "sec": "13.1",
+   "st": "Waves",
+   "k": "definition",
+   "t": "Mechanical vs EM waves (机械波 / 电磁波)",
+   "s": "**Mechanical waves**（水波、声波、弹簧波）必须有 medium 才能传播；**EM waves**（光、微波）可以在 vacuum 中传播。",
+   "rem": "真空中：光能过，声音不能过。",
+   "wo": "不要说“所有波都需要介质”。"
+  },
+  {
+   "id": "p13-c005",
+   "sec": "13.1",
+   "st": "Waves",
+   "k": "definition",
+   "t": "Travelling vs stationary waves (行波 / 驻波)",
+   "s": "会向前传播的波叫 travelling wave；看起来停在原地不走的叫 stationary wave（如拨动的吉他弦，详见 Ch.15）。"
+  },
+  {
+   "id": "p13-c006",
+   "sec": "13.1",
+   "st": "Waves",
+   "k": "property",
+   "t": "Energy but not matter (传能量不传物质)",
+   "s": "**Travelling waves transmit energy but not matter.** 介质的质点只在原位置附近振动，不会随波被带走。",
+   "ex": "水波经过树叶，树叶只上下振动，不会漂向远处；它的 KE 来自波。",
+   "wo": "“听到鸟叫是因为空气分子从鸟飞到耳朵”是错的。"
+  },
+  {
+   "id": "p13-c007",
+   "sec": "13.1",
+   "st": "Waves",
+   "k": "link",
+   "t": "Wave energy (波浪能)",
+   "s": "海浪使海水上下运动，可把这部分 KE 转成电能：海水升降推动气室里的空气经气管驱动涡轮机发电。这是一种 renewable energy。"
+  },
+  {
+   "id": "p13-c008",
+   "sec": "13.2",
+   "st": "Kinds of waves",
+   "k": "definition",
+   "t": "Transverse wave (横波)",
+   "s": "传播时质点的 **振动方向与波的传播方向垂直**。",
+   "ex": "水面波（树叶上下动、波向前走）；手机用的微波；绳/长弹簧左右抖出的波。",
+   "rem": "transverse：oscillation ⟂ direction of travel"
+  },
+  {
+   "id": "p13-c009",
+   "sec": "13.2",
+   "st": "Kinds of waves",
+   "k": "method-idea",
+   "t": "Expt: transverse waves on a long spring (横波实验)",
+   "s": "长弹簧一端固定，在弹簧上贴一小块胶纸，横向抖动另一端。**观察**：胶纸只在原位横向来回动，不随 pulse 前进。**结论**：波传能量不传物质。",
+   "ex": "Part B：改变拉伸长度(张力)或改用较轻弹簧，量 pulse 走完全程的时间。"
+  },
+  {
+   "id": "p13-c010",
+   "sec": "13.2",
+   "st": "Kinds of waves",
+   "k": "property",
+   "t": "Properties of a transverse pulse (横脉冲的特性)",
+   "s": "① pulse 因能量损失而逐渐变小；② 虽然变小，速度保持不变；③ 抖得更快或抖出更大的 pulse **不能**让它跑得更快。",
+   "wo": "“pulse 越大跑越快”是常见错误。"
+  },
+  {
+   "id": "p13-c011",
+   "sec": "13.2",
+   "st": "Kinds of waves",
+   "k": "definition",
+   "t": "Crest & trough (波峰 / 波谷)",
+   "s": "横波的 waveform 由 crests 和 troughs 组成：crest 是最高位置，trough 是最低位置。"
+  },
+  {
+   "id": "p13-c012",
+   "sec": "13.2",
+   "st": "Kinds of waves",
+   "k": "definition",
+   "t": "Longitudinal wave (纵波)",
+   "s": "传播时质点 **沿着波的传播方向来回振动**（平行）。",
+   "ex": "空气中的声波；推拉 slinky 产生的波；地震 P-wave。",
+   "rem": "longitudinal：oscillation ∥ direction of travel"
+  },
+  {
+   "id": "p13-c013",
+   "sec": "13.2",
+   "st": "Kinds of waves",
+   "k": "definition",
+   "t": "Compression & rarefaction (密部 / 疏部)",
+   "s": "Slinky 一端猛推一下产生 compression（线圈密集）；猛拉一下产生 rarefaction（线圈疏松）。纵波的 waveform 由一串 compressions 和 rarefactions 组成。",
+   "wo": "纵波没有 crest / trough。"
+  },
+  {
+   "id": "p13-c014",
+   "sec": "13.2",
+   "st": "Kinds of waves",
+   "k": "method-idea",
+   "t": "Expt: longitudinal waves on a slinky (纵波实验)",
+   "s": "Slinky 一端固定，另一端猛推 → 看到一个密部向前走；猛拉 → 疏部向前走；连续推拉 → 一串疏密相间的纵波。线圈只在原处前后动。"
+  },
+  {
+   "id": "p13-c015",
+   "sec": "13.2",
+   "st": "Kinds of waves",
+   "k": "property",
+   "t": "Classifying waves (波的分类)",
+   "s": "三种分法可同时用：transverse / longitudinal；mechanical / EM；travelling / stationary。EM 波都是 transverse；longitudinal 波都是 mechanical。",
+   "ex": "| 波 | 横/纵 | 机械/EM | 行/驻 |\n|---|---|---|---|\n| 水波 | 横 | 机械 | 行 |\n| 吉他弦 | 横 | 机械 | 驻 |\n| 可见光 | 横 | EM | 行 |\n| 微波炉内微波 | 横 | EM | 驻 |\n| 声波 | 纵 | 机械 | 行 |",
+   "rem": "Longitudinal stationary waves 不在 HKDSE 范围内。"
+  },
+  {
+   "id": "p13-c016",
+   "sec": "13.3",
+   "st": "Terms for waves",
+   "k": "definition",
+   "t": "Amplitude A (振幅)",
+   "s": "质点离开 equilibrium position 的 **最大位移**。横波中 = crest（或 trough）到平衡位置的距离。",
+   "wo": "不是 crest 到 trough 的距离（那是 2A）。"
+  },
+  {
+   "id": "p13-c017",
+   "sec": "13.3",
+   "st": "Terms for waves",
+   "k": "definition",
+   "t": "Wavelength λ (波长)",
+   "s": "波重复自己的 **最短距离**：相邻两个 crest（或 trough、或 compression）之间的距离。",
+   "rem": "纵波：λ = 相邻两 compression 距离 = 2 × (compression 到下一个 rarefaction 的距离)",
+   "wo": "一个 crest 到下一个 trough 只是 λ/2。"
+  },
+  {
+   "id": "p13-c018",
+   "sec": "13.3",
+   "st": "Terms for waves",
+   "k": "definition",
+   "t": "Period T (周期)",
+   "s": "产生一个完整波所需的时间；也等于质点完成一次振动的时间，或波前进一个 λ 所需的时间。"
+  },
+  {
+   "id": "p13-c019",
+   "sec": "13.3",
+   "st": "Terms for waves",
+   "k": "definition",
+   "t": "Frequency f & hertz (频率与赫兹)",
+   "s": "每秒产生的完整波数（= 质点每秒振动次数）。单位 hertz：$1\\ \\mathrm{Hz}=1\\ \\mathrm{s^{-1}}$。",
+   "ex": "0.1 s 产生一个波 → $f=10\\ \\mathrm{Hz}$。",
+   "rem": "$$T=\\frac{1}{f}$$",
+   "wo": "“频率是 720 秒”没有意义：时间对应的是 period。"
+  },
+  {
+   "id": "p13-c020",
+   "sec": "13.3",
+   "st": "Terms for waves",
+   "k": "definition",
+   "t": "Wave speed v (波速)",
+   "s": "波每单位时间前进的距离。一个周期走一个波长，所以",
+   "ex": "$f=2\\ \\mathrm{Hz},\\ \\lambda=3\\ \\mathrm{m}\\Rightarrow v=6\\ \\mathrm{m\\,s^{-1}}$",
+   "rem": "$$v=\\frac{\\lambda}{T}=f\\lambda$$"
+  },
+  {
+   "id": "p13-c021",
+   "sec": "13.3",
+   "st": "Terms for waves",
+   "k": "property",
+   "t": "Speed depends on medium (波速由介质决定)",
+   "s": "Mechanical waves 在同一介质中的速度 **与 amplitude、frequency 无关**，主要由介质决定。EM 波在介质中速度可随频率不同，但在 vacuum 中都一样。",
+   "ex": "大声喊不会让声音传得更快。"
+  },
+  {
+   "id": "p13-c022",
+   "sec": "13.3",
+   "st": "Terms for waves",
+   "k": "condition",
+   "t": "Faster along a spring (弹簧上波更快的条件)",
+   "s": "沿弹簧/绳子，波更快若：① 弹簧/绳 **较轻**（单位长度质量较小）；② **张力较大**（拉得更紧）。",
+   "wo": "抖得更快、抖得更大都不会提高波速。"
+  },
+  {
+   "id": "p13-c023",
+   "sec": "13.3",
+   "st": "Terms for waves",
+   "k": "method-idea",
+   "t": "Changing f in the same medium (同介质改频率)",
+   "s": "同一介质、张力不变 → v 不变。由 $\\lambda=v/f$：f 加倍 → λ 减半。",
+   "ex": "v = 6 m/s，f 由 5 Hz 改到 20 Hz → λ 由 1.2 m 变 0.3 m。",
+   "wo": "不要以为 f 增大 v 也增大。"
+  },
+  {
+   "id": "p13-c024",
+   "sec": "13.3",
+   "st": "Terms for waves",
+   "k": "link",
+   "t": "Enrichment: $v=\\sqrt{T/\\mu}$",
+   "s": "张力为 T、单位长度质量为 μ 的绳上，横波速度 $v=\\sqrt{T/\\mu}$。可解释“张力大或较轻 → 更快”。（此处 T 是张力，不是周期）"
+  },
+  {
+   "id": "p13-c025",
+   "sec": "13.3",
+   "st": "Terms for waves",
+   "k": "common-mistake",
+   "t": "Heavy hanging rope (悬挂重绳上的 pulse)",
+   "s": "竖直悬挂的重绳，越往上绳承受的重量越大 → 张力越大，所以向上走的 pulse 会 **越来越快**。"
+  },
+  {
+   "id": "p13-c026",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "k": "explanation",
+   "t": "Particle motion in a transverse wave (横波质点运动)",
+   "s": "以平衡位置向上运动的质点为例：t=0 在平衡位置向上 → T/4 到 crest → T/2 回平衡位置(向下) → 3T/4 到 trough → T 回原状，完成一次振动。"
+  },
+  {
+   "id": "p13-c027",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "k": "property",
+   "t": "Same f, same A (相同频率与振幅)",
+   "s": "行波中所有质点以 **相同 frequency 与相同 amplitude** 振动；某质点完成一次振动时，波正好前进一个 λ。"
+  },
+  {
+   "id": "p13-c028",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "k": "property",
+   "t": "Speed of particles (质点速度)",
+   "s": "在 crest / trough（最大位移）处质点 **瞬时静止**；经过 equilibrium position 时 **最快**。",
+   "wo": "质点速度 ≠ 波速。"
+  },
+  {
+   "id": "p13-c029",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "k": "method-idea",
+   "t": "Finding particle direction (判断质点运动方向)",
+   "s": "把 waveform 沿传播方向稍微平移，画出“下一瞬间”的波形，比较每个质点新旧位置即可。",
+   "ex": "波向右：crest 右边（下坡段）的质点向上；crest 左边（上坡段）的质点向下。",
+   "rem": "波向右时，上坡向下、下坡向上（“上坡下，下坡上”）。"
+  },
+  {
+   "id": "p13-c030",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "k": "definition",
+   "t": "Phase (相位)",
+   "s": "描述质点处于振动的哪个阶段。**In phase**：任何时刻运动方向和位移都相同；**out of phase**：不同步；**in antiphase**：永远运动方向相反。"
+  },
+  {
+   "id": "p13-c031",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "k": "property",
+   "t": "Phase and separation (相位与距离)",
+   "s": "In phase 的两质点相距 λ, 2λ, 3λ…；in antiphase 的两质点相距 λ/2, 3λ/2, 5λ/2…",
+   "rem": "相邻同相 = λ；相邻反相 = λ/2"
+  },
+  {
+   "id": "p13-c032",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "k": "graph-feature",
+   "t": "Displacement–distance (s–d) graph (位移-距离图)",
+   "s": "某 **一瞬间** 所有质点的位移对位置作图。横波的 s–d 图形状就像 waveform。可读出 A 与 λ；d 轴截距 = 此刻在平衡位置的质点。"
+  },
+  {
+   "id": "p13-c033",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "k": "graph-feature",
+   "t": "Displacement–time (s–t) graph (位移-时间图)",
+   "s": "**一个** 质点的位移随时间变化。可读出 A、T（及 f=1/T）；t 轴截距 = 质点经过平衡位置的时刻。同相质点 s–t 图相同，反相的上下颠倒。"
+  },
+  {
+   "id": "p13-c034",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "k": "graph-feature",
+   "t": "Slope of s–t graph (s–t 图斜率)",
+   "s": "s–t 图上某点的斜率 = 质点该时刻的 velocity。峰/谷处斜率 0（瞬时静止）；与 t 轴相交处最陡（最快）。"
+  },
+  {
+   "id": "p13-c035",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "k": "common-mistake",
+   "t": "Single graph limits (单一图的限制)",
+   "s": "单一 s–d 图只给 λ 与 A，**不能** 求 f；单一 s–t 图只给 T、f 与 A，**不能** 求 λ。要求 v 需两者结合或另给数据。",
+   "wo": "不要把 s–d 图的横轴读成时间。"
+  },
+  {
+   "id": "p13-c036",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "k": "explanation",
+   "t": "Particle motion in a longitudinal wave (纵波质点运动)",
+   "s": "纵波质点沿传播方向前后振动，同样：所有质点 f、A 相同；振动一次波前进 λ；相邻同相相距 λ，相邻反相相距 λ/2。"
+  },
+  {
+   "id": "p13-c037",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "k": "graph-feature",
+   "t": "s–d graph for longitudinal waves (纵波 s–d 图)",
+   "s": "先规定一个方向为正（通常向右），把每个质点相对平衡位置的位移列表再作图。图形是正弦形，但 **不是** 真实形状。",
+   "ex": "位移向右 = 正，向左 = 负。"
+  },
+  {
+   "id": "p13-c038",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "k": "method-idea",
+   "t": "Spotting compression vs rarefaction (找密部/疏部)",
+   "s": "在平衡位置(s=0)的质点是密部或疏部中心。看两侧：左边 +、右边 −（两侧都向它靠拢）→ **compression**；左边 −、右边 +（两侧离开它）→ **rarefaction**。",
+   "rem": "右为正时：s–d 图下坡穿过 0 = 密部；上坡穿过 0 = 疏部。"
+  },
+  {
+   "id": "p13-c039",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "k": "property",
+   "t": "Velocity at compression / rarefaction centres (密疏中心速度)",
+   "s": "纵波中，密部中心的质点以最大速度 **向前**（沿传播方向）运动；疏部中心的质点以最大速度 **向后** 运动；最大位移的质点瞬时静止。",
+   "ex": "| 质点 | 位移 | 速度 |\n|---|---|---|\n| crest | 最大 + | 0 |\n| trough | 最大 − | 0 |\n| compression 中心 | 0 | 最大，向前 |\n| rarefaction 中心 | 0 | 最大，向后 |"
+  },
+  {
+   "id": "p13-c040",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "k": "common-mistake",
+   "t": "Particles don't travel with the wave (质点不随波走)",
+   "s": "一个周期后 crest 前进了一个 λ，但原来那个质点只是上下振动一次回到原处，并没有水平移动到 λ 之外。",
+   "wo": "画图时别把同一个质点随 crest 往前挪。"
+  },
+  {
+   "id": "p13-c041",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "k": "common-mistake",
+   "t": "v independent of A and f (波速与振幅频率无关)",
+   "s": "机械波：增大 amplitude 或 frequency，波速不变；f 变大只会令 λ 变短。"
+  }
+ ],
+ "items": [
+  {
+   "id": "p13-e01",
+   "ty": "example",
+   "l": "Example 1",
+   "sec": "13.1",
+   "st": "Waves",
+   "sk": "energy vs matter",
+   "lvl": "1",
+   "qt": "一艘小纸船浮在静止的池塘中央。小明在池边连续拍打水面产生水波。\n(a) 纸船会被水波推到对岸吗？描述它的运动。\n(b) 纸船获得的动能从哪里来？\n(c) 这说明了行波的什么特性？",
+   "stx": "(a) 不会。纸船只在原位置附近 **上下振动**，不会随波漂走。\n(b) 来自水波传过来的能量（源头是拍水的手做功）。\n(c) Travelling waves transmit **energy but not matter**。"
+  },
+  {
+   "id": "p13-d01",
+   "ty": "drill",
+   "l": "Practice 1",
+   "sec": "13.1",
+   "st": "Waves",
+   "sk": "mechanical vs EM",
+   "lvl": "2",
+   "qt": "宇航员在月球上（近乎真空）看得见地球反射的光，但两个人头盔贴不在一起时，即使大声喊也听不到对方。用 mechanical / electromagnetic wave 的概念解释。",
+   "at": "光是 EM 波可过真空；声是机械波需介质。",
+   "sx": "光是 electromagnetic wave，可在 vacuum 中传播，所以看得见地球。\n声音是 mechanical wave，必须有 medium（如空气）传播；月球表面几乎没有空气，所以听不到。"
+  },
+  {
+   "id": "p13-d02",
+   "ty": "drill",
+   "l": "Practice 2",
+   "sec": "13.1",
+   "st": "Waves",
+   "sk": "energy vs matter",
+   "lvl": "1",
+   "qt": "下列哪项是扬声器发出的声波从扬声器传到你耳朵的东西？\nA. 扬声器附近的空气分子\nB. 能量\nC. 空气分子和能量\nD. 扬声器纸盆的一部分",
+   "at": "B",
+   "sx": "行波只传能量不传物质。空气分子只在原位附近振动，没有从扬声器跑到耳朵。答案 **B**。"
+  },
+  {
+   "id": "p13-e02",
+   "ty": "example",
+   "l": "Example 2",
+   "sec": "13.2",
+   "st": "Kinds of waves",
+   "sk": "classify waves",
+   "lvl": "2",
+   "qt": "把下列波按 transverse/longitudinal、mechanical/EM、travelling/stationary 分类：\n(a) 拉小提琴时琴弦上的波\n(b) 手机收发的微波\n(c) 超声波扫描用的超声波（在人体组织中传播）\n(d) 地震时在地壳中传播的 P-wave（质点沿传播方向振动）",
+   "stx": "| 波 | 横/纵 | 机械/EM | 行/驻 |\n|---|---|---|---|\n| (a) 琴弦 | 横 | 机械 | 驻（两端固定、看似不动） |\n| (b) 手机微波 | 横 | EM | 行 |\n| (c) 超声波 | 纵（声波） | 机械 | 行 |\n| (d) P-wave | 纵 | 机械 | 行 |\n\n要点：EM 波全是横波；声波一类是纵波、需介质。"
+  },
+  {
+   "id": "p13-d03",
+   "ty": "drill",
+   "l": "Practice 3",
+   "sec": "13.2",
+   "st": "Kinds of waves",
+   "sk": "longitudinal direction",
+   "lvl": "1",
+   "qt": "小华在一个喇叭正东方 20 m。喇叭发声时，小华身旁的空气分子怎样振动？\nA. 上下\nB. 东西方向来回\nC. 南北方向来回",
+   "at": "B",
+   "sx": "声波是 longitudinal wave，质点沿传播方向振动。声音由西向东传到小华，所以空气分子 **东西方向** 来回振动。答案 **B**。"
+  },
+  {
+   "id": "p13-d04",
+   "ty": "drill",
+   "l": "Practice 4",
+   "sec": "13.2",
+   "st": "Kinds of waves",
+   "sk": "wave properties",
+   "lvl": "2",
+   "qt": "判断对错：\n(a) 纵波由 crests 和 troughs 组成。\n(b) 在同一条长弹簧上，抖出一个更大的横 pulse，它会跑得更快。\n(c) 猛拉 slinky 的自由端会产生一个 rarefaction。\n(d) 横 pulse 在前进时逐渐变小，因此速度也逐渐变慢。",
+   "at": "(a)F (b)F (c)T (d)F",
+   "sx": "(a) F：纵波由 compressions 和 rarefactions 组成。\n(b) F：波速由介质（张力、轻重）决定，与 pulse 大小无关。\n(c) T：猛拉使线圈拉开，形成疏部。\n(d) F：pulse 因损失能量变小，但速度不变。"
+  },
+  {
+   "id": "p13-e03",
+   "ty": "example",
+   "l": "Example 3",
+   "sec": "13.3",
+   "st": "Terms for waves",
+   "sk": "v = fλ",
+   "lvl": "2",
+   "qt": "一个振子在绳上产生横波，6 s 内产生 30 个完整波。相邻的 crest 与 trough 水平距离为 0.25 m。求 f、T、λ 和 v。",
+   "stx": "$f=\\dfrac{30}{6}=5\\ \\mathrm{Hz}$\n$T=\\dfrac1f=0.2\\ \\mathrm{s}$\ncrest 到相邻 trough 是半个波长：$\\lambda=2\\times0.25=0.5\\ \\mathrm{m}$\n$v=f\\lambda=5\\times0.5=2.5\\ \\mathrm{m\\,s^{-1}}$"
+  },
+  {
+   "id": "p13-e04",
+   "ty": "example",
+   "l": "Example 4",
+   "sec": "13.3",
+   "st": "Terms for waves",
+   "sk": "λ of longitudinal wave; changing f",
+   "lvl": "3",
+   "qt": "Slinky 上有一串纵波，频率 3 Hz。第 1 个密部中心到第 5 个密部中心的距离为 1.6 m。\n(a) 求波长与波速。\n(b) 张力不变，把推拉频率增至 6 Hz，求新的波速和波长。",
+   "stx": "(a) 第 1 到第 5 个密部之间有 4 个波长：$4\\lambda=1.6\\Rightarrow\\lambda=0.4\\ \\mathrm{m}$\n$v=f\\lambda=3\\times0.4=1.2\\ \\mathrm{m\\,s^{-1}}$\n(b) 同一 slinky、张力不变 → 波速不变：$v=1.2\\ \\mathrm{m\\,s^{-1}}$\n$\\lambda=\\dfrac vf=\\dfrac{1.2}{6}=0.2\\ \\mathrm{m}$"
+  },
+  {
+   "id": "p13-d05",
+   "ty": "drill",
+   "l": "Practice 5",
+   "sec": "13.3",
+   "st": "Terms for waves",
+   "sk": "T = 1/f",
+   "lvl": "1",
+   "qt": "某音叉每分钟振动 15 360 次。求它的频率和周期。",
+   "at": "256 Hz；约 0.00391 s",
+   "sx": "$f=\\dfrac{15360}{60}=256\\ \\mathrm{Hz}$\n$T=\\dfrac1{256}\\approx3.91\\times10^{-3}\\ \\mathrm{s}$"
+  },
+  {
+   "id": "p13-d06",
+   "ty": "drill",
+   "l": "Practice 6",
+   "sec": "13.3",
+   "st": "Terms for waves",
+   "sk": "waveform shift",
+   "lvl": "3",
+   "qt": "一串横波向右传。t = 0 和 t = 0.05 s 两个时刻的波形比较后发现，波形向右移动了 λ/4。已知 λ = 0.8 m。求周期、频率和波速。",
+   "at": "T=0.2 s，f=5 Hz，v=4 m/s",
+   "sx": "移动 λ/4 需要 T/4：$\\dfrac T4=0.05\\Rightarrow T=0.2\\ \\mathrm{s}$\n$f=\\dfrac1T=5\\ \\mathrm{Hz}$\n$v=f\\lambda=5\\times0.8=4\\ \\mathrm{m\\,s^{-1}}$"
+  },
+  {
+   "id": "p13-d07",
+   "ty": "drill",
+   "l": "Practice 7",
+   "sec": "13.3",
+   "st": "Terms for waves",
+   "sk": "factors affecting speed",
+   "lvl": "2",
+   "qt": "小强在一条长绳上产生横波。下列哪项会令波速增加？\nA. 抖动幅度加大\nB. 抖动频率加高\nC. 把绳拉得更紧\nD. 换一条同样长但更重的绳",
+   "at": "C",
+   "sx": "机械波波速与 amplitude、frequency 无关（排除 A、B）。张力越大波越快（C 对）；绳越重越慢（D 错）。答案 **C**。"
+  },
+  {
+   "id": "p13-d08",
+   "ty": "drill",
+   "l": "Practice 8",
+   "sec": "13.3",
+   "st": "Terms for waves",
+   "sk": "v = fλ (EM)",
+   "lvl": "2",
+   "qt": "某 FM 电台频率为 $100\\ \\mathrm{MHz}$，电磁波在空气中速度约 $3.0\\times10^8\\ \\mathrm{m\\,s^{-1}}$。求波长。",
+   "at": "3.0 m",
+   "sx": "$\\lambda=\\dfrac vf=\\dfrac{3.0\\times10^8}{100\\times10^6}=3.0\\ \\mathrm{m}$"
+  },
+  {
+   "id": "p13-d09",
+   "ty": "drill",
+   "l": "Practice 9",
+   "sec": "13.3",
+   "st": "Terms for waves",
+   "sk": "reading s–d table",
+   "lvl": "3",
+   "qt": "某横波在某一瞬间的位移 s 与位置 d 如下：\n| d / m | 0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5 | 0.6 | 0.7 | 0.8 |\n|---|---|---|---|---|---|---|---|---|---|\n| s / cm | 0 | 3 | 0 | −3 | 0 | 3 | 0 | −3 | 0 |\n(a) 求振幅与波长。\n(b) 若频率为 2.5 Hz，求波速以及波前进 2 m 所需的时间。",
+   "at": "A=3 cm，λ=0.4 m；v=1 m/s，2 s",
+   "sx": "(a) 最大位移 3 cm → $A=3\\ \\mathrm{cm}$。crest 在 d=0.1 与 0.5 m → $\\lambda=0.4\\ \\mathrm{m}$。\n(b) $v=f\\lambda=2.5\\times0.4=1\\ \\mathrm{m\\,s^{-1}}$\n$t=\\dfrac{2}{1}=2\\ \\mathrm{s}$"
+  },
+  {
+   "id": "p13-e05",
+   "ty": "example",
+   "l": "Example 5",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "sk": "particle motion from s–d",
+   "lvl": "3",
+   "qt": "一串横波向 **右** 传，周期 0.5 s。t = 0 时各质点位移如下（向上为正）：\n| 质点 | P | Q | R | S | U |\n|---|---|---|---|---|---|\n| d / cm | 0 | 10 | 20 | 30 | 40 |\n| s / cm | 0 | 4 | 0 | −4 | 0 |\n（波形是正弦形，d = 40 cm 后重复。）\n(a) 描述 t = 0 时各质点的运动。\n(b) 哪两个质点同相？哪些反相？\n(c) 求波速。\n(d) 求 t = 0.125 s 时 P、Q、R 的位移。",
+   "stx": "(a) 画“下一瞬间”波形：波向右移一点，每点取左边原来的位移。\n• Q（crest）、S（trough）瞬时静止。\n• P：左边是负位移区 → **向下**；U 同理 **向下**。\n• R：左边是正位移区（Q 那段）→ **向上**。\n(b) λ = 40 cm（P 到 U）。P 与 U 相距 λ → **同相**。相距 λ/2 的反相：P 与 R、R 与 U、Q 与 S。\n(c) $v=\\dfrac{\\lambda}{T}=\\dfrac{0.4}{0.5}=0.8\\ \\mathrm{m\\,s^{-1}}$\n(d) 0.125 s = T/4，波形右移 λ/4 = 10 cm，每点取原来左边 10 cm 处的位移：P → −4 cm（trough），Q → 0，R → +4 cm（crest）。"
+  },
+  {
+   "id": "p13-e06",
+   "ty": "example",
+   "l": "Example 6",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "sk": "reading s–t graph",
+   "lvl": "2",
+   "qt": "横波经过某质点 X，X 的 s–t 数据如下：\n| t / s | 0 | 0.1 | 0.2 | 0.3 | 0.4 |\n|---|---|---|---|---|---|\n| s / m | 0 | −0.05 | 0 | 0.05 | 0 |\n（正弦形，此后重复。）\n(a) 求振幅、周期、频率。\n(b) 波速为 $1.5\\ \\mathrm{m\\,s^{-1}}$，求波长。\n(c) t = 0.1 s 时 X 的速度？t = 0.2 s 时呢？",
+   "stx": "(a) $A=0.05\\ \\mathrm{m}$；一个完整周期 0 → 0.4 s，$T=0.4\\ \\mathrm{s}$；$f=2.5\\ \\mathrm{Hz}$。\n(b) $\\lambda=vT=1.5\\times0.4=0.6\\ \\mathrm{m}$\n(c) t = 0.1 s 在 trough（最大位移）→ 速度 0，瞬时静止。t = 0.2 s 在平衡位置、s 由负变正 → 斜率正、最大，向上运动且最快。"
+  },
+  {
+   "id": "p13-e07",
+   "ty": "example",
+   "l": "Example 7",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "sk": "longitudinal s–d: compression/rarefaction",
+   "lvl": "4",
+   "qt": "一串纵波向 **右** 传。质点 A–I 平衡位置相隔 2 cm。取向右为正，某瞬间位移如下：\n| 质点 | A | B | C | D | E | F | G | H | I |\n|---|---|---|---|---|---|---|---|---|---|\n| s / cm | 0 | 0.7 | 1 | 0.7 | 0 | −0.7 | −1 | −0.7 | 0 |\n(a) 哪些质点在密部中心？哪些在疏部中心？\n(b) 求波长和振幅。\n(c) 此刻哪些质点向右、向左运动、瞬时静止？",
+   "stx": "(a) E：左边 D 位移 +（向右靠近 E），右边 F 位移 −（向左靠近 E）→ **E 是密部中心**。\nA 与 I：两侧质点都离它而去（右侧 B 为 +，左侧对应 H 段为 −）→ **A、I 是疏部中心**。\n(b) A 到 I 为一个完整波形：$\\lambda=8\\times2=16\\ \\mathrm{cm}$；$A=1\\ \\mathrm{cm}$。\n(c) 波向右，每点下一瞬取左边原位移：\n• 向右：D、E、F（E 最快，密部中心向前）\n• 向左：H、I、A、B（A、I 最快，疏部中心向后）\n• 瞬时静止：C、G（最大位移）"
+  },
+  {
+   "id": "p13-d10",
+   "ty": "drill",
+   "l": "Practice 10",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "sk": "particle direction (wave to left)",
+   "lvl": "3",
+   "qt": "一串横波向 **左** 传。某瞬间：\n| d / cm | 0 | 5 | 10 | 15 | 20 |\n|---|---|---|---|---|---|\n| s / cm | 0 | 2 | 0 | −2 | 0 |\nd = 10 cm 处的质点此刻怎样运动？d = 5 cm 处呢？",
+   "at": "10 cm：向下（最快）；5 cm：瞬时静止",
+   "sx": "波向左 → 下一瞬每点取 **右边** 原来的位移。\nd = 10 cm 右边是负位移区 → 向下运动；它在平衡位置，所以速度最大。\nd = 5 cm 在 crest → 瞬时静止。"
+  },
+  {
+   "id": "p13-d11",
+   "ty": "drill",
+   "l": "Practice 11",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "sk": "phase and separation",
+   "lvl": "2",
+   "qt": "一串波的波长为 1.0 m。沿传播方向上有质点 P、Q、R：Q 在 P 前 1.5 m，R 在 P 前 3.0 m。P 与 Q、P 与 R 的相位关系？",
+   "at": "P,Q 反相；P,R 同相",
+   "sx": "PQ = 1.5 m = 1.5λ → 半波长的奇数倍 → **in antiphase**。\nPR = 3.0 m = 3λ → 波长整数倍 → **in phase**。"
+  },
+  {
+   "id": "p13-d12",
+   "ty": "drill",
+   "l": "Practice 12",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "sk": "v from particle data",
+   "lvl": "2",
+   "qt": "水波经过一个浮标，浮标 2 s 内完成 4 次上下振动。相邻两个波峰相距 30 cm。求波速。",
+   "at": "0.6 m/s",
+   "sx": "$f=\\dfrac42=2\\ \\mathrm{Hz}$，$\\lambda=0.30\\ \\mathrm{m}$\n$v=f\\lambda=2\\times0.30=0.6\\ \\mathrm{m\\,s^{-1}}$"
+  },
+  {
+   "id": "p13-d13",
+   "ty": "drill",
+   "l": "Practice 13",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "sk": "s–d vs s–t",
+   "lvl": "2",
+   "qt": "只给你 (i) 一张 s–d 图，或 (ii) 一张 s–t 图。各自能直接读出哪些物理量：amplitude、wavelength、period、frequency、wave speed？",
+   "at": "(i) A、λ；(ii) A、T、f；单图都不能求 v",
+   "sx": "(i) s–d 图横轴是位置 → 读出 A 与 λ，不能求 T、f。\n(ii) s–t 图横轴是时间 → 读出 A、T 及 $f=1/T$，不能求 λ。\n单独一张图都不能求 v（需要 λ 和 f 两者）。"
+  },
+  {
+   "id": "p13-d14",
+   "ty": "drill",
+   "l": "Practice 14",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "sk": "particle position over time",
+   "lvl": "3",
+   "qt": "横波周期 0.8 s。t = 0 时质点 X 在 crest。描述 X 在 t = 0.2 s、0.4 s、1.0 s 时的位置和运动。",
+   "at": "0.2 s：平衡位置向下；0.4 s：trough 静止；1.0 s：平衡位置向下",
+   "sx": "0.2 s = T/4：从 crest 回到平衡位置，正 **向下** 运动（最快）。\n0.4 s = T/2：到达 trough，瞬时静止。\n1.0 s = 1.25T，与 0.25T 相同：平衡位置，向下运动。"
+  },
+  {
+   "id": "p13-d15",
+   "ty": "drill",
+   "l": "Practice 15",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "sk": "longitudinal s–t",
+   "lvl": "4",
+   "qt": "一串纵波向右传，取向右为正。质点 P 的 s–t 数据：t = 0 时 s = 0，t = T/4 时 s = −A，t = T/2 时 s = 0，t = 3T/4 时 s = +A。t = 0 时 P 在密部中心、疏部中心、还是都不是？说明理由。",
+   "at": "疏部中心",
+   "sx": "t = 0 时 s = 0，P 在平衡位置，所以它要么在密部中心，要么在疏部中心。\n之后 s 变负 → t = 0 时 P **向左（向后）** 以最大速度运动。\n密部中心的质点向前运动，疏部中心的质点向后运动 → P 在 **rarefaction 中心**。"
+  },
+  {
+   "id": "p13-d16",
+   "ty": "drill",
+   "l": "Practice 16",
+   "sec": "13.4",
+   "st": "Particle motion and waves",
+   "sk": "state travel time",
+   "lvl": "3",
+   "qt": "一串横波向右传，波速 $5\\ \\mathrm{cm\\,s^{-1}}$，λ = 20 cm。质点 P 在 d = 10 cm，Q 在 d = 35 cm。\n(a) 求周期。\n(b) P 此刻的位移和运动状态，最短要经过多久会在 Q 出现？",
+   "at": "(a) 4 s；(b) 1 s",
+   "sx": "(a) $T=\\dfrac{\\lambda}{v}=\\dfrac{20}{5}=4\\ \\mathrm{s}$\n(b) 波向右，P 的状态向 Q 传。PQ = 25 cm，但状态每隔 λ = 20 cm 重复，所以 Q 此刻的状态与 d = 15 cm（P 右边 5 cm）处相同；P 的状态只需再前进 25 − 20 = 5 cm：\n$t=\\dfrac{5}{5}=1\\ \\mathrm{s}$（也可说 Q 比 P 落后 T/4 = 1 s）。"
+  }
+ ],
+ "nc": 41,
+ "ne": 7,
+ "np": 16
+}
